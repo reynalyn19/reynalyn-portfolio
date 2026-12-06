@@ -4,9 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal portfolio of Reynalyn Geronga Paat, a Computer Engineering student interested in programming, networking, embedded systems, and IoT.">
     <title>Reynalyn Geronga Paat | Portfolio</title>
 
     <style>
+        /* GENERAL SETTINGS */
         * {
             margin: 0;
             padding: 0;
@@ -14,315 +16,394 @@
             scroll-behavior: smooth;
         }
 
+        :root {
+            --background: #101019;
+            --card-background: #191925;
+            --pink: #f18bc2;
+            --light-pink: #ffc5e4;
+            --white: #ffffff;
+            --gray: #b8b8c5;
+            --border: rgba(241, 139, 194, 0.20);
+        }
+
         body {
-            font-family: 'Segoe UI', sans-serif;
-            background: #101019;
-            color: #f5f5f5;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--white);
             line-height: 1.7;
         }
 
-        :root {
-            --pink: #f18bc2;
-            --light-pink: #ffc2e0;
-            --background: #101019;
-            --card: #1d1925;
-            --text: #bdb5c5;
-        }
-
-        /* NAVIGATION */
-
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(16, 16, 25, 0.95);
-            backdrop-filter: blur(12px);
-            padding: 18px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            border-bottom: 1px solid #302638;
-        }
-
-        .logo {
-            font-size: 25px;
-            font-weight: bold;
-            color: var(--pink);
-        }
-
-        nav a {
-            color: white;
+        a {
+            color: inherit;
             text-decoration: none;
-            margin-left: 25px;
-            font-size: 14px;
-            transition: 0.3s;
         }
-
-        nav a:hover {
-            color: var(--pink);
-        }
-
-        /* GENERAL SECTIONS */
 
         section {
-            padding: 110px 8% 70px;
-            scroll-margin-top: 60px;
+            padding: 90px 10%;
+            scroll-margin-top: 75px;
         }
 
         .section-title {
-            font-size: 32px;
-            margin-bottom: 30px;
-            color: var(--pink);
-        }
-
-        /* HOME */
-
-        #home {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: flex-start;
-        }
-
-        .tag {
-            color: var(--pink);
-            border: 1px solid var(--pink);
-            padding: 6px 15px;
-            border-radius: 30px;
-            font-size: 12px;
-            letter-spacing: 2px;
-            margin-bottom: 25px;
-        }
-
-        #home h1 {
-            font-size: clamp(38px, 7vw, 65px);
-            line-height: 1.2;
-            margin-bottom: 15px;
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
         }
 
         .highlight {
             color: var(--pink);
         }
 
-        #home h2 {
-            font-size: 23px;
-            color: #e5dce9;
-            margin-bottom: 15px;
+        /* NAVIGATION BAR */
+        header {
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            background: rgba(16, 16, 25, 0.95);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(10px);
         }
 
-        #home p {
-            color: var(--text);
-            max-width: 600px;
-            margin-bottom: 30px;
+        .navbar {
+            min-height: 70px;
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--pink);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--pink);
+        }
+
+        .menu-toggle {
+            display: none;
+            color: var(--pink);
+            background: none;
+            border: none;
+            font-size: 1.7rem;
+            cursor: pointer;
+        }
+
+        /* BUTTONS */
         .button {
             display: inline-block;
-            background: var(--pink);
-            color: #21101c;
-            padding: 12px 25px;
-            border-radius: 8px;
-            text-decoration: none;
+            padding: 11px 22px;
+            margin-top: 18px;
+            border: 1px solid var(--pink);
+            border-radius: 25px;
+            color: var(--pink);
             font-weight: bold;
             transition: 0.3s;
         }
 
         .button:hover {
-            background: var(--light-pink);
-            transform: translateY(-3px);
+            background: var(--pink);
+            color: var(--background);
         }
 
-        /* ABOUT */
+        /* HOME SECTION */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 120px;
+        }
 
+        .home-content {
+            max-width: 750px;
+        }
+
+        .home-content .intro {
+            color: var(--pink);
+            font-size: 1.1rem;
+        }
+
+        .home-content h1 {
+            font-size: clamp(2.4rem, 6vw, 4rem);
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+
+        .home-content h2 {
+            font-size: 1.5rem;
+            color: var(--gray);
+            font-weight: normal;
+            margin-bottom: 18px;
+        }
+
+        .home-content p {
+            color: var(--gray);
+            max-width: 650px;
+        }
+
+        /* ABOUT SECTION */
         #about {
-            background: #15131e;
+            background: #151520;
         }
 
         .about-content {
-            background: var(--card);
-            padding: 30px;
-            border-radius: 15px;
-            border: 1px solid #382a3b;
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
         }
 
         .about-content p {
-            color: var(--text);
+            color: var(--gray);
             margin-bottom: 15px;
         }
 
-        .info {
-            margin-top: 20px;
+        /* EDUCATION SECTION */
+        .education-card {
+            max-width: 750px;
+            margin: auto;
+            padding: 30px;
+            background: var(--card-background);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            text-align: center;
         }
 
-        .info p strong {
+        .education-card h3 {
             color: var(--pink);
+            margin-bottom: 10px;
         }
 
-        /* SKILLS */
+        .education-card p {
+            color: var(--gray);
+        }
+
+        /* SKILLS SECTION */
+        #skills {
+            background: #151520;
+        }
 
         .skills-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
             gap: 20px;
         }
 
         .skill-card {
-            background: var(--card);
-            border: 1px solid #382a3b;
             padding: 25px;
             text-align: center;
+            background: var(--card-background);
+            border: 1px solid var(--border);
             border-radius: 12px;
             transition: 0.3s;
         }
 
         .skill-card:hover {
-            border-color: var(--pink);
             transform: translateY(-5px);
+            border-color: var(--pink);
         }
 
         .skill-card h3 {
             color: var(--pink);
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
 
         .skill-card p {
-            color: var(--text);
-            font-size: 14px;
+            color: var(--gray);
+            font-size: 0.95rem;
         }
 
-        /* PROJECTS */
-
-        #projects {
-            background: #15131e;
+        /* PROJECTS AND WORKS */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
         }
 
-        .project-card {
-            background: var(--card);
-            border: 1px solid #382a3b;
-            border-radius: 15px;
-            padding: 30px;
-            max-width: 750px;
+        .project-card,
+        .work-card,
+        .certificate-card {
+            padding: 25px;
+            background: var(--card-background);
+            border: 1px solid var(--border);
+            border-radius: 12px;
             transition: 0.3s;
         }
 
-        .project-card:hover {
+        .project-card:hover,
+        .work-card:hover,
+        .certificate-card:hover {
+            transform: translateY(-5px);
             border-color: var(--pink);
         }
 
-        .project-card h3 {
+        .project-card h3,
+        .work-card h3,
+        .certificate-card h3 {
             color: var(--pink);
             margin-bottom: 12px;
         }
 
-        .project-card p {
-            color: var(--text);
-            margin-bottom: 15px;
+        .project-card p,
+        .work-card p,
+        .certificate-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
         }
 
         .tech {
             display: inline-block;
-            background: #382338;
+            margin: 12px 5px 0 0;
+            padding: 5px 10px;
+            border-radius: 15px;
+            background: rgba(241, 139, 194, 0.12);
             color: var(--light-pink);
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            margin: 4px;
+            font-size: 0.78rem;
         }
 
-        /* EDUCATION */
-
-        .education-card {
-            background: var(--card);
-            padding: 25px;
-            border-left: 4px solid var(--pink);
-            border-radius: 8px;
+        /* WORKS SECTION */
+        #works {
+            background: #151520;
         }
 
-        .education-card h3 {
-            color: white;
+        .work-note {
+            color: var(--gray);
+            text-align: center;
+            margin: -20px auto 35px;
+            max-width: 700px;
         }
 
-        .education-card p {
-            color: var(--text);
+        /* CERTIFICATES SECTION */
+        .certificate-heading {
+            color: var(--light-pink);
+            font-size: 1.4rem;
+            margin: 45px 0 20px;
         }
 
-        /* CONTACT */
+        .certificate-card .button {
+            font-size: 0.85rem;
+            padding: 8px 16px;
+        }
+
+        .certificate-type {
+            display: inline-block;
+            margin-bottom: 12px;
+            color: var(--pink);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .certificate-note {
+            color: var(--gray);
+            margin-top: 25px;
+            font-size: 0.9rem;
+        }
+
+        /* CONTACT SECTION */
+        #contact {
+            background: #151520;
+        }
 
         .contact-card {
-            background: var(--card);
+            max-width: 650px;
+            margin: auto;
             padding: 35px;
-            text-align: center;
+            background: var(--card-background);
+            border: 1px solid var(--border);
             border-radius: 15px;
-            border: 1px solid #382a3b;
+            text-align: center;
         }
 
         .contact-card p {
-            color: var(--text);
-            margin-bottom: 20px;
+            color: var(--gray);
+            margin-bottom: 15px;
         }
 
-        .contact-card a:not(.button) {
+        .email {
             color: var(--pink);
-            text-decoration: none;
+            overflow-wrap: anywhere;
         }
 
+        /* FOOTER */
         footer {
-            text-align: center;
             padding: 25px;
-            color: var(--text);
-            border-top: 1px solid #302638;
-            font-size: 13px;
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
         }
 
-        /* MOBILE NAVIGATION */
-
-        .menu-toggle {
-            display: none;
-            background: none;
-            border: none;
+        footer .highlight {
             color: var(--pink);
-            font-size: 26px;
-            cursor: pointer;
         }
 
-        @media (max-width: 768px) {
-            header {
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 900px) {
+            .navbar {
                 padding: 15px 6%;
             }
 
+            .nav-links {
+                gap: 12px;
+            }
+
+            section {
+                padding: 80px 7%;
+            }
+        }
+
+        @media (max-width: 700px) {
             .menu-toggle {
                 display: block;
             }
 
-            nav {
+            .nav-links {
                 display: none;
                 position: absolute;
-                top: 65px;
+                top: 70px;
                 left: 0;
                 width: 100%;
-                background: #1d1925;
                 padding: 20px;
-                border-bottom: 1px solid #382a3b;
-            }
-
-            nav.active {
-                display: flex;
+                background: #151520;
                 flex-direction: column;
-                gap: 15px;
+                align-items: center;
+                border-bottom: 1px solid var(--border);
             }
 
-            nav a {
-                margin: 0;
+            .nav-links.active {
+                display: flex;
             }
 
-            section {
-                padding: 100px 6% 60px;
+            .home-content h1 {
+                font-size: 2.5rem;
             }
 
-            #home h2 {
-                font-size: 19px;
+            .home-content h2 {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 1.7rem;
+            }
+
+            .contact-card {
+                padding: 25px 18px;
             }
         }
     </style>
@@ -330,150 +411,446 @@
 
 <body>
 
-    <!-- NAVIGATION -->
-
+    <!-- NAVIGATION BAR -->
     <header>
-        <div class="logo">RP.</div>
+        <nav class="navbar">
+            <a href="#home" class="logo">RP.</a>
 
-        <button class="menu-toggle" onclick="toggleMenu()"
-                aria-label="Toggle navigation menu">☰</button>
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                onclick="toggleMenu()">
+                ☰
+            </button>
 
-        <nav id="navbar">
-            <a href="#home" onclick="closeMenu()">Home</a>
-            <a href="#about" onclick="closeMenu()">About</a>
-            <a href="#education" onclick="closeMenu()">Education</a>
-            <a href="#skills" onclick="closeMenu()">Skills</a>
-            <a href="#projects" onclick="closeMenu()">Projects</a>
-            <a href="#contact" onclick="closeMenu()">Contact</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" onclick="closeMenu()">Home</a></li>
+                <li><a href="#about" onclick="closeMenu()">About</a></li>
+                <li><a href="#education" onclick="closeMenu()">Education</a></li>
+                <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+                <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
+                <li><a href="#works" onclick="closeMenu()">My Works</a></li>
+                <li><a href="#certificates" onclick="closeMenu()">Certificates</a></li>
+                <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+            </ul>
         </nav>
     </header>
 
+
     <!-- HOME SECTION -->
-
     <section id="home">
-        <span class="tag">COMPUTER ENGINEERING STUDENT</span>
+        <div class="home-content">
+            <p class="intro">Hello! Welcome to my portfolio.</p>
 
-        <h1>Hello, I'm <br>
-            <span class="highlight">Reynalyn Geronga Paat.</span>
-        </h1>
+            <h1>
+                I'm <span class="highlight">Reynalyn Geronga Paat</span>
+            </h1>
 
-        <h2>Aspiring Computer Engineer & Tech Enthusiast</h2>
+            <h2>Computer Engineering Student</h2>
 
-        <p>
-            A Computer Engineering student interested in programming,
-            networking, embedded systems, and IoT development.
-            Passionate about learning technology and developing
-            practical solutions.
-        </p>
+            <p>
+                A Computer Engineering student interested in programming,
+                networking, embedded systems, and IoT development.
+                I enjoy learning new technologies and applying my knowledge
+                through academic projects and hands-on activities.
+            </p>
 
-        <a href="#projects" class="button">Explore My Work →</a>
+            <a href="#about" class="button">Explore My Portfolio</a>
+        </div>
     </section>
 
-    <!-- ABOUT SECTION -->
 
+    <!-- ABOUT SECTION -->
     <section id="about">
-        <h2 class="section-title">About Me</h2>
+        <h2 class="section-title">About <span class="highlight">Me</span></h2>
 
         <div class="about-content">
             <p>
-                Hello! I'm Reynalyn Geronga Paat, a Bachelor of Science
-                in Computer Engineering student at Southern Leyte State
+                I am Reynalyn Geronga Paat, a Bachelor of Science in
+                Computer Engineering student at Southern Leyte State
                 University - Sogod Campus.
             </p>
 
             <p>
-                I am interested in exploring different areas of
-                technology, particularly programming, computer
-                networking, embedded systems, and the Internet of Things.
+                I am interested in exploring how software and hardware
+                work together to create useful technological solutions.
+                My interests include programming, computer networking,
+                embedded systems, and the Internet of Things.
             </p>
 
             <p>
-                I enjoy learning new technical skills, working on
-                academic projects, and discovering how technology
-                can be used to solve real-world problems.
+                Through academic activities, technical projects, and
+                online learning, I continue to develop my knowledge
+                and skills in the field of Computer Engineering.
             </p>
-
-            <div class="info">
-                <p><strong>Name:</strong> Reynalyn Geronga Paat</p>
-                <p><strong>Course:</strong> BS Computer Engineering</p>
-                <p><strong>School:</strong> Southern Leyte State University - Sogod Campus</p>
-                <p><strong>Interests:</strong> Programming, Networking, IoT</p>
-            </div>
         </div>
     </section>
 
-    <!-- EDUCATION SECTION -->
 
+    <!-- EDUCATION SECTION -->
     <section id="education">
-        <h2 class="section-title">Education</h2>
+        <h2 class="section-title">My <span class="highlight">Education</span></h2>
 
         <div class="education-card">
             <h3>Bachelor of Science in Computer Engineering</h3>
-            <p>Southern Leyte State University - Sogod Campus</p>
-            <p>College | 4th Year</p>
+
+            <p>
+                Southern Leyte State University - Sogod Campus
+            </p>
+
+            <p>
+                College Student
+            </p>
         </div>
     </section>
 
-    <!-- SKILLS SECTION -->
 
+    <!-- SKILLS SECTION -->
     <section id="skills">
-        <h2 class="section-title">Technical Interests & Skills</h2>
+        <h2 class="section-title">
+            Technical Interests <span class="highlight">& Skills</span>
+        </h2>
 
         <div class="skills-container">
 
             <div class="skill-card">
                 <h3>C++ Programming</h3>
-                <p>Fundamentals and object-oriented programming.</p>
+                <p>
+                    Fundamentals and object-oriented programming.
+                </p>
             </div>
 
             <div class="skill-card">
                 <h3>Networking</h3>
-                <p>Computer networking and cybersecurity fundamentals.</p>
+                <p>
+                    Computer networking and cybersecurity fundamentals.
+                </p>
             </div>
 
             <div class="skill-card">
                 <h3>Embedded Systems</h3>
-                <p>Microcontrollers and hardware integration.</p>
+                <p>
+                    Microcontrollers and hardware integration.
+                </p>
             </div>
 
             <div class="skill-card">
                 <h3>Internet of Things</h3>
-                <p>Connected devices, sensors, and monitoring systems.</p>
+                <p>
+                    Connected devices, sensors, and monitoring systems.
+                </p>
             </div>
 
             <div class="skill-card">
                 <h3>Arduino</h3>
-                <p>Basic microcontroller programming and automation.</p>
+                <p>
+                    Basic microcontroller programming and automation.
+                </p>
             </div>
 
         </div>
     </section>
 
+
     <!-- PROJECTS SECTION -->
-
     <section id="projects">
-        <h2 class="section-title">My Projects</h2>
+        <h2 class="section-title">My <span class="highlight">Projects</span></h2>
 
-        <div class="project-card">
-            <h3>Smart Biomass Composting System with IoT Monitoring</h3>
+        <div class="content-grid">
 
-            <p>
-                An academic project focused on designing and developing
-                a smart biomass composting system with IoT-based
-                monitoring and automated management.
-            </p>
+            <div class="project-card">
+                <h3>Smart Biomass Composting System with IoT Monitoring</h3>
 
-            <span class="tech">ESP32</span>
-            <span class="tech">IoT</span>
-            <span class="tech">Sensors</span>
-            <span class="tech">Embedded Systems</span>
+                <p>
+                    An academic project focused on designing and developing
+                    a smart biomass composting system with IoT-based
+                    monitoring and automated management.
+                </p>
+
+                <span class="tech">ESP32</span>
+                <span class="tech">IoT</span>
+                <span class="tech">Sensors</span>
+                <span class="tech">Embedded Systems</span>
+            </div>
+
         </div>
     </section>
 
-    <!-- CONTACT SECTION -->
 
+    <!-- MY WORKS SECTION -->
+    <section id="works">
+        <h2 class="section-title">My <span class="highlight">Works</span></h2>
+
+        <p class="work-note">
+            A collection of academic activities, programming exercises,
+            and practical work related to Computer Engineering.
+        </p>
+
+        <div class="content-grid">
+
+            <div class="work-card">
+                <h3>C++ Programming Activities</h3>
+
+                <p>
+                    Programming exercises focused on C++ fundamentals,
+                    classes, objects, constructors, and
+                    object-oriented programming.
+                </p>
+
+                <span class="tech">C++</span>
+                <span class="tech">OOP</span>
+                <span class="tech">Programming</span>
+            </div>
+
+            <div class="work-card">
+                <h3>Arduino and Embedded Systems Activities</h3>
+
+                <p>
+                    Hands-on learning activities involving
+                    microcontrollers, electronic components,
+                    sensors, and basic automation.
+                </p>
+
+                <span class="tech">Arduino</span>
+                <span class="tech">Electronics</span>
+                <span class="tech">Microcontrollers</span>
+            </div>
+
+            <div class="work-card">
+                <h3>Networking Activities</h3>
+
+                <p>
+                    Learning activities related to computer networking,
+                    network concepts, and Cisco Packet Tracer.
+                </p>
+
+                <span class="tech">Networking</span>
+                <span class="tech">Cisco Packet Tracer</span>
+            </div>
+
+            <div class="work-card">
+                <h3>Technical and Academic Outputs</h3>
+
+                <p>
+                    Academic documentation, research-related outputs,
+                    presentations, and other learning materials
+                    developed during my studies.
+                </p>
+
+                <span class="tech">Documentation</span>
+                <span class="tech">Research</span>
+            </div>
+
+        </div>
+
+        <p class="certificate-note">
+            More work samples can be added here. You can later attach
+            links to your GitHub repositories, documents, or presentations.
+        </p>
+    </section>
+
+
+    <!-- CERTIFICATES SECTION -->
+    <section id="certificates">
+        <h2 class="section-title">
+            My <span class="highlight">Certificates</span>
+        </h2>
+
+        <!-- CISCO NETWORKING ACADEMY -->
+        <h3 class="certificate-heading">
+            Cisco Networking Academy
+        </h3>
+
+        <div class="content-grid">
+
+            <div class="certificate-card">
+                <span class="certificate-type">Cisco Badge</span>
+                <h3>Introduction to Modern AI</h3>
+                <p>
+                    Learning about artificial intelligence and
+                    its fundamental concepts.
+                </p>
+
+                <a
+                    href="https://www.netacad.com/profile?tab=badges"
+                    class="button"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    View Cisco Badges
+                </a>
+            </div>
+
+            <div class="certificate-card">
+                <span class="certificate-type">Cisco Badge</span>
+                <h3>Getting Started with Cisco Packet Tracer</h3>
+                <p>
+                    Introduction to network simulation and
+                    Cisco Packet Tracer.
+                </p>
+
+                <a
+                    href="https://www.netacad.com/profile?tab=badges"
+                    class="button"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    View Cisco Badges
+                </a>
+            </div>
+
+            <div class="certificate-card">
+                <span class="certificate-type">Cisco Badge</span>
+                <h3>Engaging Stakeholders for Success</h3>
+                <p>
+                    Learning about stakeholder engagement
+                    and communication.
+                </p>
+
+                <a
+                    href="https://www.netacad.com/profile?tab=badges"
+                    class="button"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    View Cisco Badges
+                </a>
+            </div>
+
+            <div class="certificate-card">
+                <span class="certificate-type">Cisco Badge</span>
+                <h3>Digital Safety and Security Awareness</h3>
+                <p>
+                    Understanding digital safety, security,
+                    and responsible online practices.
+                </p>
+
+                <a
+                    href="https://www.netacad.com/profile?tab=badges"
+                    class="button"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    View Cisco Badges
+                </a>
+            </div>
+
+            <div class="certificate-card">
+                <span class="certificate-type">Cisco Badge</span>
+                <h3>Introduction to IoT and Digital Transformation</h3>
+                <p>
+                    Introduction to connected devices,
+                    the Internet of Things, and digital transformation.
+                </p>
+
+                <a
+                    href="https://www.netacad.com/profile?tab=badges"
+                    class="button"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    View Cisco Badges
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- COURSERA AND COMPTIA -->
+        <h3 class="certificate-heading">
+            Coursera - Pearson CompTIA CySA+ CS0-003
+        </h3>
+
+        <div class="content-grid">
+
+            <div class="certificate-card">
+                <span class="certificate-type">Specialization Certificate</span>
+
+                <h3>
+                    CompTIA Cybersecurity Analyst (CySA+) CS0-003
+                </h3>
+
+                <p>
+                    Completed the Pearson CompTIA Cybersecurity Analyst
+                    (CySA+) CS0-003 Specialization on Coursera.
+                </p>
+
+                <a
+                    href="https://www.coursera.org/specializations/pearson-comptia-cybersecurity-analyst-cysa-cs0-003"
+                    class="button"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    View Specialization
+                </a>
+            </div>
+
+            <div class="certificate-card">
+                <span class="certificate-type">Course Certificate</span>
+
+                <h3>CompTIA CYSA+ CS0-003: Security Operations</h3>
+
+                <p>
+                    Completed course under the Pearson CompTIA
+                    Cybersecurity Analyst specialization.
+                </p>
+            </div>
+
+            <div class="certificate-card">
+                <span class="certificate-type">Course Certificate</span>
+
+                <h3>CompTIA CYSA+ CS0-003: Vulnerability Management</h3>
+
+                <p>
+                    Completed course under the Pearson CompTIA
+                    Cybersecurity Analyst specialization.
+                </p>
+            </div>
+
+            <div class="certificate-card">
+                <span class="certificate-type">Course Certificate</span>
+
+                <h3>CompTIA CYSA+ CS0-003: Incident Response and Management</h3>
+
+                <p>
+                    Completed course under the Pearson CompTIA
+                    Cybersecurity Analyst specialization.
+                </p>
+            </div>
+
+            <div class="certificate-card">
+                <span class="certificate-type">Course Certificate</span>
+
+                <h3>CompTIA CYSA+ CS0-003: Reporting and Communication</h3>
+
+                <p>
+                    Completed course under the Pearson CompTIA
+                    Cybersecurity Analyst specialization.
+                </p>
+            </div>
+
+            <div class="certificate-card">
+                <span class="certificate-type">Course Certificate</span>
+
+                <h3>CompTIA CYSA+ CS0-003: Certification Exam</h3>
+
+                <p>
+                    Completed course under the Pearson CompTIA
+                    Cybersecurity Analyst specialization.
+                </p>
+            </div>
+
+        </div>
+
+        <p class="certificate-note">
+            The Cisco buttons open your Cisco Networking Academy badge profile.
+            The Coursera button opens the specialization page. You can add
+            individual certificate links when you have their separate URLs.
+        </p>
+    </section>
+
+
+    <!-- CONTACT SECTION -->
     <section id="contact">
-        <h2 class="section-title">Get In Touch</h2>
+        <h2 class="section-title">
+            Get In <span class="highlight">Touch</span>
+        </h2>
 
         <div class="contact-card">
             <h2 class="highlight">Let's Connect!</h2>
@@ -485,7 +862,7 @@
 
             <p>
                 Email:
-                <a href="mailto:reynpaat19@gmail.com">
+                <a href="mailto:reynpaat19@gmail.com" class="email">
                     reynpaat19@gmail.com
                 </a>
             </p>
@@ -496,22 +873,41 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
 
+    <!-- FOOTER -->
     <footer>
-        <p>© 2026 Reynalyn Geronga Paat. All Rights Reserved.</p>
-        <p>Designed with passion and pink. ♡</p>
+        <p>
+            © 2026 Reynalyn Geronga Paat. All Rights Reserved.
+        </p>
+
+        <p>
+            Designed with passion and <span class="highlight">pink.</span>
+        </p>
     </footer>
 
-    <!-- JAVASCRIPT -->
 
+    <!-- JAVASCRIPT FOR MOBILE MENU -->
     <script>
         function toggleMenu() {
-            document.getElementById("navbar").classList.toggle("active");
+            const navLinks = document.getElementById("navLinks");
+            const menuToggle = document.getElementById("menuToggle");
+
+            navLinks.classList.toggle("active");
+
+            const isOpen = navLinks.classList.contains("active");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.textContent = isOpen ? "✕" : "☰";
         }
 
         function closeMenu() {
-            document.getElementById("navbar").classList.remove("active");
+            const navLinks = document.getElementById("navLinks");
+            const menuToggle = document.getElementById("menuToggle");
+
+            navLinks.classList.remove("active");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.textContent = "☰";
         }
     </script>
 
