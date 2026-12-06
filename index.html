@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reynalyn Geronga Paat | Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #101019;
+            color: #f5f5f5;
+            line-height: 1.7;
+        }
+
+        :root {
+            --pink: #f18bc2;
+            --light-pink: #ffc2e0;
+            --background: #101019;
+            --card: #1d1925;
+            --text: #bdb5c5;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(16, 16, 25, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid #302638;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: var(--pink);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--pink);
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 110px 8% 70px;
+            scroll-margin-top: 60px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: var(--pink);
+        }
+
+        /* HOME */
+
+        #home {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .tag {
+            color: var(--pink);
+            border: 1px solid var(--pink);
+            padding: 6px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        #home h1 {
+            font-size: clamp(38px, 7vw, 65px);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: var(--pink);
+        }
+
+        #home h2 {
+            font-size: 23px;
+            color: #e5dce9;
+            margin-bottom: 15px;
+        }
+
+        #home p {
+            color: var(--text);
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            background: var(--pink);
+            color: #21101c;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: var(--light-pink);
+            transform: translateY(-3px);
+        }
+
+        /* ABOUT */
+
+        #about {
+            background: #15131e;
+        }
+
+        .about-content {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #382a3b;
+        }
+
+        .about-content p {
+            color: var(--text);
+            margin-bottom: 15px;
+        }
+
+        .info {
+            margin-top: 20px;
+        }
+
+        .info p strong {
+            color: var(--pink);
+        }
+
+        /* SKILLS */
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--card);
+            border: 1px solid #382a3b;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            border-color: var(--pink);
+            transform: translateY(-5px);
+        }
+
+        .skill-card h3 {
+            color: var(--pink);
+            margin-bottom: 8px;
+        }
+
+        .skill-card p {
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        /* PROJECTS */
+
+        #projects {
+            background: #15131e;
+        }
+
+        .project-card {
+            background: var(--card);
+            border: 1px solid #382a3b;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 750px;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: var(--pink);
+        }
+
+        .project-card h3 {
+            color: var(--pink);
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: var(--text);
+            margin-bottom: 15px;
+        }
+
+        .tech {
+            display: inline-block;
+            background: #382338;
+            color: var(--light-pink);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 4px;
+        }
+
+        /* EDUCATION */
+
+        .education-card {
+            background: var(--card);
+            padding: 25px;
+            border-left: 4px solid var(--pink);
+            border-radius: 8px;
+        }
+
+        .education-card h3 {
+            color: white;
+        }
+
+        .education-card p {
+            color: var(--text);
+        }
+
+        /* CONTACT */
+
+        .contact-card {
+            background: var(--card);
+            padding: 35px;
+            text-align: center;
+            border-radius: 15px;
+            border: 1px solid #382a3b;
+        }
+
+        .contact-card p {
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        .contact-card a:not(.button) {
+            color: var(--pink);
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--text);
+            border-top: 1px solid #302638;
+            font-size: 13px;
+        }
+
+        /* MOBILE NAVIGATION */
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--pink);
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 6%;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                width: 100%;
+                background: #1d1925;
+                padding: 20px;
+                border-bottom: 1px solid #382a3b;
+            }
+
+            nav.active {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0;
+            }
+
+            section {
+                padding: 100px 6% 60px;
+            }
+
+            #home h2 {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <div class="logo">RP.</div>
+
+        <button class="menu-toggle" onclick="toggleMenu()"
+                aria-label="Toggle navigation menu">☰</button>
+
+        <nav id="navbar">
+            <a href="#home" onclick="closeMenu()">Home</a>
+            <a href="#about" onclick="closeMenu()">About</a>
+            <a href="#education" onclick="closeMenu()">Education</a>
+            <a href="#skills" onclick="closeMenu()">Skills</a>
+            <a href="#projects" onclick="closeMenu()">Projects</a>
+            <a href="#contact" onclick="closeMenu()">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HOME SECTION -->
+
+    <section id="home">
+        <span class="tag">COMPUTER ENGINEERING STUDENT</span>
+
+        <h1>Hello, I'm <br>
+            <span class="highlight">Reynalyn Geronga Paat.</span>
+        </h1>
+
+        <h2>Aspiring Computer Engineer & Tech Enthusiast</h2>
+
+        <p>
+            A Computer Engineering student interested in programming,
+            networking, embedded systems, and IoT development.
+            Passionate about learning technology and developing
+            practical solutions.
+        </p>
+
+        <a href="#projects" class="button">Explore My Work →</a>
+    </section>
+
+    <!-- ABOUT SECTION -->
+
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+
+        <div class="about-content">
+            <p>
+                Hello! I'm Reynalyn Geronga Paat, a Bachelor of Science
+                in Computer Engineering student at Southern Leyte State
+                University - Sogod Campus.
+            </p>
+
+            <p>
+                I am interested in exploring different areas of
+                technology, particularly programming, computer
+                networking, embedded systems, and the Internet of Things.
+            </p>
+
+            <p>
+                I enjoy learning new technical skills, working on
+                academic projects, and discovering how technology
+                can be used to solve real-world problems.
+            </p>
+
+            <div class="info">
+                <p><strong>Name:</strong> Reynalyn Geronga Paat</p>
+                <p><strong>Course:</strong> BS Computer Engineering</p>
+                <p><strong>School:</strong> Southern Leyte State University - Sogod Campus</p>
+                <p><strong>Interests:</strong> Programming, Networking, IoT</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+
+    <section id="education">
+        <h2 class="section-title">Education</h2>
+
+        <div class="education-card">
+            <h3>Bachelor of Science in Computer Engineering</h3>
+            <p>Southern Leyte State University - Sogod Campus</p>
+            <p>College | 4th Year</p>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+
+    <section id="skills">
+        <h2 class="section-title">Technical Interests & Skills</h2>
+
+        <div class="skills-container">
+
+            <div class="skill-card">
+                <h3>C++ Programming</h3>
+                <p>Fundamentals and object-oriented programming.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Networking</h3>
+                <p>Computer networking and cybersecurity fundamentals.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Embedded Systems</h3>
+                <p>Microcontrollers and hardware integration.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Internet of Things</h3>
+                <p>Connected devices, sensors, and monitoring systems.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Arduino</h3>
+                <p>Basic microcontroller programming and automation.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+
+    <section id="projects">
+        <h2 class="section-title">My Projects</h2>
+
+        <div class="project-card">
+            <h3>Smart Biomass Composting System with IoT Monitoring</h3>
+
+            <p>
+                An academic project focused on designing and developing
+                a smart biomass composting system with IoT-based
+                monitoring and automated management.
+            </p>
+
+            <span class="tech">ESP32</span>
+            <span class="tech">IoT</span>
+            <span class="tech">Sensors</span>
+            <span class="tech">Embedded Systems</span>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+
+        <div class="contact-card">
+            <h2 class="highlight">Let's Connect!</h2>
+
+            <p>
+                I'm open to learning opportunities, collaboration,
+                and professional connections.
+            </p>
+
+            <p>
+                Email:
+                <a href="mailto:reynpaat19@gmail.com">
+                    reynpaat19@gmail.com
+                </a>
+            </p>
+
+            <a href="mailto:reynpaat19@gmail.com" class="button">
+                Send Me an Email
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>© 2026 Reynalyn Geronga Paat. All Rights Reserved.</p>
+        <p>Designed with passion and pink. ♡</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("navbar").classList.toggle("active");
+        }
+
+        function closeMenu() {
+            document.getElementById("navbar").classList.remove("active");
+        }
+    </script>
+
+</body>
+</html>
