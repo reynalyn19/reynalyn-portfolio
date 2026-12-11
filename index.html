@@ -914,7 +914,7 @@
     /* 4. Projects */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
       gap: 20px;
     }
 
@@ -960,6 +960,45 @@
       z-index: 1;
     }
 
+    .project-cover {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+    }
+
+    .temp-gallery {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .temp-thumb-btn {
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-alt);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .temp-thumb-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .temp-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
     .project-domain {
       font-size: 0.78rem;
       font-weight: 700;
@@ -969,7 +1008,7 @@
     }
 
     .project-card h3 {
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       font-weight: 700;
       line-height: 1.3;
       margin-bottom: 8px;
@@ -978,7 +1017,33 @@
     .project-card p {
       font-size: 0.9rem;
       color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .project-card strong {
+      color: var(--text);
+    }
+
+    .parts-heading {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .parts-list {
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
       margin-bottom: 16px;
+    }
+
+    .parts-list li + li {
+      margin-top: 4px;
+    }
+
+    .parts-list strong {
+      color: var(--text);
     }
 
     .tag-row {
@@ -1110,7 +1175,7 @@
       color: #ffffff;
     }
 
-    /* Certificate Modal */
+    /* Certificate / Media Modal */
     .cert-modal {
       position: fixed;
       inset: 0;
@@ -1373,7 +1438,7 @@
           </div>
 
           <p class="hero-copy">
-            I’m <strong>Reynalyn Geronga Paat</strong>, a Computer Engineering student at Southern Leyte State University (Sogod Campus) working on embedded IoT systems, network infrastructure, cybersecurity analysis, and digital signal processing.
+            I’m <strong>Reynalyn Geronga Paat</strong>, a Computer Engineering student at Southern Leyte State University (Sogod Campus) working on wearable and room IoT systems, network infrastructure, and cybersecurity analysis.
           </p>
 
           <div class="hero-cta">
@@ -1386,8 +1451,8 @@
               <strong>11</strong>
               <span>Verified Certificates</span>
             </button>
-            <button type="button" class="stat-btn" data-target="#projects" aria-label="Scroll to 4+ Engineering and IoT Builds">
-              <strong>4+</strong>
+            <button type="button" class="stat-btn" data-target="#projects" aria-label="Scroll to 4 Engineering and IoT Builds">
+              <strong>4</strong>
               <span>Engineering &amp; IoT Builds</span>
             </button>
             <button type="button" class="stat-btn" data-target="#education" aria-label="Scroll to BSCpE SLSU Sogod Campus">
@@ -1433,16 +1498,15 @@
           <div class="marquee-track" id="marqueeTrack">
             <div class="marquee-group">
               <div class="tech-chip"><span class="chip-code">IoT</span><span class="chip-name">ESP32</span></div>
+              <div class="tech-chip"><span class="chip-code">IoT</span><span class="chip-name">DHT22 &amp; Blynk</span></div>
+              <div class="tech-chip"><span class="chip-code">CAD</span><span class="chip-name">Wearable CAD</span></div>
               <div class="tech-chip"><span class="chip-code">NET</span><span class="chip-name">Cisco Packet Tracer</span></div>
               <div class="tech-chip"><span class="chip-code">NET</span><span class="chip-name">VLAN &amp; VoIP</span></div>
               <div class="tech-chip"><span class="chip-code">SEC</span><span class="chip-name">CySA+</span></div>
               <div class="tech-chip"><span class="chip-code">SEC</span><span class="chip-name">Incident Response</span></div>
-              <div class="tech-chip"><span class="chip-code">CODE</span><span class="chip-name">C++ OOP</span></div>
-              <div class="tech-chip"><span class="chip-code">DSP</span><span class="chip-name">MATLAB FIR</span></div>
               <div class="tech-chip"><span class="chip-code">WEB</span><span class="chip-name">HTML &amp; CSS</span></div>
               <div class="tech-chip"><span class="chip-code">WEB</span><span class="chip-name">JavaScript</span></div>
               <div class="tech-chip"><span class="chip-code">VCS</span><span class="chip-name">Git &amp; GitHub</span></div>
-              <div class="tech-chip"><span class="chip-code">AI</span><span class="chip-name">Modern AI</span></div>
               <div class="tech-chip"><span class="chip-code">COMMS</span><span class="chip-name">Stakeholder Comms</span></div>
             </div>
           </div>
@@ -1466,7 +1530,7 @@
         <div class="about-grid">
           <div class="about-card reveal">
             <p>
-              I am a <strong>BS Computer Engineering</strong> student at <strong>Southern Leyte State University – Sogod Campus</strong>. My work covers microcontroller sensor monitoring, smart composting, typhoon-resilient cultivation concepts, VLAN/VoIP network topologies, and FIR signal filtering.
+              I am a <strong>BS Computer Engineering</strong> student at <strong>Southern Leyte State University – Sogod Campus</strong>. My work covers wearable assistive glove/watch design, room comfort sensing with ESP32 and cloud dashboards, smart composting concepts, and VLAN/VoIP network topologies.
             </p>
             <p>
               I also write for <strong>The Campus Headliner</strong>, covering university events and public infrastructure topics.
@@ -1478,8 +1542,8 @@
 
           <div class="highlights-stack reveal" id="aboutParallax">
             <div class="highlight-item">
-              <h3>Embedded &amp; IoT</h3>
-              <p>ESP32 telemetry, environmental sensors, smart composting, and movable plant cultivation hardware concepts.</p>
+              <h3>Embedded &amp; Assistive IoT</h3>
+              <p>Wearable SGWI smart glove/watch system, ESP32 telemetry, DHT22 sensing, comfort scoring, and smart composting concepts.</p>
             </div>
             <div class="highlight-item">
               <h3>Networking &amp; Security</h3>
@@ -1518,8 +1582,8 @@
             </div>
             <div class="edu-school">Southern Leyte State University (SLSU) – Sogod Campus</div>
             <ul class="edu-list">
-              <li>Coursework and labs in embedded IoT systems, network simulation, MATLAB signal processing, and C++ programming.</li>
-              <li>Project proposals and technical documentation for smart composting and climate-resilient cultivation.</li>
+              <li>Coursework and labs in embedded IoT systems, cloud dashboards, CAD drafting, and network simulation.</li>
+              <li>Project builds and technical documentation for SGWI, room comfort monitoring, and smart composting.</li>
             </ul>
           </article>
 
@@ -1559,9 +1623,9 @@
 
         <div class="skills-explorer reveal" id="skillsExplorer">
           <div class="skills-rail" role="tablist" aria-label="Technical Skill Categories">
-            <button type="button" class="skill-cat-btn active" data-cat="software" role="tab" aria-selected="true">Software &amp; DSP</button>
-            <button type="button" class="skill-cat-btn" data-cat="hardware" role="tab" aria-selected="false">Hardware &amp; Networking</button>
+            <button type="button" class="skill-cat-btn active" data-cat="hardware" role="tab" aria-selected="true">Hardware &amp; Networking</button>
             <button type="button" class="skill-cat-btn" data-cat="security" role="tab" aria-selected="false">Security &amp; Workflows</button>
+            <button type="button" class="skill-cat-btn" data-cat="web" role="tab" aria-selected="false">Web &amp; Repo Tools</button>
             <button type="button" class="skill-cat-btn" data-cat="comms" role="tab" aria-selected="false">Communication &amp; Languages</button>
           </div>
 
@@ -1579,17 +1643,87 @@
             <h2 class="section-title">Academic Projects</h2>
           </div>
           <p class="section-subtitle">
-            Engineering proposals, simulations, and lab implementations.
+            Thesis design, connected room monitoring, composting, and network simulations.
           </p>
         </div>
 
         <div class="projects-grid">
           <article class="spotlight-card project-card reveal">
             <div class="project-top">
+              <img
+                src="temp-measurer1.png"
+                alt="Room Comfort Measurer hardware unit and project cover"
+                class="project-cover"
+              />
+              <div class="temp-gallery" aria-label="Room Comfort Measurer gallery thumbnails">
+                <button type="button" class="temp-thumb-btn" data-title="Room Comfort Measurer — temp-measurer1.png" data-src="temp-measurer1.png" aria-label="Preview temp-measurer1.png">
+                  <img src="temp-measurer1.png" alt="temp-measurer1" />
+                </button>
+                <button type="button" class="temp-thumb-btn" data-title="Room Comfort Measurer — temp-measurer2.png" data-src="temp-measurer2.png" aria-label="Preview temp-measurer2.png">
+                  <img src="temp-measurer2.png" alt="temp-measurer2" />
+                </button>
+                <button type="button" class="temp-thumb-btn" data-title="Room Comfort Measurer — temp-measurer3.png" data-src="temp-measurer3.png" aria-label="Preview temp-measurer3.png">
+                  <img src="temp-measurer3.png" alt="temp-measurer3" />
+                </button>
+                <button type="button" class="temp-thumb-btn" data-title="Room Comfort Measurer — temp-measurer4.png" data-src="temp-measurer4.png" aria-label="Preview temp-measurer4.png">
+                  <img src="temp-measurer4.png" alt="temp-measurer4" />
+                </button>
+                <button type="button" class="temp-thumb-btn" data-title="Room Comfort Measurer — temp-measurer5.png" data-src="temp-measurer5.png" aria-label="Preview temp-measurer5.png">
+                  <img src="temp-measurer5.png" alt="temp-measurer5" />
+                </button>
+                <button type="button" class="temp-thumb-btn" data-title="Room Comfort Measurer — temp-measurer6.png" data-src="temp-measurer6.png" aria-label="Preview temp-measurer6.png">
+                  <img src="temp-measurer6.png" alt="temp-measurer6" />
+                </button>
+              </div>
+              <span class="project-domain">IoT &bull; ESP32 &amp; Blynk Cloud</span>
+              <h3>Room Comfort Measurer</h3>
+              <p>
+                Measures room temperature and humidity via DHT22 on ESP32, computes comfort score and level, logs historical charts, and supports remote web dashboard toggles plus threshold and email alerts. Linked to <strong>Hardware &amp; Networking</strong> (ESP32 GPIO, buzzer/sensor I/O, Wi-Fi virtual pins) and <strong>Security &amp; Workflows</strong> (threshold alerts and device/notification controls).
+              </p>
+            </div>
+            <div class="tag-row">
+              <span class="tag">ESP32 &amp; DHT22</span>
+              <span class="tag">Blynk Cloud</span>
+              <span class="tag">temp-measurer1–6</span>
+            </div>
+          </article>
+
+          <article class="spotlight-card project-card reveal">
+            <div class="project-top">
+              <img
+                src="CAD.png"
+                alt="SGWI Smart Glove and Watch CAD design showing SouthWest, Front View, and Back View"
+                class="project-cover"
+              />
+              <span class="project-domain">Thesis &bull; Wearable Assistive System</span>
+              <h3>SGWI: Smart Glove &amp; Watch for Finger Movement Analysis</h3>
+              <p>
+                This thesis presents the design of SGWI, a wearable system integrating a smart glove and watch for real-time finger movement analysis in paralyzed patients. SGWI aims to enhance communication and good quality of life for individuals with motor impairments, providing accurate and instantaneous communication on finger movements. Linked to <strong>Hardware &amp; Networking</strong> (sensor hubs, conductive wiring, watch processing/connectivity) and <strong>Communication &amp; Languages</strong> (patient/caregiver visual feedback and accessible communication).
+              </p>
+              <div class="parts-heading">Components / Parts Description</div>
+              <ul class="parts-list">
+                <li><strong>Circular Sensor Hub:</strong> Located at the center of the glove, possibly a central processing unit or feedback module connecting all sensors.</li>
+                <li><strong>Circular Sensor Pads:</strong> Embedded sensors on the glove for detecting movements.</li>
+                <li><strong>Conductive Wires:</strong> Facilitates connectivity between sensors and the microcontroller.</li>
+                <li><strong>Smart Glove:</strong> Features embedded sensors detecting finger movements and hand gestures, transmitting data via conductive wires to the central hub, enabling real-time interpretation.</li>
+                <li><strong>Smart Watch:</strong> Processes unit to interpret sensor data from the glove with connectivity module for data transmission.</li>
+                <li><strong>User Interface:</strong> Visual feedback on the watch display for patients or caregivers.</li>
+                <li><strong>Wrist Section Opening:</strong> Allows for easy wearing and integration of internal components.</li>
+              </ul>
+            </div>
+            <div class="tag-row">
+              <span class="tag">CAD.png</span>
+              <span class="tag">Smart Glove &amp; Watch</span>
+              <span class="tag">Assistive Tech</span>
+            </div>
+          </article>
+
+          <article class="spotlight-card project-card reveal">
+            <div class="project-top">
               <span class="project-domain">IoT &bull; Smart Agriculture</span>
               <h3>Smart Biomass Composting System</h3>
               <p>
-                ESP32-based IoT monitoring concept to track composting conditions and support biomass decomposition and maturity monitoring.
+                ESP32-based IoT monitoring concept to track composting conditions and support biomass decomposition and maturity monitoring. Linked to <strong>Hardware &amp; Networking</strong> for sensor telemetry and <strong>Security &amp; Workflows</strong> for structured documentation.
               </p>
             </div>
             <div class="tag-row">
@@ -1601,46 +1735,16 @@
 
           <article class="spotlight-card project-card reveal">
             <div class="project-top">
-              <span class="project-domain">Team 3n1+1 &bull; Resilience</span>
-              <h3>AI-Assisted Movable Plant Cultivation System</h3>
-              <p>
-                Six-month project proposal for a movable cultivation setup with ESP32 control, vibration and rain sensors, slotted angle bars, and heavy-duty casters.
-              </p>
-            </div>
-            <div class="tag-row">
-              <span class="tag">ESP32</span>
-              <span class="tag">Rain &amp; Vibration</span>
-              <span class="tag">Heavy-Duty Frame</span>
-            </div>
-          </article>
-
-          <article class="spotlight-card project-card reveal">
-            <div class="project-top">
               <span class="project-domain">Networking &bull; Simulation</span>
               <h3>Multi-Building VLAN &amp; VoIP Network</h3>
               <p>
-                Built and demonstrated a segmented network in Cisco Packet Tracer with VLAN isolation, trunk links, physical-view layout, and IP phone routing.
+                Built and demonstrated a segmented network in Cisco Packet Tracer with VLAN isolation, trunk links, physical-view layout, and IP phone routing. Linked to <strong>Hardware &amp; Networking</strong> for topology simulation and <strong>Security &amp; Workflows</strong> for network segmentation.
               </p>
             </div>
             <div class="tag-row">
               <span class="tag">Cisco Packet Tracer</span>
               <span class="tag">VLAN &amp; Trunking</span>
               <span class="tag">VoIP</span>
-            </div>
-          </article>
-
-          <article class="spotlight-card project-card reveal">
-            <div class="project-top">
-              <span class="project-domain">DSP &bull; Software</span>
-              <h3>MATLAB FIR Audio Filtering &amp; C++ OOP</h3>
-              <p>
-                Waveform plotting and low-pass Finite Impulse Response (FIR) noise reduction with Hamming windows in MATLAB alongside C++ programming practice.
-              </p>
-            </div>
-            <div class="tag-row">
-              <span class="tag">MATLAB DSP</span>
-              <span class="tag">Hamming FIR</span>
-              <span class="tag">C++ OOP</span>
             </div>
           </article>
         </div>
@@ -1855,14 +1959,14 @@
     </section>
   </main>
 
-  <!-- Certificate Modal -->
+  <!-- Image / Certificate Modal -->
   <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
     <div class="cert-modal-box">
       <div class="cert-modal-top">
-        <h3 id="certModalTitle">Certificate Preview</h3>
+        <h3 id="certModalTitle">Preview</h3>
         <button type="button" class="close-modal-btn" id="closeCertModal">Close (Esc)</button>
       </div>
-      <img id="certModalImg" src="" alt="Selected certificate preview" />
+      <img id="certModalImg" src="" alt="Selected preview image" />
     </div>
   </div>
 
@@ -1947,10 +2051,9 @@
 
     // Focus ticker
     const roles = [
-      "Embedded IoT & Sensor Systems (ESP32)",
+      "Wearable SGWI System & Room Comfort Telemetry",
       "Network Segmentation (VLANs, Trunking & VoIP)",
-      "Cybersecurity & SecOps (CySA+, IR & Vuln Mgmt)",
-      "MATLAB DSP & C++ Object-Oriented Programming"
+      "Cybersecurity & SecOps (CySA+, IR & Vuln Mgmt)"
     ];
     const tickerEl = document.getElementById("focusTicker");
     let roleIdx = 0;
@@ -2036,61 +2139,59 @@
     // Split-panel technical skills explorer
     (() => {
       const skillData = {
-        software: {
-          title: "Software & DSP",
-          desc: "Structured programming, signal filtering, and front-end web foundations.",
-          items: [
-            { label: "C++ & OOP", note: "Loop control, modular functions, and object-oriented coursework practice." },
-            { label: "MATLAB & FIR", note: "Waveform plotting and low-pass FIR audio noise reduction using Hamming windows." },
-            { label: "HTML & CSS", note: "Responsive layouts, custom theme variables, and structured components." },
-            { label: "JavaScript", note: "Interactive DOM controls, filters, modals, and local storage state." },
-            { label: "Git & GitHub", note: "Repository management and static site deployment." }
-          ],
-          projects: [
-            { text: "MATLAB FIR Audio Filtering & C++ OOP", href: "#projects" },
-            { text: "Smart Biomass Composting System", href: "#projects" }
-          ]
-        },
         hardware: {
           title: "Hardware & Networking",
-          desc: "Microcontroller sensing, physical framing, and segmented network simulations.",
+          desc: "Wearable sensing, microcontroller telemetry, CAD drafting, and network simulations.",
           items: [
-            { label: "ESP32", note: "Microcontroller setup for sensor monitoring and automated alerts." },
-            { label: "Sensors & Framing", note: "Rain and vibration sensing paired with slotted angle bars and caster mobility." },
-            { label: "Cisco Packet Tracer", note: "Multi-building topologies, physical views, and routing verification." },
-            { label: "VLANs & VoIP", note: "Traffic segmentation, trunk links, and IP voice call routing." }
+            { label: "ESP32 & DHT22", note: "Reads temperature and humidity, computes comfort score and level, and drives buzzer alerts on GPIO." },
+            { label: "Wearable Sensors & CAD", note: "Sensor hubs, conductive wiring, smart glove/watch integration, and CAD views (SouthWest, Front, Back)." },
+            { label: "Blynk Cloud & Web Dashboard", note: "Syncs virtual pins over Wi-Fi for live readings, historical charts, and remote power/alert/buzzer toggles." },
+            { label: "Cisco Packet Tracer & VLANs", note: "Multi-building topologies, VLAN isolation, trunk links, and VoIP call routing." }
           ],
           projects: [
+            { text: "Room Comfort Measurer", href: "#projects" },
+            { text: "SGWI: Smart Glove & Watch", href: "#projects" },
             { text: "Smart Biomass Composting System", href: "#projects" },
-            { text: "AI-Assisted Movable Plant Cultivation System", href: "#projects" },
             { text: "Multi-Building VLAN & VoIP Network", href: "#projects" }
           ]
         },
         security: {
           title: "Security & Workflows",
-          desc: "Defensive security concepts, operational hygiene, and modern AI tooling.",
+          desc: "Threshold alerting, defensive security concepts, and structured reporting.",
           items: [
-            { label: "CySA+ Concepts", note: "Threat analysis, monitoring mindset, and defensive security fundamentals." },
-            { label: "Vulnerability & Incident Response", note: "Structured assessment, containment steps, and operational recovery." },
-            { label: "Security Operations", note: "Ongoing monitoring practices and safety/security awareness." },
+            { label: "Threshold & Email Alerts", note: "Flags high/low temperature or low comfort conditions and supports toggling alerts and device power." },
+            { label: "CySA+ & SecOps", note: "Defensive monitoring concepts, vulnerability management, and incident response workflows." },
             { label: "Modern AI & Docs", note: "Research organization, technical notes, and structured study summaries." }
           ],
           projects: [
-            { text: "Multi-Building VLAN & VoIP Network", href: "#projects" },
+            { text: "Room Comfort Measurer", href: "#projects" },
             { text: "Verified Credentials & Certificates", href: "#credentials" }
+          ]
+        },
+        web: {
+          title: "Web & Repo Tools",
+          desc: "Front-end markup, styling, client-side interactivity, and GitHub hosting.",
+          items: [
+            { label: "HTML & CSS", note: "Responsive layouts, custom theme variables, and clean card/panel structures." },
+            { label: "JavaScript", note: "Interactive skill panels, credential filters, image/certificate modal preview, and localStorage theme sync." },
+            { label: "Git & GitHub", note: "Managing project files, images, and static pages in your repository." }
+          ],
+          projects: [
+            { text: "Room Comfort Measurer", href: "#projects" },
+            { text: "SGWI: Smart Glove & Watch", href: "#projects" }
           ]
         },
         comms: {
           title: "Communication & Languages",
           desc: "Clear technical reporting, stakeholder alignment, and working languages.",
           items: [
-            { label: "Stakeholder Comms", note: "Active listening and clear alignment across team members and reviewers." },
-            { label: "Technical Reporting", note: "Structured summaries, project proposals, and clear written documentation." },
+            { label: "Assistive & Stakeholder Comms", note: "Designing clear visual feedback for patients/caregivers and aligning with teammates and reviewers." },
+            { label: "Technical Reporting", note: "Structured project summaries, objectives/features documentation, and clear explanations." },
             { label: "English & Filipino", note: "Academic writing, technical explanations, and everyday communication." },
             { label: "Cebuano", note: "Local communication in Southern Leyte and community contexts." }
           ],
           projects: [
-            { text: "AI-Assisted Movable Plant Cultivation System", href: "#projects" },
+            { text: "SGWI: Smart Glove & Watch", href: "#projects" },
             { text: "Education & Campus Involvement", href: "#education" }
           ]
         }
@@ -2100,7 +2201,7 @@
       const panel = document.getElementById("skillsPanel");
 
       function renderCategory(key) {
-        const data = skillData[key] || skillData.software;
+        const data = skillData[key] || skillData.hardware;
         panel.innerHTML = `
           <div class="skills-panel-head">
             <h3>${data.title}</h3>
@@ -2163,7 +2264,7 @@
         });
       });
 
-      if (panel) renderCategory("software");
+      if (panel) renderCategory("hardware");
     })();
 
     // Spotlight hover on project cards
@@ -2190,18 +2291,22 @@
       });
     });
 
-    // Certificate modal
+    // Shared image / certificate modal
     const certModal = document.getElementById("certModal");
     const certModalTitle = document.getElementById("certModalTitle");
     const certModalImg = document.getElementById("certModalImg");
     const closeCertModal = document.getElementById("closeCertModal");
 
-    document.querySelectorAll(".view-cert-btn").forEach((btn) => {
+    function openPreviewModal(title, src) {
+      certModalTitle.textContent = title || "Preview";
+      certModalImg.src = src || "";
+      certModalImg.alt = certModalTitle.textContent;
+      certModal.classList.add("open");
+    }
+
+    document.querySelectorAll(".view-cert-btn, .temp-thumb-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        certModalTitle.textContent = btn.getAttribute("data-title") || "Certificate Preview";
-        certModalImg.src = btn.getAttribute("data-src") || "";
-        certModalImg.alt = certModalTitle.textContent;
-        certModal.classList.add("open");
+        openPreviewModal(btn.getAttribute("data-title"), btn.getAttribute("data-src"));
       });
     });
 
