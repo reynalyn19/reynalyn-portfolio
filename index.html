@@ -17,16 +17,17 @@
       --bg-card: #ffffff;
       --accent: #d95d9c;
       --accent-strong: #be4382;
-      --accent-soft: rgba(217, 93, 156, 0.12);
-      --sage-soft: rgba(114, 156, 134, 0.16);
-      --amber-soft: rgba(219, 168, 98, 0.18);
+      --accent-soft: rgba(217, 93, 156, 0.14);
+      --spotlight-glow: rgba(217, 93, 156, 0.16);
+      --sage-soft: rgba(114, 156, 134, 0.18);
+      --amber-soft: rgba(219, 168, 98, 0.2);
       --text: #1f1c26;
       --text-muted: #575266;
       --text-faint: #7d778e;
       --border: rgba(31, 28, 38, 0.1);
-      --border-accent: rgba(217, 93, 156, 0.32);
+      --border-accent: rgba(217, 93, 156, 0.34);
       --shadow: 0 12px 32px rgba(31, 28, 38, 0.06);
-      --shadow-hover: 0 18px 42px rgba(217, 93, 156, 0.14);
+      --shadow-hover: 0 20px 46px rgba(217, 93, 156, 0.16);
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 10px;
@@ -40,16 +41,17 @@
       --bg-card: #232232;
       --accent: #f18bc2;
       --accent-strong: #ffa4d5;
-      --accent-soft: rgba(241, 139, 194, 0.15);
-      --sage-soft: rgba(126, 179, 152, 0.14);
-      --amber-soft: rgba(232, 184, 114, 0.14);
+      --accent-soft: rgba(241, 139, 194, 0.16);
+      --spotlight-glow: rgba(241, 139, 194, 0.18);
+      --sage-soft: rgba(126, 179, 152, 0.15);
+      --amber-soft: rgba(232, 184, 114, 0.15);
       --text: #f6f3f9;
       --text-muted: #bdb7ce;
       --text-faint: #8a849c;
       --border: rgba(255, 255, 255, 0.09);
-      --border-accent: rgba(241, 139, 194, 0.34);
-      --shadow: 0 16px 38px rgba(0, 0, 0, 0.28);
-      --shadow-hover: 0 20px 46px rgba(241, 139, 194, 0.16);
+      --border-accent: rgba(241, 139, 194, 0.36);
+      --shadow: 0 16px 38px rgba(0, 0, 0, 0.3);
+      --shadow-hover: 0 22px 48px rgba(241, 139, 194, 0.18);
     }
 
     *, *::before, *::after {
@@ -66,15 +68,69 @@
     }
 
     body {
-      background:
-        radial-gradient(ellipse 70% 45% at 88% -5%, var(--accent-soft), transparent 65%),
-        radial-gradient(ellipse 55% 40% at 8% 35%, var(--sage-soft), transparent 65%),
-        var(--bg);
+      position: relative;
+      overflow-x: hidden;
+      background: var(--bg);
       color: var(--text);
       font-family: var(--font-body);
       font-size: 16px;
       line-height: 1.65;
       min-height: 100vh;
+    }
+
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      opacity: 0.85;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      top: -140px;
+      right: -80px;
+      background: var(--accent-soft);
+    }
+
+    .orb-2 {
+      width: 440px;
+      height: 440px;
+      top: 34%;
+      left: -130px;
+      background: var(--sage-soft);
+      animation-delay: -5s;
+      animation-duration: 20s;
+    }
+
+    .orb-3 {
+      width: 380px;
+      height: 380px;
+      bottom: 4%;
+      right: 10%;
+      background: var(--amber-soft);
+      animation-delay: -9s;
+      animation-duration: 18s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(28px, -24px, 0) scale(1.06); }
+      100% { transform: translate3d(-22px, 26px, 0) scale(0.96); }
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
     }
 
     h1, h2 {
@@ -98,14 +154,24 @@
       padding: 0 24px;
     }
 
-    /* Topbar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+      z-index: 200;
+      transition: width 0.08s linear;
+    }
+
     .topbar {
       position: sticky;
       top: 0;
       z-index: 100;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
       border-bottom: 1px solid var(--border);
     }
 
@@ -119,20 +185,10 @@
       gap: 16px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .top-name {
       font-weight: 800;
       font-size: 1.02rem;
-    }
-
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px var(--accent-soft);
+      letter-spacing: 0.01em;
     }
 
     .nav-links {
@@ -198,7 +254,7 @@
     .btn-ghost:hover {
       border-color: var(--border-accent);
       background: var(--accent-soft);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
     .btn-sm {
@@ -206,7 +262,6 @@
       font-size: 0.82rem;
     }
 
-    /* Hero */
     .hero {
       padding: 64px 0 54px;
     }
@@ -242,6 +297,8 @@
     .hero h1 em {
       font-style: italic;
       color: var(--accent-strong);
+      display: inline-block;
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
     .hero-subtitle {
@@ -267,12 +324,45 @@
       font-weight: 500;
     }
 
-    .hero-card {
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
       background: var(--bg-card);
-      border: 1px solid var(--border-accent);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 26px;
+      padding: 24px 26px;
       box-shadow: var(--shadow);
+      transform-style: preserve-3d;
+      transition: transform 0.28s var(--ease), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        var(--spotlight-glow),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .spotlight-card:hover {
+      border-color: var(--border-accent);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .hero-card {
+      border-color: var(--border-accent);
+      padding: 28px 26px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -288,6 +378,12 @@
       background: var(--bg-alt);
       box-shadow: var(--shadow);
       margin-bottom: 16px;
+      animation: gentleFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
     }
 
     .profile-id-img {
@@ -315,7 +411,6 @@
       color: var(--text-muted);
     }
 
-    /* Sections */
     section.portfolio-section {
       padding: 64px 0;
       border-top: 1px solid var(--border);
@@ -353,22 +448,6 @@
       font-size: 0.96rem;
     }
 
-    .spotlight-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px 26px;
-      box-shadow: var(--shadow);
-      transition: transform 0.25s var(--ease), border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .spotlight-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-accent);
-      box-shadow: var(--shadow-hover);
-    }
-
-    /* Education */
     .edu-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -406,7 +485,6 @@
       gap: 5px;
     }
 
-    /* Skills Explorer */
     .skills-layout {
       display: grid;
       grid-template-columns: 0.95fr 1.05fr;
@@ -431,13 +509,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      transition: all 0.2s ease;
+      transition: transform 0.2s var(--ease), border-color 0.2s ease, background 0.2s ease;
     }
 
     .cat-btn:hover,
     .cat-btn.active {
       border-color: var(--border-accent);
       background: var(--accent-soft);
+      transform: translateX(4px);
     }
 
     .cat-btn strong {
@@ -465,14 +544,19 @@
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: transform 0.18s var(--ease), background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
 
-    .skill-pill:hover,
+    .skill-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-accent);
+    }
+
     .skill-pill.selected {
       background: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
+      transform: translateY(-2px);
     }
 
     .skill-detail-box {
@@ -491,7 +575,6 @@
       gap: 8px;
     }
 
-    /* Projects */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -542,7 +625,6 @@
       color: var(--text-muted);
     }
 
-    /* Footer */
     footer {
       border-top: 1px solid var(--border);
       padding: 32px 0 48px;
@@ -560,13 +642,18 @@
 
     .reveal {
       opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+      transform: translateY(18px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
     }
 
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb, .avatar-frame { animation: none !important; }
+      .reveal { opacity: 1; transform: none; transition: none; }
     }
 
     @media (max-width: 900px) {
@@ -584,14 +671,19 @@
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="#top" class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>Reynalyn Geronga Paat</span>
-      </a>
+      <a href="#top" class="top-name">Reynalyn Geronga Paat</a>
 
-      <ul class="nav-links">
+      <ul class="nav-links" id="topNavLinks">
         <li><a href="#education">Education</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
@@ -609,15 +701,15 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
-        <div>
+        <div class="reveal">
           <span class="eyebrow">BSCpE &bull; Southern Leyte State University – Sogod Campus</span>
-          <h1>Building <em>embedded systems</em>, hardware prototypes &amp; clean web pages.</h1>
+          <h1>Working with <em id="heroRotatingWord">embedded systems</em>, hardware prototypes &amp; web pages.</h1>
           <p class="hero-subtitle">
-            Computer Engineering undergraduate exploring microcontroller sensing, low-level assembly, network simulation, and structured front-end interfaces.
+            Computer Engineering student working across microcontrollers, assembly graphics, network topologies, CAD concepts, and HTML/CSS pages.
           </p>
           <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">Explore Projects</a>
-            <a href="resume.html" class="btn btn-ghost">View Résumé</a>
+            <a href="#projects" class="btn btn-primary">Projects</a>
+            <a href="resume.html" class="btn btn-ghost">Résumé</a>
           </div>
           <div class="hero-meta">
             <span>Southern Leyte, Philippines</span>
@@ -626,14 +718,14 @@
           </div>
         </div>
 
-        <aside class="hero-card reveal">
+        <aside class="spotlight-card hero-card reveal" data-tilt>
           <div class="avatar-frame">
             <img src="id-pic.png" alt="Reynalyn Geronga Paat ID photo" class="profile-id-img" />
           </div>
           <h2>Reynalyn Geronga Paat</h2>
           <p class="hero-card-role">Bachelor of Science in Computer Engineering</p>
           <p class="hero-card-note">
-            Hands-on lab work across ESP32, 8086 assembly, Cisco Packet Tracer, CAD prototyping, and responsive HTML/CSS.
+            Coursework and lab projects in ESP32, 8086 assembly, Cisco Packet Tracer, CAD, and HTML/CSS.
           </p>
         </aside>
       </div>
@@ -644,40 +736,40 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-kicker">Academic Background</span>
+            <span class="section-kicker">Education</span>
             <h2 class="section-title">Education</h2>
           </div>
           <p class="section-subtitle">
-            Educational progression from primary and secondary schooling in Southern Leyte to Computer Engineering at SLSU.
+            Primary, secondary, and tertiary education timeline.
           </p>
         </div>
 
         <div class="edu-grid">
-          <article class="spotlight-card edu-card reveal">
+          <article class="spotlight-card edu-card reveal" data-tilt>
             <span class="edu-level">Primary</span>
             <h3>Nahulid Elementary School</h3>
             <p class="edu-years">2011 – 2017</p>
             <ul class="edu-list">
-              <li>Completed foundational elementary education.</li>
+              <li>Elementary education completed.</li>
             </ul>
           </article>
 
-          <article class="spotlight-card edu-card reveal">
+          <article class="spotlight-card edu-card reveal" data-tilt>
             <span class="edu-level">Secondary</span>
             <h3>Rito Monte de Ramos Sr. Memorial Nahaong National High School</h3>
             <p class="edu-years">2017 – 2023</p>
             <ul class="edu-list">
-              <li>Completed junior and senior high school education.</li>
+              <li>Junior and senior high school completed.</li>
             </ul>
           </article>
 
-          <article class="spotlight-card edu-card reveal">
+          <article class="spotlight-card edu-card reveal" data-tilt>
             <span class="edu-level">Tertiary</span>
             <h3>Southern Leyte State University – Sogod Campus</h3>
             <p class="edu-years">2023 – Present</p>
             <ul class="edu-list">
               <li><strong>Program:</strong> Bachelor of Science in Computer Engineering (BSCpE)</li>
-              <li><strong>Focus:</strong> Embedded systems, digital logic, assembly, networking &amp; web interfaces</li>
+              <li><strong>Focus:</strong> Embedded systems, assembly, networking, CAD &amp; web pages</li>
             </ul>
           </article>
         </div>
@@ -689,11 +781,11 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-kicker">Interactive Explorer</span>
-            <h2 class="section-title">Technical &amp; Foundational Skills</h2>
+            <span class="section-kicker">Skills</span>
+            <h2 class="section-title">Technical &amp; General Skills</h2>
           </div>
           <p class="section-subtitle">
-            Select a category and click any skill pill to inspect context and jump to related projects.
+            Select a category and click a skill pill for details and project links.
           </p>
         </div>
 
@@ -708,7 +800,7 @@
             <div class="skill-pills" id="skillPillsWrap"></div>
 
             <div class="skill-detail-box" id="skillDetailBox">
-              Click a skill pill above to see how it is applied in coursework and lab builds.
+              Select a skill pill to view details.
             </div>
 
             <div class="related-links" id="relatedProjectsWrap"></div>
@@ -722,65 +814,64 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-kicker">Selected Work</span>
+            <span class="section-kicker">Projects</span>
             <h2 class="section-title">Projects</h2>
           </div>
           <p class="section-subtitle">
-            Embedded IoT dashboards, assembly graphics exercises, web pages, CAD proposals, and network topologies.
+            Demos are provided for My Hometown: Libagon and My Pet; other projects include explanations and pictures.
           </p>
         </div>
 
         <div class="projects-grid">
-          <!-- Room Comfort Measurer -->
-          <article class="spotlight-card project-card reveal" id="proj-room-comfort">
+          <!-- Room Comfort Measurer (Explanation + Pictures only, no demo) -->
+          <article class="spotlight-card project-card reveal" data-tilt id="proj-room-comfort">
             <div class="project-top">
-              <span class="project-domain">Embedded Systems &bull; ESP32 &amp; Blynk</span>
+              <span class="project-domain">Explanation &amp; Pictures</span>
               <h3>Room Comfort Measurer</h3>
               <p>
-                ESP32 and DHT22 room comfort monitoring device with Wi-Fi telemetry, Comfort Score and Comfort Level tracking, threshold alerts, and a Blynk Web Dashboard.
+                ESP32 and DHT22 room comfort project with Comfort Score and Comfort Level logic, Blynk virtual pins V0–V7, notes, and pictures.
               </p>
             </div>
             <div>
               <div class="tag-row" style="margin-bottom:14px;">
                 <span class="tag">ESP32</span>
                 <span class="tag">DHT22</span>
-                <span class="tag">Blynk Cloud</span>
-                <span class="tag">Virtual Pins V0–V7</span>
+                <span class="tag">Blynk</span>
+                <span class="tag">V0–V7</span>
               </div>
-              <a href="room-comfort-measurer.html" class="btn btn-primary btn-sm">Open Case Study &amp; Sim</a>
+              <a href="room-comfort-measurer.html" class="btn btn-ghost btn-sm">Explanation &amp; Pictures</a>
             </div>
           </article>
 
-          <!-- My Hometown: Libagon -->
-          <article class="spotlight-card project-card reveal" id="proj-my-hometown">
+          <!-- My Hometown: Libagon (Demo) -->
+          <article class="spotlight-card project-card reveal" data-tilt id="proj-my-hometown">
             <div class="project-top">
-              <span class="project-domain">Web Development &bull; GitHub Pages</span>
+              <span class="project-domain">Demo &amp; Case Study</span>
               <h3>My Hometown: Libagon</h3>
               <p>
-                A multi-section HTML and CSS website showcasing Libagon, Southern Leyte—featuring local highlights, landmarks, culture, and visual captures.
+                HTML and CSS website about Libagon, Southern Leyte with sections, photos, and a live site demo.
               </p>
             </div>
             <div>
               <div class="tag-row" style="margin-bottom:14px;">
-                <span class="tag">HTML5</span>
-                <span class="tag">CSS3</span>
-                <span class="tag">Responsive Layout</span>
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
                 <span class="tag">GitHub Pages</span>
               </div>
               <div class="tag-row" style="gap:8px;">
-                <a href="my-hometown-libagon.html" class="btn btn-primary btn-sm">Open Case Study</a>
-                <a href="https://reynalyn19.github.io/libagon-hometown/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Visit Live Site</a>
+                <a href="my-hometown-libagon.html" class="btn btn-primary btn-sm">Case Study &amp; Demo</a>
+                <a href="https://reynalyn19.github.io/libagon-hometown/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Live Demo</a>
               </div>
             </div>
           </article>
 
-          <!-- Pixel Art Using Assembly -->
-          <article class="spotlight-card project-card reveal" id="proj-pixel-art">
+          <!-- Pixel Art Using Assembly (Explanation + Pictures only, no demo) -->
+          <article class="spotlight-card project-card reveal" data-tilt id="proj-pixel-art">
             <div class="project-top">
-              <span class="project-domain">emu8086 graphics exercise</span>
+              <span class="project-domain">Explanation &amp; Pictures</span>
               <h3>Pixel Art Using Assembly</h3>
               <p>
-                An assembly graphics exercise that uses BIOS video services to assemble colored screen cells into pixel art.
+                An emu8086 graphics exercise in 8086 assembly using BIOS INT 10h to arrange screen cells into pixel art, with notes and pictures.
               </p>
             </div>
             <div>
@@ -789,17 +880,17 @@
                 <span class="tag">emu8086</span>
                 <span class="tag">BIOS INT 10h</span>
               </div>
-              <a href="pixel-art-assembly.html" class="btn btn-ghost btn-sm">View Output &amp; Notes</a>
+              <a href="pixel-art-assembly.html" class="btn btn-ghost btn-sm">Explanation &amp; Pictures</a>
             </div>
           </article>
 
-          <!-- My Pet -->
-          <article class="spotlight-card project-card reveal" id="proj-my-pet">
+          <!-- My Pet (Demo) -->
+          <article class="spotlight-card project-card reveal" data-tilt id="proj-my-pet">
             <div class="project-top">
-              <span class="project-domain">Web Development &bull; Academic Website</span>
+              <span class="project-domain">Demo &amp; Case Study</span>
               <h3>My Pet</h3>
               <p>
-                A personal HTML and CSS website featuring an introduction, weekly meal plan, daily routine, photo gallery, and interactive preview.
+                HTML and CSS website featuring an introduction, weekly meal plan, daily routine, photo gallery, and demo preview.
               </p>
             </div>
             <div>
@@ -809,38 +900,37 @@
                 <span class="tag">Tables</span>
                 <span class="tag">Anchor navigation</span>
               </div>
-              <a href="my-pet.html" class="btn btn-ghost btn-sm">Open Case Study &amp; Demo</a>
+              <a href="my-pet.html" class="btn btn-primary btn-sm">Case Study &amp; Demo</a>
             </div>
           </article>
 
           <!-- Smart Glove - Watch Interface (SGWI) -->
-          <article class="spotlight-card project-card reveal" id="proj-sgwi">
+          <article class="spotlight-card project-card reveal" data-tilt id="proj-sgwi">
             <div class="project-top">
-              <span class="project-domain">Hardware &amp; Wearable CAD Proposal</span>
+              <span class="project-domain">Explanation &amp; Pictures</span>
               <h3>Smart Glove - Watch Interface (SGWI)</h3>
               <p>
-                Wearable glove-to-watch interface concept combining tactile gesture input and wrist-mounted display ergonomics with 3D CAD design specifications.
+                Wearable glove and watch interface CAD design concept with technical notes and visual layout.
               </p>
             </div>
             <div class="tag-row">
-              <span class="tag">CAD Design</span>
+              <span class="tag">CAD</span>
               <span class="tag">Wearable Concept</span>
-              <span class="tag">Human-Machine Interface</span>
             </div>
           </article>
 
-          <!-- Multi-Building VoIP & VLAN Network -->
-          <article class="spotlight-card project-card reveal" id="proj-voip">
+          <!-- Multi-Building VLAN & VoIP Topology -->
+          <article class="spotlight-card project-card reveal" data-tilt id="proj-voip">
             <div class="project-top">
-              <span class="project-domain">Hardware &amp; Networking</span>
+              <span class="project-domain">Explanation &amp; Pictures</span>
               <h3>Multi-Building VLAN &amp; VoIP Topology</h3>
               <p>
-                Simulated multi-building network in Cisco Packet Tracer featuring VLAN segmentation, trunk links, physical-view layout, and IP voice call routing.
+                Cisco Packet Tracer network topology with VLANs, trunk links, physical view, and VoIP routing.
               </p>
             </div>
             <div class="tag-row">
               <span class="tag">Cisco Packet Tracer</span>
-              <span class="tag">VLANs</span>
+              <span class="tag">VLAN</span>
               <span class="tag">Trunking</span>
               <span class="tag">VoIP</span>
             </div>
@@ -855,17 +945,17 @@
         <div class="section-head reveal">
           <div>
             <span class="section-kicker">Contact</span>
-            <h2 class="section-title">Get in Touch</h2>
+            <h2 class="section-title">Contact</h2>
           </div>
           <p class="section-subtitle">
-            Reach out via phone, email, Facebook, or LinkedIn.
+            Phone, email, Facebook, and LinkedIn.
           </p>
         </div>
 
         <div class="projects-grid">
-          <div class="spotlight-card project-card reveal">
+          <div class="spotlight-card project-card reveal" data-tilt>
             <div class="project-top">
-              <span class="project-domain">Direct Contact</span>
+              <span class="project-domain">Direct</span>
               <h3>Phone &amp; Email</h3>
               <ul class="edu-list" style="margin-top:10px;">
                 <li><strong>Phone:</strong> <a href="tel:+639066535938" style="text-decoration:underline; text-underline-offset:3px;">09066535938</a></li>
@@ -873,13 +963,13 @@
               </ul>
             </div>
             <div class="tag-row">
-              <a href="mailto:reynpaat19@gmail.com" class="btn btn-primary btn-sm">Send Email</a>
+              <a href="mailto:reynpaat19@gmail.com" class="btn btn-primary btn-sm">Email</a>
             </div>
           </div>
 
-          <div class="spotlight-card project-card reveal">
+          <div class="spotlight-card project-card reveal" data-tilt>
             <div class="project-top">
-              <span class="project-domain">Social &amp; Professional</span>
+              <span class="project-domain">Profiles</span>
               <h3>Facebook &amp; LinkedIn</h3>
               <ul class="edu-list" style="margin-top:10px;">
                 <li><strong>Facebook:</strong> <a href="https://www.facebook.com/reynalyn.paat" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; text-underline-offset:3px;">facebook.com/reynalyn.paat</a></li>
@@ -887,8 +977,8 @@
               </ul>
             </div>
             <div class="tag-row">
-              <a href="https://www.linkedin.com/in/reynalyn-paat-41b39b427" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">LinkedIn Profile</a>
-              <a href="https://www.facebook.com/reynalyn.paat" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Facebook Profile</a>
+              <a href="https://www.linkedin.com/in/reynalyn-paat-41b39b427" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">LinkedIn</a>
+              <a href="https://www.facebook.com/reynalyn.paat" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Facebook</a>
             </div>
           </div>
         </div>
@@ -898,7 +988,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>&copy; <span id="yr"></span> Reynalyn Geronga Paat &bull; SLSU – Sogod Campus</span>
+      <span>Reynalyn Geronga Paat</span>
       <div style="display:flex; flex-wrap:wrap; gap:14px;">
         <a href="mailto:reynpaat19@gmail.com">reynpaat19@gmail.com</a>
         <a href="https://www.facebook.com/reynalyn.paat" target="_blank" rel="noopener noreferrer">Facebook</a>
@@ -909,10 +999,6 @@
   </footer>
 
   <script>
-    // Year
-    document.getElementById("yr").textContent = new Date().getFullYear();
-
-    // Theme toggle synced via localStorage
     const themeToggleBtn = document.getElementById("themeToggleBtn");
     const htmlEl = document.documentElement;
     function applyTheme(mode) {
@@ -927,12 +1013,79 @@
       applyTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
     });
 
-    // Scroll reveal
+    const rotatingWordEl = document.getElementById("heroRotatingWord");
+    const focusPhrases = [
+      "embedded systems",
+      "8086 assembly",
+      "VLAN topologies",
+      "HTML & CSS"
+    ];
+    let phraseIdx = 0;
+    setInterval(() => {
+      phraseIdx = (phraseIdx + 1) % focusPhrases.length;
+      rotatingWordEl.style.opacity = "0";
+      rotatingWordEl.style.transform = "translateY(6px)";
+      setTimeout(() => {
+        rotatingWordEl.textContent = focusPhrases[phraseIdx];
+        rotatingWordEl.style.opacity = "1";
+        rotatingWordEl.style.transform = "translateY(0)";
+      }, 240);
+    }, 3200);
+
+    document.querySelectorAll(".spotlight-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty("--mx", `${x}px`);
+        card.style.setProperty("--my", `${y}px`);
+
+        if (card.hasAttribute("data-tilt")) {
+          const rx = ((y / rect.height) - 0.5) * -5;
+          const ry = ((x / rect.width) - 0.5) * 5;
+          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+        }
+      });
+
+      card.addEventListener("pointerleave", () => {
+        if (card.hasAttribute("data-tilt")) {
+          card.style.transform = "";
+        }
+      });
+    });
+
+    const scrollProgressEl = document.getElementById("scrollProgress");
+    const navAnchors = document.querySelectorAll("#topNavLinks a");
+    const sectionIds = ["education", "skills", "projects", "contact"];
+
+    function onScrollUpdate() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      scrollProgressEl.style.width = `${pct}%`;
+
+      let currentSection = "";
+      sectionIds.forEach((id) => {
+        const sec = document.getElementById(id);
+        if (sec && scrollTop >= sec.offsetTop - 140) {
+          currentSection = id;
+        }
+      });
+
+      navAnchors.forEach((a) => {
+        a.classList.toggle("active", a.getAttribute("href") === `#${currentSection}`);
+      });
+    }
+
+    window.addEventListener("scroll", onScrollUpdate, { passive: true });
+    onScrollUpdate();
+
     const revealEls = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
+        entries.forEach((entry, idx) => {
           if (entry.isIntersecting) {
+            entry.target.style.transitionDelay = `${(idx % 3) * 80}ms`;
             entry.target.classList.add("visible");
             io.unobserve(entry.target);
           }
@@ -943,16 +1096,15 @@
       revealEls.forEach((el) => el.classList.add("visible"));
     }
 
-    // 6-Category Technical Skills Explorer
     const SKILL_CATEGORIES = [
       {
         id: "software",
         label: "Software Development",
-        desc: "Programming logic, low-level routines, and structured web markup.",
+        desc: "Programming logic, assembly routines, and HTML/CSS pages.",
         skills: [
-          { name: "C / C++", note: "Loop control, modular functions, input validation, and embedded/console logic." },
-          { name: "8086 assembly", note: "Low-level register operations, screen cell addressing, and BIOS INT 10h routines." },
-          { name: "HTML5 & CSS3", note: "Semantic page layout, responsive grids, tables, anchor navigation, and theme variables." }
+          { name: "C / C++", note: "Loops, functions, conditions, and lab programming exercises." },
+          { name: "8086 assembly", note: "Registers, screen cells, and BIOS INT 10h in emu8086." },
+          { name: "HTML & CSS", note: "Page structure, tables, anchor navigation, and layouts." }
         ],
         links: [
           { text: "My Hometown: Libagon", href: "my-hometown-libagon.html" },
@@ -963,70 +1115,66 @@
       {
         id: "hardware",
         label: "Hardware and Networking",
-        desc: "Microcontrollers, sensors, actuators, and segmented network simulations.",
+        desc: "Microcontrollers, sensors, and Cisco Packet Tracer topologies.",
         skills: [
-          { name: "ESP32 & Microcontrollers", note: "Sensor polling, GPIO pin mapping, alert thresholds, and Wi-Fi cloud telemetry." },
-          { name: "Sensors & Modules", note: "DHT22 temperature & humidity sensing, status indicators, and local alert logic." },
-          { name: "Cisco Packet Tracer", note: "VLAN segmentation, trunk lines, physical topologies, and VoIP call routing." }
+          { name: "ESP32 & Sensors", note: "DHT22 temperature and humidity readings with alert logic." },
+          { name: "Cisco Packet Tracer", note: "VLANs, trunking, physical view, and VoIP." }
         ],
         links: [
           { text: "Room Comfort Measurer", href: "room-comfort-measurer.html" },
-          { text: "VLAN & VoIP Topology", href: "#proj-voip" }
+          { text: "Multi-Building VLAN & VoIP Topology", href: "#proj-voip" }
         ]
       },
       {
         id: "digital",
         label: "Digital Tools",
-        desc: "Version hosting, emulators, cloud IoT dashboards, and visual asset prep.",
+        desc: "Repositories, emulators, and IoT dashboards.",
         skills: [
-          { name: "GitHub & GitHub Pages", note: "Repository management, static HTML/CSS subpages, and live site publishing." },
-          { name: "emu8086", note: "Assembling and testing 8086 graphics and character screen exercises." },
-          { name: "Blynk Cloud", note: "Virtual pins (V0–V7), live gauges, historical charts, and remote toggles." }
+          { name: "GitHub & GitHub Pages", note: "Hosting portfolio and project pages." },
+          { name: "emu8086", note: "Assembling and testing 8086 graphics exercises." },
+          { name: "Blynk", note: "Virtual pins V0–V7 for room comfort data." }
         ],
         links: [
           { text: "Room Comfort Measurer", href: "room-comfort-measurer.html" },
-          { text: "My Hometown: Libagon", href: "my-hometown-libagon.html" },
           { text: "Pixel Art Using Assembly", href: "pixel-art-assembly.html" }
         ]
       },
       {
         id: "engineering",
         label: "Engineering Tools",
-        desc: "3D CAD proposals, technical feasibility specs, and signal/system analysis.",
+        desc: "CAD concepts and engineering lab tools.",
         skills: [
-          { name: "CAD & Prototyping", note: "Concept modeling and physical enclosure/wearable design such as SGWI." },
-          { name: "MATLAB & DSP", note: "Matrix operations, waveform plotting, and digital signal processing workflows." },
-          { name: "System Block Diagrams", note: "Mapping hardware inputs, controller logic, and cloud/actuator outputs." }
+          { name: "CAD Design", note: "Smart Glove - Watch Interface (SGWI) wearable concept." },
+          { name: "MATLAB", note: "Lab computations and signal/matrix exercises." }
         ],
         links: [
-          { text: "Room Comfort Measurer", href: "room-comfort-measurer.html" },
-          { text: "Smart Glove - Watch Interface", href: "#proj-sgwi" }
+          { text: "Smart Glove - Watch Interface (SGWI)", href: "#proj-sgwi" }
         ]
       },
       {
         id: "personal",
         label: "Personal Skills",
-        desc: "Collaboration, clear technical writing, and structured problem-solving.",
+        desc: "Teamwork, documentation, and communication.",
         skills: [
-          { name: "Team Collaboration", note: "Coordinating group lab builds, documentation, and presentation walkthroughs." },
-          { name: "Technical Writing", note: "Summarizing objectives, implementation steps, thresholds, and test results clearly." },
-          { name: "Active Listening & Care", note: "Clear stakeholder communication and attentive follow-through on requirements." }
+          { name: "Teamwork", note: "Collaborating on group coursework and lab tasks." },
+          { name: "Documentation", note: "Writing project notes, tables, and summaries." },
+          { name: "Communication", note: "Listening and coordinating clearly with peers." }
         ],
         links: [
-          { text: "View Résumé", href: "resume.html" }
+          { text: "Résumé", href: "resume.html" }
         ]
       },
       {
         id: "languages",
         label: "Languages",
-        desc: "Written and spoken communication across academic and community contexts.",
+        desc: "Spoken and written languages.",
         skills: [
-          { name: "English", note: "Technical documentation, lab reports, coursework, and web interfaces." },
-          { name: "Filipino / Tagalog", note: "Narrative writing, essays, and everyday communication." },
-          { name: "Cebuano / Bisaya", note: "Local communication in Southern Leyte and campus life." }
+          { name: "English", note: "Coursework, documentation, and web pages." },
+          { name: "Tagalog", note: "Writing and everyday conversation." },
+          { name: "Bisaya / Cebuano", note: "Local and campus communication." }
         ],
         links: [
-          { text: "Get in Touch", href: "#contact" }
+          { text: "Contact", href: "#contact" }
         ]
       }
     ];
@@ -1039,10 +1187,7 @@
     const skillDetailBox = document.getElementById("skillDetailBox");
     const relatedProjectsWrap = document.getElementById("relatedProjectsWrap");
 
-    let currentCatIndex = 0;
-
     function renderCategory(idx) {
-      currentCatIndex = idx;
       const cat = SKILL_CATEGORIES[idx];
 
       document.querySelectorAll(".cat-btn").forEach((b, i) => {
@@ -1050,7 +1195,7 @@
         b.setAttribute("aria-selected", String(i === idx));
       });
 
-      activeCatLabel.textContent = `Category ${idx + 1} of ${SKILL_CATEGORIES.length}`;
+      activeCatLabel.textContent = `${idx + 1} / ${SKILL_CATEGORIES.length}`;
       activeCatTitle.textContent = cat.label;
       activeCatDesc.textContent = cat.desc;
 
@@ -1088,7 +1233,7 @@
       btn.className = "cat-btn" + (idx === 0 ? " active" : "");
       btn.setAttribute("role", "tab");
       btn.setAttribute("aria-selected", String(idx === 0));
-      btn.innerHTML = `<div><strong>${cat.label}</strong><span>${cat.skills.length} skills</span></div><span>›</span>`;
+      btn.innerHTML = `<div><strong>${cat.label}</strong><span>${cat.skills.length} items</span></div><span>›</span>`;
       btn.addEventListener("click", () => renderCategory(idx));
       catListEl.appendChild(btn);
     });
