@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reynalyn Geronga Paat | BS Computer Engineering Portfolio</title>
+  <title>Reynalyn Geronga Paat | BSCpE Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -26,6 +26,7 @@
       --border: rgba(31, 28, 38, 0.1);
       --border-accent: rgba(217, 93, 156, 0.32);
       --shadow: 0 12px 32px rgba(31, 28, 38, 0.06);
+      --shadow-hover: 0 18px 42px rgba(217, 93, 156, 0.14);
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 10px;
@@ -48,6 +49,7 @@
       --border: rgba(255, 255, 255, 0.09);
       --border-accent: rgba(241, 139, 194, 0.34);
       --shadow: 0 16px 38px rgba(0, 0, 0, 0.28);
+      --shadow-hover: 0 20px 46px rgba(241, 139, 194, 0.16);
     }
 
     *, *::before, *::after {
@@ -61,7 +63,6 @@
       background: var(--bg);
       color: var(--text);
       font-family: var(--font-body);
-      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     body {
@@ -73,9 +74,7 @@
       font-family: var(--font-body);
       font-size: 16px;
       line-height: 1.65;
-      overflow-x: hidden;
       min-height: 100vh;
-      transition: background 0.3s ease, color 0.3s ease;
     }
 
     h1, h2 {
@@ -87,12 +86,7 @@
       text-decoration: none;
     }
 
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    button, input, textarea {
+    button {
       font-family: var(--font-body);
       color: inherit;
     }
@@ -104,80 +98,63 @@
       padding: 0 24px;
     }
 
-    /* Scroll progress */
-    .scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-strong));
-      z-index: 1200;
-      transition: width 0.08s linear;
-    }
-
-    /* Navbar */
-    .navbar {
+    /* Topbar */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 1000;
+      z-index: 100;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav-inner {
+    .topbar-inner {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 13px 24px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
     }
 
     .brand {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: -0.01em;
+      font-weight: 800;
+      font-size: 1.02rem;
     }
 
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      border: 1px solid var(--border-accent);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 0.8rem;
-      color: var(--accent-strong);
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       list-style: none;
     }
 
     .nav-links a {
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 500;
+      font-size: 0.9rem;
+      font-weight: 600;
       color: var(--text-muted);
-      transition: color 0.2s ease, background 0.2s ease;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .nav-links a:hover {
-      color: var(--text);
+    .nav-links a:hover,
+    .nav-links a.active {
       background: var(--accent-soft);
+      color: var(--accent-strong);
     }
 
     .nav-actions {
@@ -193,8 +170,8 @@
       gap: 7px;
       padding: 10px 18px;
       border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-size: 0.9rem;
+      font-weight: 700;
       border: 1px solid transparent;
       cursor: pointer;
       transition: transform 0.22s var(--ease), background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
@@ -209,6 +186,7 @@
     .btn-primary:hover {
       background: var(--accent-strong);
       transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
     }
 
     .btn-ghost {
@@ -220,55 +198,23 @@
     .btn-ghost:hover {
       border-color: var(--border-accent);
       background: var(--accent-soft);
-      transform: translateY(-2px);
-    }
-
-    .btn-sm {
-      padding: 7px 13px;
-      font-size: 0.82rem;
-    }
-
-    .theme-toggle {
-      padding: 7px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border-accent);
-      background: var(--bg-card);
-      color: var(--text);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .theme-toggle:hover {
-      background: var(--accent-soft);
       transform: translateY(-1px);
     }
 
-    .menu-toggle {
-      display: none;
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 0.82rem;
     }
 
     /* Hero */
     .hero {
-      padding: 64px 0 36px;
+      padding: 64px 0 54px;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.85fr;
-      gap: 40px;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
       align-items: center;
     }
 
@@ -279,307 +225,343 @@
       padding: 6px 14px;
       border-radius: 999px;
       background: var(--accent-soft);
-      border: 1px solid var(--border-accent);
       color: var(--accent-strong);
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       margin-bottom: 18px;
     }
 
-    .dot-pulse {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.6; }
-    }
-
     .hero h1 {
-      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-size: clamp(2.4rem, 5vw, 3.85rem);
       font-weight: 700;
       line-height: 1.1;
       letter-spacing: -0.02em;
-      margin-bottom: 14px;
-    }
-
-    .ticker-line {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--accent-strong);
       margin-bottom: 16px;
-      min-height: 1.5em;
     }
 
-    .hero-copy {
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent-strong);
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
       color: var(--text-muted);
-      font-size: 1rem;
-      max-width: 56ch;
-      margin-bottom: 26px;
-    }
-
-    .hero-copy strong {
-      color: var(--text);
+      max-width: 58ch;
+      margin-bottom: 24px;
     }
 
     .hero-cta {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 30px;
+      margin-bottom: 24px;
     }
 
-    /* Clickable Stat Buttons */
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.88rem;
+      color: var(--text-faint);
+      font-weight: 500;
     }
 
-    .stat-btn {
-      text-align: left;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(31, 28, 38, 0.04);
-      transition: transform 0.2s var(--ease), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .stat-btn:hover {
-      border-color: var(--border-accent);
-      background: var(--accent-soft);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow);
-    }
-
-    .stat-btn:active {
-      transform: translateY(0);
-    }
-
-    .stat-btn strong {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.2;
-    }
-
-    .stat-btn span {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* Profile Card */
-    .hud-frame {
+    .hero-card {
       background: var(--bg-card);
       border: 1px solid var(--border-accent);
-      border-radius: 22px;
-      padding: 18px;
+      border-radius: var(--radius-lg);
+      padding: 26px;
       box-shadow: var(--shadow);
-      transition: transform 0.2s var(--ease), background 0.3s ease;
-    }
-
-    .hud-top {
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 12px;
+      text-align: center;
     }
 
-    .hud-tag {
-      color: var(--accent-strong);
-      background: var(--accent-soft);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .portrait-stage {
-      border-radius: 16px;
+    .avatar-frame {
+      width: 176px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
       overflow: hidden;
-      aspect-ratio: 4 / 4.2;
-      background:
-        radial-gradient(circle at 30% 20%, var(--accent-soft), transparent 60%),
-        linear-gradient(155deg, var(--amber-soft), var(--sage-soft));
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
+      border: 3px solid var(--border-accent);
+      background: var(--bg-alt);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
     }
 
-    .portrait-stage img {
+    .profile-id-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
+      display: block;
     }
 
-    .monogram-fallback {
-      text-align: center;
-      padding: 24px;
+    .hero-card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 4px;
     }
 
-    .monogram-ring {
-      width: 118px;
-      height: 118px;
-      border-radius: 50%;
-      margin: 0 auto 14px;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 2.9rem;
-      color: var(--accent-strong);
-      background: var(--bg-card);
-      border: 1.5px solid var(--border-accent);
-      box-shadow: var(--shadow);
-    }
-
-    .monogram-fallback p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .hud-footer {
-      margin-top: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    .hud-footer strong {
-      color: var(--text);
-    }
-
-    /* Marquee Strip */
-    .marquee-wrap {
-      padding: 12px 0 20px;
-    }
-
-    .skill-marquee {
-      width: 100%;
-      overflow: hidden;
-      padding: 8px 0;
-      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-      -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-    }
-
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marqueeScroll 30s linear infinite;
-    }
-
-    .skill-marquee:hover .marquee-track {
-      animation-play-state: paused;
-    }
-
-    .marquee-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding-right: 10px;
-    }
-
-    .tech-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 14px rgba(31, 28, 38, 0.04);
-      white-space: nowrap;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .tech-chip:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-1px);
-    }
-
-    .chip-code {
-      font-size: 0.72rem;
+    .hero-card-role {
+      font-size: 0.88rem;
       font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--accent-soft);
       color: var(--accent-strong);
+      margin-bottom: 12px;
     }
 
-    .chip-name {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+    .hero-card-note {
+      font-size: 0.9rem;
+      color: var(--text-muted);
     }
 
     /* Sections */
     section.portfolio-section {
-      padding: 76px 0;
+      padding: 64px 0;
       border-top: 1px solid var(--border);
-      scroll-margin-top: 72px;
-      transition: background-color 0.35s ease;
-    }
-
-    section.portfolio-section.section-ping {
-      background-color: var(--accent-soft);
+      scroll-margin-top: 68px;
     }
 
     .section-head {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: flex-end;
-      gap: 18px;
-      margin-bottom: 34px;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
     }
 
     .section-kicker {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent-strong);
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
+      color: var(--accent-strong);
       margin-bottom: 6px;
-      display: block;
     }
 
     .section-title {
-      font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+      font-size: clamp(1.75rem, 3.4vw, 2.5rem);
       font-weight: 700;
       line-height: 1.15;
     }
 
     .section-subtitle {
-      max-width: 46ch;
       color: var(--text-muted);
+      max-width: 50ch;
+      font-size: 0.96rem;
+    }
+
+    .spotlight-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s var(--ease), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .spotlight-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-accent);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Education */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .edu-level {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-strong);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .edu-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .edu-years {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-faint);
+      margin-bottom: 10px;
+    }
+
+    .edu-list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: grid;
+      gap: 5px;
+    }
+
+    /* Skills Explorer */
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .category-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .cat-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .cat-btn:hover,
+    .cat-btn.active {
+      border-color: var(--border-accent);
+      background: var(--accent-soft);
+    }
+
+    .cat-btn strong {
       font-size: 0.95rem;
+      display: block;
+    }
+
+    .cat-btn span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .skill-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .skill-pill:hover,
+    .skill-pill.selected {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .skill-detail-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .related-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .project-domain {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-strong);
+      margin-bottom: 6px;
+    }
+
+    .project-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .project-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
     }
 
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+      transform: translateY(14px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
     }
 
     .reveal.visible {
@@ -587,1491 +569,531 @@
       transform: translateY(0);
     }
 
-    /* 1. About */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .about-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow);
-    }
-
-    .about-card p + p {
-      margin-top: 14px;
-    }
-
-    .about-card p {
-      color: var(--text-muted);
-    }
-
-    .about-card strong {
-      color: var(--text);
-    }
-
-    .highlights-stack {
-      display: grid;
-      gap: 14px;
-      transition: transform 0.2s var(--ease);
-    }
-
-    .highlight-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .highlight-item:hover {
-      border-color: var(--border-accent);
-      transform: translateX(4px);
-    }
-
-    .highlight-item h3 {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--accent-strong);
-      margin-bottom: 4px;
-    }
-
-    .highlight-item p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    /* 2. Education */
-    .timeline {
-      position: relative;
-      padding-left: 32px;
-      display: grid;
-      gap: 20px;
-    }
-
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 8px;
-      top: 8px;
-      bottom: 8px;
-      width: 2px;
-      background: var(--border);
-    }
-
-    .timeline-sweep {
-      position: absolute;
-      left: 8px;
-      top: 8px;
-      width: 2px;
-      height: 0%;
-      background: var(--accent);
-      transition: height 0.2s linear;
-    }
-
-    .edu-card {
-      position: relative;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px 28px;
-      box-shadow: var(--shadow);
-    }
-
-    .edu-node {
-      position: absolute;
-      left: -30px;
-      top: 28px;
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: var(--bg-card);
-      border: 2.5px solid var(--accent);
-    }
-
-    .edu-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-
-    .edu-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-    }
-
-    .edu-period {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--accent-strong);
-      background: var(--accent-soft);
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .edu-school {
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-bottom: 10px;
-      font-size: 0.92rem;
-    }
-
-    .edu-list {
-      padding-left: 18px;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    .edu-list li + li {
-      margin-top: 5px;
-    }
-
-    /* 3. Technical Skills */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-
-    .skill-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow);
-      transform-style: preserve-3d;
-      transition: transform 0.2s var(--ease), border-color 0.2s ease;
-    }
-
-    .skill-card:hover {
-      border-color: var(--border-accent);
-    }
-
-    .skill-card h3 {
-      font-size: 1.04rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-      color: var(--accent-strong);
-    }
-
-    .skill-desc {
-      font-size: 0.85rem;
-      color: var(--text-faint);
-      margin-bottom: 16px;
-    }
-
-    .meter {
-      margin-bottom: 13px;
-    }
-
-    .meter:last-child {
-      margin-bottom: 0;
-    }
-
-    .meter-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.86rem;
-      font-weight: 500;
-      margin-bottom: 6px;
-    }
-
-    .meter-label span:last-child {
-      font-weight: 700;
-      color: var(--accent-strong);
-      font-size: 0.82rem;
-    }
-
-    .meter-track {
-      height: 7px;
-      border-radius: 999px;
-      background: var(--bg-alt);
-      overflow: hidden;
-    }
-
-    .meter-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-strong));
-      transition: width 1s var(--ease);
-    }
-
-    /* 4. Projects */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-      gap: 20px;
-    }
-
-    .spotlight-card {
-      position: relative;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .spotlight-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        320px circle at var(--mx, 50%) var(--my, 50%),
-        var(--accent-soft),
-        transparent 70%
-      );
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
-    }
-
-    .spotlight-card:hover::before {
-      opacity: 1;
-    }
-
-    .spotlight-card:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-3px);
-    }
-
-    .project-top {
-      position: relative;
-      z-index: 1;
-    }
-
-    .project-domain {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent-strong);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .project-card h3 {
-      font-size: 1.1rem;
-      font-weight: 700;
-      line-height: 1.3;
-      margin-bottom: 8px;
-    }
-
-    .project-card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .tag {
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
-
-    /* 5. Credentials */
-    .filter-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-
-    .tab-btn {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-muted);
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn:hover {
-      border-color: var(--border-accent);
-      color: var(--text);
-    }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    .credentials-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .cred-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .cred-card.hidden {
-      display: none;
-    }
-
-    .cred-card:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-2px);
-    }
-
-    .cred-issuer {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--accent-strong);
-      margin-bottom: 4px;
-      display: block;
-    }
-
-    .cred-card h3 {
-      font-size: 0.98rem;
-      font-weight: 700;
-      line-height: 1.35;
-      margin-bottom: 4px;
-    }
-
-    .cred-meta {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .cred-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-
-    .badge-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-faint);
-    }
-
-    .view-cert-btn {
-      background: var(--accent-soft);
-      border: 1px solid var(--border-accent);
-      color: var(--accent-strong);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .view-cert-btn:hover {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    /* Certificate Modal */
-    .cert-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(16, 15, 24, 0.72);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 2000;
-    }
-
-    .cert-modal.open {
-      display: flex;
-    }
-
-    .cert-modal-box {
-      max-width: 800px;
-      width: 100%;
-      background: var(--bg-card);
-      border: 1px solid var(--border-accent);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .cert-modal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .cert-modal-top h3 {
-      font-size: 1.02rem;
-      font-weight: 700;
-    }
-
-    .close-modal-btn {
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    .cert-modal-box img {
-      width: 100%;
-      max-height: 70vh;
-      object-fit: contain;
-      border-radius: var(--radius-sm);
-      background: var(--bg-alt);
-    }
-
-    /* 6. Contact */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .contact-panel,
-    .contact-form {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 26px;
-      box-shadow: var(--shadow);
-    }
-
-    .contact-panel p {
-      color: var(--text-muted);
-      margin-bottom: 18px;
-    }
-
-    .email-pill {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 15px;
-      border-radius: var(--radius-md);
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
-      font-size: 0.88rem;
-      font-weight: 500;
-    }
-
-    .magnetic-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .magnetic-btn {
-      will-change: transform;
-      transition: transform 0.18s var(--ease), background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .form-row {
-      margin-bottom: 14px;
-    }
-
-    .form-row label {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text-muted);
-    }
-
-    .form-row input,
-    .form-row textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-alt);
-      font-size: 0.92rem;
-      transition: border-color 0.2s ease;
-    }
-
-    .form-row input:focus,
-    .form-row textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .form-row textarea {
-      min-height: 112px;
-      resize: vertical;
-    }
-
-    .status-note {
-      margin-top: 10px;
-      font-size: 0.86rem;
-      color: var(--accent-strong);
-      font-weight: 600;
-      min-height: 1.2em;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 26px 0;
-      margin-top: 20px;
-      color: var(--text-faint);
-      font-size: 0.86rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-    }
-
-    @media (max-width: 920px) {
+    @media (max-width: 900px) {
       .hero-grid,
-      .about-grid,
-      .contact-grid {
+      .edu-grid,
+      .skills-layout,
+      .projects-grid {
         grid-template-columns: 1fr;
       }
 
-      .nav-links,
-      .nav-actions {
+      .nav-links {
         display: none;
-      }
-
-      .menu-toggle {
-        display: inline-flex;
-      }
-
-      .nav-links.open {
-        display: flex;
-        flex-direction: column;
-        position: absolute;
-        top: 64px;
-        left: 16px;
-        right: 16px;
-        background: var(--bg-card);
-        border: 1px solid var(--border-accent);
-        border-radius: var(--radius-md);
-        padding: 12px;
-        box-shadow: var(--shadow);
-      }
-
-      .nav-links.open a {
-        width: 100%;
-        padding: 10px 14px;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .hero-stats {
-        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <div class="scroll-progress" id="scrollProgress"></div>
-
-  <header class="navbar">
-    <div class="nav-inner">
+  <header class="topbar">
+    <div class="topbar-inner">
       <a href="#top" class="brand">
-        <span class="brand-mark">RGP</span>
-        <span>Reynalyn G. Paat</span>
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Reynalyn Geronga Paat</span>
       </a>
 
-      <nav aria-label="Primary Navigation">
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#about">About</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#credentials">Credentials</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+      <ul class="nav-links">
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
 
       <div class="nav-actions">
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch light or dark theme">
-          <span id="themeIcon">🌙</span>
-          <span id="themeLabel">Dark</span>
-        </button>
-        <a href="resume.html" class="btn btn-ghost btn-sm">Résumé</a>
-        <a href="#contact" class="btn btn-primary btn-sm">Connect</a>
+        <button type="button" class="btn btn-ghost btn-sm" id="themeToggleBtn">🌙 Dark</button>
+        <a href="resume.html" class="btn btn-primary btn-sm">Résumé</a>
       </div>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
-        </svg>
-      </button>
     </div>
   </header>
 
   <main id="top">
+    <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
-        <div class="reveal">
-          <div class="eyebrow">
-            <span class="dot-pulse"></span>
-            BS Computer Engineering &bull; SLSU – Sogod Campus
-          </div>
-
-          <h1>Reynalyn Geronga Paat</h1>
-
-          <div class="ticker-line" aria-live="polite">
-            <span id="focusTicker"></span>
-          </div>
-
-          <p class="hero-copy">
-            I’m <strong>Reynalyn Geronga Paat</strong>, a Computer Engineering student at Southern Leyte State University (Sogod Campus) working on embedded IoT systems, network infrastructure, cybersecurity analysis, and digital signal processing.
+        <div>
+          <span class="eyebrow">BSCpE &bull; Southern Leyte State University – Sogod Campus</span>
+          <h1>Building <em>embedded systems</em>, hardware prototypes &amp; clean web pages.</h1>
+          <p class="hero-subtitle">
+            Computer Engineering undergraduate exploring microcontroller sensing, low-level assembly, network simulation, and structured front-end interfaces.
           </p>
-
           <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">Projects</a>
-            <a href="resume.html" class="btn btn-ghost">Résumé</a>
+            <a href="#projects" class="btn btn-primary">Explore Projects</a>
+            <a href="resume.html" class="btn btn-ghost">View Résumé</a>
           </div>
-
-          <div class="hero-stats">
-            <button type="button" class="stat-btn" data-target="#credentials" aria-label="Scroll to 11 Verified Certificates">
-              <strong>11</strong>
-              <span>Verified Certificates</span>
-            </button>
-            <button type="button" class="stat-btn" data-target="#projects" aria-label="Scroll to 4+ Engineering and IoT Builds">
-              <strong>4+</strong>
-              <span>Engineering &amp; IoT Builds</span>
-            </button>
-            <button type="button" class="stat-btn" data-target="#education" aria-label="Scroll to BSCpE SLSU Sogod Campus">
-              <strong>BSCpE</strong>
-              <span>SLSU – Sogod Campus</span>
-            </button>
+          <div class="hero-meta">
+            <span>Southern Leyte, Philippines</span>
+            <span>SLSU – Sogod Campus</span>
+            <span>reynpaat19@gmail.com</span>
           </div>
         </div>
 
-        <aside class="hud-frame reveal" id="hudFrame" aria-label="Profile Card">
-          <div class="hud-top">
-            <span>Reynalyn Geronga Paat</span>
-            <span class="hud-tag">BSCpE</span>
+        <aside class="hero-card reveal">
+          <div class="avatar-frame">
+            <img src="id-pic.png" alt="Reynalyn Geronga Paat ID photo" class="profile-id-img" />
           </div>
-
-          <div class="portrait-stage">
-            <img
-              src="profile.jpg"
-              alt="Portrait of Reynalyn Geronga Paat"
-              onerror="this.style.display='none'; document.getElementById('monogramFallback').style.display='block';"
-            />
-            <div class="monogram-fallback" id="monogramFallback" style="display:none;">
-              <div class="monogram-ring">RP.</div>
-              <p>Southern Leyte, Philippines<br />BS Computer Engineering</p>
-            </div>
-          </div>
-
-          <div class="hud-footer">
-            <div>
-              <strong>IoT, Networking &amp; CySA+</strong><br />
-              <span>SLSU – Sogod Campus</span>
-            </div>
-            <a href="#credentials" class="btn btn-ghost btn-sm">Certificates</a>
-          </div>
+          <h2>Reynalyn Geronga Paat</h2>
+          <p class="hero-card-role">Bachelor of Science in Computer Engineering</p>
+          <p class="hero-card-note">
+            Hands-on lab work across ESP32, 8086 assembly, Cisco Packet Tracer, CAD prototyping, and responsive HTML/CSS.
+          </p>
         </aside>
       </div>
     </section>
 
-    <!-- Continuous Skill Badge Marquee -->
-    <div class="marquee-wrap">
-      <div class="container">
-        <div class="skill-marquee" aria-label="Technical Stack Marquee">
-          <div class="marquee-track" id="marqueeTrack">
-            <div class="marquee-group">
-              <div class="tech-chip"><span class="chip-code">IoT</span><span class="chip-name">ESP32</span></div>
-              <div class="tech-chip"><span class="chip-code">NET</span><span class="chip-name">Cisco Packet Tracer</span></div>
-              <div class="tech-chip"><span class="chip-code">NET</span><span class="chip-name">VLAN &amp; VoIP</span></div>
-              <div class="tech-chip"><span class="chip-code">SEC</span><span class="chip-name">CySA+</span></div>
-              <div class="tech-chip"><span class="chip-code">SEC</span><span class="chip-name">Incident Response</span></div>
-              <div class="tech-chip"><span class="chip-code">CODE</span><span class="chip-name">C++ OOP</span></div>
-              <div class="tech-chip"><span class="chip-code">DSP</span><span class="chip-name">MATLAB FIR</span></div>
-              <div class="tech-chip"><span class="chip-code">WEB</span><span class="chip-name">HTML &amp; CSS</span></div>
-              <div class="tech-chip"><span class="chip-code">WEB</span><span class="chip-name">JavaScript</span></div>
-              <div class="tech-chip"><span class="chip-code">VCS</span><span class="chip-name">Git &amp; GitHub</span></div>
-              <div class="tech-chip"><span class="chip-code">AI</span><span class="chip-name">Modern AI</span></div>
-              <div class="tech-chip"><span class="chip-code">COMMS</span><span class="chip-name">Stakeholder Comms</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 1. About Me -->
-    <section id="about" class="portfolio-section">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-kicker">01 &bull; About Me</span>
-            <h2 class="section-title">About Me</h2>
-          </div>
-          <p class="section-subtitle">
-            Computer engineering coursework, hardware projects, and security training.
-          </p>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-card reveal">
-            <p>
-              I am a <strong>BS Computer Engineering</strong> student at <strong>Southern Leyte State University – Sogod Campus</strong>. My work covers microcontroller sensor monitoring, smart composting, typhoon-resilient cultivation concepts, VLAN/VoIP network topologies, and FIR signal filtering.
-            </p>
-            <p>
-              I also write for <strong>The Campus Headliner</strong>, covering university events and public infrastructure topics.
-            </p>
-            <p>
-              My security coursework and certifications cover vulnerability management, incident response, security operations, and stakeholder communication.
-            </p>
-          </div>
-
-          <div class="highlights-stack reveal" id="aboutParallax">
-            <div class="highlight-item">
-              <h3>Embedded &amp; IoT</h3>
-              <p>ESP32 telemetry, environmental sensors, smart composting, and movable plant cultivation hardware concepts.</p>
-            </div>
-            <div class="highlight-item">
-              <h3>Networking &amp; Security</h3>
-              <p>VLANs, trunking, and VoIP in Cisco Packet Tracer alongside CySA+, vulnerability, and incident response workflows.</p>
-            </div>
-            <div class="highlight-item">
-              <h3>Reporting &amp; Comms</h3>
-              <p>Technical documentation, stakeholder communication, and campus articles for The Campus Headliner.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Education -->
+    <!-- Education -->
     <section id="education" class="portfolio-section">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-kicker">02 &bull; Education</span>
+            <span class="section-kicker">Academic Background</span>
             <h2 class="section-title">Education</h2>
           </div>
           <p class="section-subtitle">
-            Degree program and campus activities.
+            Educational progression from primary and secondary schooling in Southern Leyte to Computer Engineering at SLSU.
           </p>
         </div>
 
-        <div class="timeline" id="eduTimeline">
-          <div class="timeline-sweep" id="timelineSweep"></div>
-
-          <article class="edu-card reveal">
-            <span class="edu-node"></span>
-            <div class="edu-top">
-              <h3 class="edu-title">Bachelor of Science in Computer Engineering (BSCpE)</h3>
-              <span class="edu-period">Undergraduate</span>
-            </div>
-            <div class="edu-school">Southern Leyte State University (SLSU) – Sogod Campus</div>
+        <div class="edu-grid">
+          <article class="spotlight-card edu-card reveal">
+            <span class="edu-level">Primary</span>
+            <h3>Nahulid Elementary School</h3>
+            <p class="edu-years">2011 – 2017</p>
             <ul class="edu-list">
-              <li>Coursework and labs in embedded IoT systems, network simulation, MATLAB signal processing, and C++ programming.</li>
-              <li>Project proposals and technical documentation for smart composting and climate-resilient cultivation.</li>
+              <li>Completed foundational elementary education.</li>
             </ul>
           </article>
 
-          <article class="edu-card reveal">
-            <span class="edu-node"></span>
-            <div class="edu-top">
-              <h3 class="edu-title">Staff Writer</h3>
-              <span class="edu-period">Campus Media</span>
-            </div>
-            <div class="edu-school">The Campus Headliner — SLSU</div>
+          <article class="spotlight-card edu-card reveal">
+            <span class="edu-level">Secondary</span>
+            <h3>Rito Monte de Ramos Sr. Memorial Nahaong National High School</h3>
+            <p class="edu-years">2017 – 2023</p>
             <ul class="edu-list">
-              <li>Wrote articles on university events and public infrastructure issues.</li>
+              <li>Completed junior and senior high school education.</li>
+            </ul>
+          </article>
+
+          <article class="spotlight-card edu-card reveal">
+            <span class="edu-level">Tertiary</span>
+            <h3>Southern Leyte State University – Sogod Campus</h3>
+            <p class="edu-years">2023 – Present</p>
+            <ul class="edu-list">
+              <li><strong>Program:</strong> Bachelor of Science in Computer Engineering (BSCpE)</li>
+              <li><strong>Focus:</strong> Embedded systems, digital logic, assembly, networking &amp; web interfaces</li>
             </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 3. Technical Skills -->
+    <!-- Technical Skills Explorer -->
     <section id="skills" class="portfolio-section">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-kicker">03 &bull; Technical Skills</span>
-            <h2 class="section-title">Technical Skills</h2>
+            <span class="section-kicker">Interactive Explorer</span>
+            <h2 class="section-title">Technical &amp; Foundational Skills</h2>
           </div>
           <p class="section-subtitle">
-            Tools, protocols, and languages used in coursework and projects.
+            Select a category and click any skill pill to inspect context and jump to related projects.
           </p>
         </div>
 
-        <div class="skills-grid">
-          <div class="skill-card tilt-card reveal">
-            <h3>Embedded &amp; IoT Systems</h3>
-            <p class="skill-desc">Microcontrollers, sensors &amp; hardware framing</p>
-            <div class="meter" data-level="88">
-              <div class="meter-label"><span>ESP32 &amp; Sensor Telemetry</span><span>88%</span></div>
-              <div class="meter-track"><div class="meter-fill"></div></div>
-            </div>
-            <div class="meter" data-level="85">
-              <div class="meter-label"><span>Hardware Prototyping &amp; Framing</span><span>85%</span></div>
-              <div class="meter-track"><div class="meter-fill"></div></div>
-            </div>
-            <div class="meter" data-level="82">
-              <div class="meter-label"><span>Smart Compost &amp; Agri Logic</span><span>82%</span></div>
-              <div class="meter-track"><div class="meter-fill"></div></div>
-            </div>
-          </div>
+        <div class="skills-layout reveal">
+          <div class="category-list" id="skillCategoryList" role="tablist" aria-label="Skill categories"></div>
 
-          <div class="skill-card tilt-card reveal">
-            <h3>Networking &amp; Cybersecurity</h3>
-            <p class="skill-desc">Segmentation, simulation &amp; defense</p>
-            <div class="meter" data-level="86">
-              <div class="meter-label"><span>VLANs, Trunking &amp; VoIP</span><span>86%</span></div>
-              <div class="meter-track"><div class="meter-fill"></div></div>
-            </div>
-            <div class="meter" data-level="84">
-              <div class="meter-label"><span>Vulnerability &amp; Incident Response</span><span>84%</span></div>
-              <div class="meter-track"><div class="meter-fill"></div></div>
-            </div>
-            <div class="meter" data-level="85">
-              <div class="meter-label"><span>Security Ops &amp; Stakeholder Comms</span><span>85%</span></div>
-              <div class="meter-track"><div class="meter-fill"></div></div>
-            </div>
-          </div>
+          <div class="spotlight-card">
+            <span class="project-domain" id="activeCatLabel">Category</span>
+            <h3 id="activeCatTitle" style="font-size:1.25rem; margin-bottom:6px;">Select a category</h3>
+            <p id="activeCatDesc" style="font-size:0.92rem; color:var(--text-muted);"></p>
 
-          <div class="skill-card tilt-card reveal">
-            <h3>Programming &amp; Signal Processing</h3>
-            <p class="skill-desc">C++, MATLAB DSP &amp; reporting</p>
-            <div class="meter" data-level="85">
-              <div class="meter-label"><span>C++ &amp; Object-Oriented Design</span><span>85%</span></div>
-              <div class="meter-track"><div class="meter-fill"></div></div>
+            <div class="skill-pills" id="skillPillsWrap"></div>
+
+            <div class="skill-detail-box" id="skillDetailBox">
+              Click a skill pill above to see how it is applied in coursework and lab builds.
             </div>
-            <div class="meter" data-level="84">
-              <div class="meter-label"><span>MATLAB &amp; FIR Filter Design</span><span>84%</span></div>
-              <div class="meter-track"><div class="meter-fill"></div></div>
-            </div>
-            <div class="meter" data-level="80">
-              <div class="meter-label"><span>Modern AI &amp; Technical Reporting</span><span>80%</span></div>
-              <div class="meter-track"><div class="meter-fill"></div></div>
-            </div>
+
+            <div class="related-links" id="relatedProjectsWrap"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. Academic Projects -->
+    <!-- Projects -->
     <section id="projects" class="portfolio-section">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-kicker">04 &bull; Academic Projects</span>
-            <h2 class="section-title">Academic Projects</h2>
+            <span class="section-kicker">Selected Work</span>
+            <h2 class="section-title">Projects</h2>
           </div>
           <p class="section-subtitle">
-            Engineering proposals, simulations, and lab implementations.
+            Embedded IoT dashboards, assembly graphics exercises, web pages, CAD proposals, and network topologies.
           </p>
         </div>
 
         <div class="projects-grid">
-          <article class="spotlight-card project-card reveal">
+          <!-- Room Comfort Measurer -->
+          <article class="spotlight-card project-card reveal" id="proj-room-comfort">
             <div class="project-top">
-              <span class="project-domain">IoT &bull; Smart Agriculture</span>
-              <h3>Smart Biomass Composting System</h3>
+              <span class="project-domain">Embedded Systems &bull; ESP32 &amp; Blynk</span>
+              <h3>Room Comfort Measurer</h3>
               <p>
-                ESP32-based IoT monitoring concept to track composting conditions and support biomass decomposition and maturity monitoring.
+                ESP32 and DHT22 room comfort monitoring device with Wi-Fi telemetry, Comfort Score and Comfort Level tracking, threshold alerts, and a Blynk Web Dashboard.
               </p>
             </div>
-            <div class="tag-row">
-              <span class="tag">ESP32</span>
-              <span class="tag">IoT Telemetry</span>
-              <span class="tag">Composting</span>
+            <div>
+              <div class="tag-row" style="margin-bottom:14px;">
+                <span class="tag">ESP32</span>
+                <span class="tag">DHT22</span>
+                <span class="tag">Blynk Cloud</span>
+                <span class="tag">Virtual Pins V0–V7</span>
+              </div>
+              <a href="room-comfort-measurer.html" class="btn btn-primary btn-sm">Open Case Study &amp; Sim</a>
             </div>
           </article>
 
-          <article class="spotlight-card project-card reveal">
+          <!-- My Hometown: Libagon -->
+          <article class="spotlight-card project-card reveal" id="proj-my-hometown">
             <div class="project-top">
-              <span class="project-domain">Team 3n1+1 &bull; Resilience</span>
-              <h3>AI-Assisted Movable Plant Cultivation System</h3>
+              <span class="project-domain">Web Development &bull; GitHub Pages</span>
+              <h3>My Hometown: Libagon</h3>
               <p>
-                Six-month project proposal for a movable cultivation setup with ESP32 control, vibration and rain sensors, slotted angle bars, and heavy-duty casters.
+                A multi-section HTML and CSS website showcasing Libagon, Southern Leyte—featuring local highlights, landmarks, culture, and visual captures.
               </p>
             </div>
-            <div class="tag-row">
-              <span class="tag">ESP32</span>
-              <span class="tag">Rain &amp; Vibration</span>
-              <span class="tag">Heavy-Duty Frame</span>
+            <div>
+              <div class="tag-row" style="margin-bottom:14px;">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">Responsive Layout</span>
+                <span class="tag">GitHub Pages</span>
+              </div>
+              <div class="tag-row" style="gap:8px;">
+                <a href="my-hometown-libagon.html" class="btn btn-primary btn-sm">Open Case Study</a>
+                <a href="https://reynalyn19.github.io/libagon-hometown/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Visit Live Site</a>
+              </div>
             </div>
           </article>
 
-          <article class="spotlight-card project-card reveal">
+          <!-- Pixel Art Using Assembly -->
+          <article class="spotlight-card project-card reveal" id="proj-pixel-art">
             <div class="project-top">
-              <span class="project-domain">Networking &bull; Simulation</span>
-              <h3>Multi-Building VLAN &amp; VoIP Network</h3>
+              <span class="project-domain">emu8086 graphics exercise</span>
+              <h3>Pixel Art Using Assembly</h3>
               <p>
-                Built and demonstrated a segmented network in Cisco Packet Tracer with VLAN isolation, trunk links, physical-view layout, and IP phone routing.
+                An assembly graphics exercise that uses BIOS video services to assemble colored screen cells into pixel art.
+              </p>
+            </div>
+            <div>
+              <div class="tag-row" style="margin-bottom:14px;">
+                <span class="tag">8086 assembly</span>
+                <span class="tag">emu8086</span>
+                <span class="tag">BIOS INT 10h</span>
+              </div>
+              <a href="pixel-art-assembly.html" class="btn btn-ghost btn-sm">View Output &amp; Notes</a>
+            </div>
+          </article>
+
+          <!-- My Pet -->
+          <article class="spotlight-card project-card reveal" id="proj-my-pet">
+            <div class="project-top">
+              <span class="project-domain">Web Development &bull; Academic Website</span>
+              <h3>My Pet</h3>
+              <p>
+                A personal HTML and CSS website featuring an introduction, weekly meal plan, daily routine, photo gallery, and interactive preview.
+              </p>
+            </div>
+            <div>
+              <div class="tag-row" style="margin-bottom:14px;">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">Tables</span>
+                <span class="tag">Anchor navigation</span>
+              </div>
+              <a href="my-pet.html" class="btn btn-ghost btn-sm">Open Case Study &amp; Demo</a>
+            </div>
+          </article>
+
+          <!-- Smart Glove - Watch Interface (SGWI) -->
+          <article class="spotlight-card project-card reveal" id="proj-sgwi">
+            <div class="project-top">
+              <span class="project-domain">Hardware &amp; Wearable CAD Proposal</span>
+              <h3>Smart Glove - Watch Interface (SGWI)</h3>
+              <p>
+                Wearable glove-to-watch interface concept combining tactile gesture input and wrist-mounted display ergonomics with 3D CAD design specifications.
+              </p>
+            </div>
+            <div class="tag-row">
+              <span class="tag">CAD Design</span>
+              <span class="tag">Wearable Concept</span>
+              <span class="tag">Human-Machine Interface</span>
+            </div>
+          </article>
+
+          <!-- Multi-Building VoIP & VLAN Network -->
+          <article class="spotlight-card project-card reveal" id="proj-voip">
+            <div class="project-top">
+              <span class="project-domain">Hardware &amp; Networking</span>
+              <h3>Multi-Building VLAN &amp; VoIP Topology</h3>
+              <p>
+                Simulated multi-building network in Cisco Packet Tracer featuring VLAN segmentation, trunk links, physical-view layout, and IP voice call routing.
               </p>
             </div>
             <div class="tag-row">
               <span class="tag">Cisco Packet Tracer</span>
-              <span class="tag">VLAN &amp; Trunking</span>
+              <span class="tag">VLANs</span>
+              <span class="tag">Trunking</span>
               <span class="tag">VoIP</span>
             </div>
           </article>
-
-          <article class="spotlight-card project-card reveal">
-            <div class="project-top">
-              <span class="project-domain">DSP &bull; Software</span>
-              <h3>MATLAB FIR Audio Filtering &amp; C++ OOP</h3>
-              <p>
-                Waveform plotting and low-pass Finite Impulse Response (FIR) noise reduction with Hamming windows in MATLAB alongside C++ programming practice.
-              </p>
-            </div>
-            <div class="tag-row">
-              <span class="tag">MATLAB DSP</span>
-              <span class="tag">Hamming FIR</span>
-              <span class="tag">C++ OOP</span>
-            </div>
-          </article>
         </div>
       </div>
     </section>
 
-    <!-- 5. Credentials -->
-    <section id="credentials" class="portfolio-section">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-kicker">05 &bull; Credentials</span>
-            <h2 class="section-title">Credentials</h2>
-          </div>
-          <p class="section-subtitle">
-            Filter by track or click <strong>View Cert</strong> to preview each certificate file.
-          </p>
-        </div>
-
-        <div class="filter-tabs reveal" role="tablist" aria-label="Filter Credentials">
-          <button class="tab-btn active" data-filter="all" role="tab">All (11)</button>
-          <button class="tab-btn" data-filter="security" role="tab">Cybersecurity &amp; SecOps</button>
-          <button class="tab-btn" data-filter="networking" role="tab">Networking &amp; IoT</button>
-          <button class="tab-btn" data-filter="ai-comms" role="tab">AI &amp; Communication</button>
-        </div>
-
-        <div class="credentials-grid" id="credentialsGrid">
-          <article class="cred-card reveal" data-category="security">
-            <div>
-              <span class="cred-issuer">CompTIA Track</span>
-              <h3>CompTIA Cybersecurity Analyst (CySA+)</h3>
-              <p class="cred-meta">Threat detection, log analysis &amp; defensive security operations.</p>
-            </div>
-            <div class="cred-actions">
-              <span class="badge-label">Certificate</span>
-              <button class="view-cert-btn" data-title="CompTIA Cybersecurity Analyst (CySA+)" data-src="CompTIA%20Cybersecurity%20analyst(CySA+).png">View Cert</button>
-            </div>
-          </article>
-
-          <article class="cred-card reveal" data-category="security">
-            <div>
-              <span class="cred-issuer">Security Operations</span>
-              <h3>Vulnerability Management</h3>
-              <p class="cred-meta">Identifying, assessing, and prioritizing system vulnerabilities.</p>
-            </div>
-            <div class="cred-actions">
-              <span class="badge-label">Certificate</span>
-              <button class="view-cert-btn" data-title="Vulnerability Management" data-src="cert-vulnerability-management.png">View Cert</button>
-            </div>
-          </article>
-
-          <article class="cred-card reveal" data-category="security">
-            <div>
-              <span class="cred-issuer">Security Operations</span>
-              <h3>Incident Response</h3>
-              <p class="cred-meta">Structured containment, investigation, and recovery workflows.</p>
-            </div>
-            <div class="cred-actions">
-              <span class="badge-label">Certificate</span>
-              <button class="view-cert-btn" data-title="Incident Response" data-src="cert-incident-resonse.png">View Cert</button>
-            </div>
-          </article>
-
-          <article class="cred-card reveal" data-category="security">
-            <div>
-              <span class="cred-issuer">Security Operations</span>
-              <h3>Security Operations</h3>
-              <p class="cred-meta">Continuous monitoring and operational defense practices.</p>
-            </div>
-            <div class="cred-actions">
-              <span class="badge-label">Certificate</span>
-              <button class="view-cert-btn" data-title="Security Operations" data-src="cert-security-op.png">View Cert</button>
-            </div>
-          </article>
-
-          <article class="cred-card reveal" data-category="security">
-            <div>
-              <span class="cred-issuer">Safety &amp; Security</span>
-              <h3>DSTS Safety and Security</h3>
-              <p class="cred-meta">Foundational safety and digital security principles.</p>
-            </div>
-            <div class="cred-actions">
-              <span class="badge-label">Certificate</span>
-              <button class="view-cert-btn" data-title="DSTS Safety and Security" data-src="cert-dstssafetyandsecurity.png">View Cert</button>
-            </div>
-          </article>
-
-          <article class="cred-card reveal" data-category="security">
-            <div>
-              <span class="cred-issuer">Assessment</span>
-              <h3>Certification Exam Credential</h3>
-              <p class="cred-meta">Completed exam credential stored in repository.</p>
-            </div>
-            <div class="cred-actions">
-              <span class="badge-label">Certificate</span>
-              <button class="view-cert-btn" data-title="Certification Exam Credential" data-src="cert-exam.png">View Cert</button>
-            </div>
-          </article>
-
-          <article class="cred-card reveal" data-category="networking">
-            <div>
-              <span class="cred-issuer">Cisco Networking</span>
-              <h3>Getting Started with Cisco Packet Tracer</h3>
-              <p class="cred-meta">Network simulation, device configuration &amp; topology testing.</p>
-            </div>
-            <div class="cred-actions">
-              <span class="badge-label">Certificate</span>
-              <button class="view-cert-btn" data-title="Getting Started with Cisco Packet Tracer" data-src="cert-gettingstratedwithcicsopackettracer.png">View Cert</button>
-            </div>
-          </article>
-
-          <article class="cred-card reveal" data-category="networking">
-            <div>
-              <span class="cred-issuer">Connected Systems</span>
-              <h3>Introduction to IoT &amp; Digital Transformation</h3>
-              <p class="cred-meta">Smart devices, telemetry data, and digital transformation.</p>
-            </div>
-            <div class="cred-actions">
-              <span class="badge-label">Certificate</span>
-              <button class="view-cert-btn" data-title="Introduction to IoT and Digital Transformation" data-src="cert-introtoIOTanddigitaltransformation.png">View Cert</button>
-            </div>
-          </article>
-
-          <article class="cred-card reveal" data-category="ai-comms">
-            <div>
-              <span class="cred-issuer">Artificial Intelligence</span>
-              <h3>Introduction to Modern AI</h3>
-              <p class="cred-meta">Core concepts and practical applications of modern AI.</p>
-            </div>
-            <div class="cred-actions">
-              <span class="badge-label">Certificate</span>
-              <button class="view-cert-btn" data-title="Introduction to Modern AI" data-src="Cert-IntroductiontommodernAI.png">View Cert</button>
-            </div>
-          </article>
-
-          <article class="cred-card reveal" data-category="ai-comms">
-            <div>
-              <span class="cred-issuer">Communication</span>
-              <h3>Reporting &amp; Communication</h3>
-              <p class="cred-meta">Clear technical reporting and structured information sharing.</p>
-            </div>
-            <div class="cred-actions">
-              <span class="badge-label">Certificate</span>
-              <button class="view-cert-btn" data-title="Reporting &amp; Communication" data-src="cert-reporting%26communication.png">View Cert</button>
-            </div>
-          </article>
-
-          <article class="cred-card reveal" data-category="ai-comms">
-            <div>
-              <span class="cred-issuer">Collaboration</span>
-              <h3>Engaging Stakeholder Success</h3>
-              <p class="cred-meta">Alignment, active listening, and stakeholder communication.</p>
-            </div>
-            <div class="cred-actions">
-              <span class="badge-label">Certificate</span>
-              <button class="view-cert-btn" data-title="Engaging Stakeholder Success" data-src="cert-engagingstakeholderssuccess.png">View Cert</button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Contact Me -->
+    <!-- Contact -->
     <section id="contact" class="portfolio-section">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-kicker">06 &bull; Contact Me</span>
-            <h2 class="section-title">Contact</h2>
+            <span class="section-kicker">Contact</span>
+            <h2 class="section-title">Get in Touch</h2>
           </div>
           <p class="section-subtitle">
-            Get in touch regarding projects, internships, or collaboration.
+            Reach out via phone, email, Facebook, or LinkedIn.
           </p>
         </div>
 
-        <div class="contact-grid">
-          <div class="contact-panel reveal">
-            <p>
-              Send an email directly, copy the address below, or view my résumé.
-            </p>
-
-            <div class="email-pill">
-              <span id="emailAddress">reynalyn.paat.bscpe@gmail.com</span>
-              <button type="button" class="btn btn-ghost btn-sm" id="copyEmailBtn">Copy Email</button>
+        <div class="projects-grid">
+          <div class="spotlight-card project-card reveal">
+            <div class="project-top">
+              <span class="project-domain">Direct Contact</span>
+              <h3>Phone &amp; Email</h3>
+              <ul class="edu-list" style="margin-top:10px;">
+                <li><strong>Phone:</strong> <a href="tel:+639066535938" style="text-decoration:underline; text-underline-offset:3px;">09066535938</a></li>
+                <li><strong>Email:</strong> <a href="mailto:reynpaat19@gmail.com" style="text-decoration:underline; text-underline-offset:3px;">reynpaat19@gmail.com</a></li>
+              </ul>
             </div>
-
-            <div class="magnetic-wrap">
-              <a href="mailto:reynalyn.paat.bscpe@gmail.com" class="btn btn-primary magnetic-btn">Send Email</a>
-              <a href="resume.html" class="btn btn-ghost magnetic-btn">Résumé</a>
-              <a href="https://github.com/reynalyn19" target="_blank" rel="noopener noreferrer" class="btn btn-ghost magnetic-btn">GitHub</a>
+            <div class="tag-row">
+              <a href="mailto:reynpaat19@gmail.com" class="btn btn-primary btn-sm">Send Email</a>
             </div>
           </div>
 
-          <form class="contact-form reveal" id="contactForm">
-            <div class="form-row">
-              <label for="senderName">Name</label>
-              <input id="senderName" name="senderName" type="text" placeholder="Your name" required />
+          <div class="spotlight-card project-card reveal">
+            <div class="project-top">
+              <span class="project-domain">Social &amp; Professional</span>
+              <h3>Facebook &amp; LinkedIn</h3>
+              <ul class="edu-list" style="margin-top:10px;">
+                <li><strong>Facebook:</strong> <a href="https://www.facebook.com/reynalyn.paat" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; text-underline-offset:3px;">facebook.com/reynalyn.paat</a></li>
+                <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/reynalyn-paat-41b39b427" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; text-underline-offset:3px;">linkedin.com/in/reynalyn-paat-41b39b427</a></li>
+              </ul>
             </div>
-            <div class="form-row">
-              <label for="senderEmail">Email</label>
-              <input id="senderEmail" name="senderEmail" type="email" placeholder="you@example.com" required />
+            <div class="tag-row">
+              <a href="https://www.linkedin.com/in/reynalyn-paat-41b39b427" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">LinkedIn Profile</a>
+              <a href="https://www.facebook.com/reynalyn.paat" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Facebook Profile</a>
             </div>
-            <div class="form-row">
-              <label for="senderMessage">Message</label>
-              <textarea id="senderMessage" name="senderMessage" placeholder="Your message..." required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary magnetic-btn">Open Mail App</button>
-            <div class="status-note" id="formStatus" role="status" aria-live="polite"></div>
-          </form>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Certificate Modal -->
-  <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
-    <div class="cert-modal-box">
-      <div class="cert-modal-top">
-        <h3 id="certModalTitle">Certificate Preview</h3>
-        <button type="button" class="close-modal-btn" id="closeCertModal">Close (Esc)</button>
-      </div>
-      <img id="certModalImg" src="" alt="Selected certificate preview" />
-    </div>
-  </div>
-
   <footer>
     <div class="container footer-inner">
-      <span>&copy; <span id="yearNow"></span> Reynalyn Geronga Paat &bull; SLSU – Sogod Campus</span>
-      <div style="display:flex; gap:16px;">
-        <a href="#top">Top</a>
+      <span>&copy; <span id="yr"></span> Reynalyn Geronga Paat &bull; SLSU – Sogod Campus</span>
+      <div style="display:flex; flex-wrap:wrap; gap:14px;">
+        <a href="mailto:reynpaat19@gmail.com">reynpaat19@gmail.com</a>
+        <a href="https://www.facebook.com/reynalyn.paat" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.linkedin.com/in/reynalyn-paat-41b39b427" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="resume.html">Résumé</a>
       </div>
     </div>
   </footer>
 
   <script>
-    document.getElementById("yearNow").textContent = new Date().getFullYear();
+    // Year
+    document.getElementById("yr").textContent = new Date().getFullYear();
 
-    // Stat buttons smooth scroll + section highlight
-    document.querySelectorAll(".stat-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const selector = btn.getAttribute("data-target");
-        const target = selector ? document.querySelector(selector) : null;
-        if (!target) return;
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-        target.classList.remove("section-ping");
-        void target.offsetWidth;
-        target.classList.add("section-ping");
-        setTimeout(() => target.classList.remove("section-ping"), 900);
-      });
-    });
-
-    // Theme switcher
-    const themeToggle = document.getElementById("themeToggle");
-    const themeIcon = document.getElementById("themeIcon");
-    const themeLabel = document.getElementById("themeLabel");
+    // Theme toggle synced via localStorage
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
     const htmlEl = document.documentElement;
-
-    function applyTheme(theme) {
-      htmlEl.setAttribute("data-theme", theme);
-      try { localStorage.setItem("portfolioTheme", theme); } catch {}
-      if (theme === "dark") {
-        themeIcon.textContent = "☀️";
-        themeLabel.textContent = "Light";
-      } else {
-        themeIcon.textContent = "🌙";
-        themeLabel.textContent = "Dark";
-      }
+    function applyTheme(mode) {
+      htmlEl.setAttribute("data-theme", mode);
+      try { localStorage.setItem("portfolioTheme", mode); } catch {}
+      themeToggleBtn.textContent = mode === "dark" ? "☀️ Light" : "🌙 Dark";
     }
-
     let savedTheme = "light";
     try { savedTheme = localStorage.getItem("portfolioTheme") || "light"; } catch {}
     applyTheme(savedTheme);
-
-    themeToggle.addEventListener("click", () => {
-      const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(next);
+    themeToggleBtn.addEventListener("click", () => {
+      applyTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
     });
 
-    // Mobile menu
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
-    });
-
-    // Seamless marquee clone
-    (() => {
-      const track = document.getElementById("marqueeTrack");
-      const firstGroup = track?.querySelector(".marquee-group");
-      if (track && firstGroup && track.children.length === 1) {
-        const clone = firstGroup.cloneNode(true);
-        clone.setAttribute("aria-hidden", "true");
-        track.appendChild(clone);
-      }
-    })();
-
-    // Focus ticker
-    const roles = [
-      "Embedded IoT & Sensor Systems (ESP32)",
-      "Network Segmentation (VLANs, Trunking & VoIP)",
-      "Cybersecurity & SecOps (CySA+, IR & Vuln Mgmt)",
-      "MATLAB DSP & C++ Object-Oriented Programming"
-    ];
-    const tickerEl = document.getElementById("focusTicker");
-    let roleIdx = 0;
-    let charIdx = 0;
-    let deleting = false;
-
-    function tickRole() {
-      const current = roles[roleIdx];
-      if (!deleting) {
-        charIdx++;
-        tickerEl.textContent = current.slice(0, charIdx);
-        if (charIdx === current.length) {
-          deleting = true;
-          setTimeout(tickRole, 1700);
-          return;
-        }
-        setTimeout(tickRole, 48);
-      } else {
-        charIdx--;
-        tickerEl.textContent = current.slice(0, charIdx);
-        if (charIdx === 0) {
-          deleting = false;
-          roleIdx = (roleIdx + 1) % roles.length;
-          setTimeout(tickRole, 300);
-          return;
-        }
-        setTimeout(tickRole, 24);
-      }
-    }
-    tickRole();
-
-    // Scroll progress, timeline sweep & parallax
-    const progressEl = document.getElementById("scrollProgress");
-    const timelineEl = document.getElementById("eduTimeline");
-    const sweepEl = document.getElementById("timelineSweep");
-    const aboutParallax = document.getElementById("aboutParallax");
-    const hudFrame = document.getElementById("hudFrame");
-
-    window.addEventListener("scroll", () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-      progressEl.style.width = pct + "%";
-
-      if (timelineEl && sweepEl) {
-        const rect = timelineEl.getBoundingClientRect();
-        const raw = (window.innerHeight * 0.75 - rect.top) / Math.max(1, rect.height);
-        sweepEl.style.height = (Math.min(1, Math.max(0, raw)) * 100) + "%";
-      }
-
-      if (aboutParallax) {
-        const offset = Math.max(-20, Math.min(20, (scrollTop - 450) * -0.035));
-        aboutParallax.style.transform = `translateY(${offset}px)`;
-      }
-    }, { passive: true });
-
-    if (hudFrame) {
-      hudFrame.addEventListener("mousemove", (e) => {
-        const r = hudFrame.getBoundingClientRect();
-        const rx = ((e.clientY - r.top) / r.height - 0.5) * -6;
-        const ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
-        hudFrame.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-      });
-      hudFrame.addEventListener("mouseleave", () => {
-        hudFrame.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
-      });
-    }
-
-    // Reveal & skill meters
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
+    // Scroll reveal
+    const revealEls = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("visible");
-            entry.target.querySelectorAll?.(".meter").forEach((meter) => {
-              const fill = meter.querySelector(".meter-fill");
-              const lvl = meter.getAttribute("data-level");
-              if (fill && lvl) fill.style.width = lvl + "%";
-            });
-            revealObserver.unobserve(entry.target);
+            io.unobserve(entry.target);
           }
         });
-      },
-      { threshold: 0.12 }
-    );
-    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
-
-    // 3D tilt on skill cards
-    document.querySelectorAll(".tilt-card").forEach((card) => {
-      card.addEventListener("mousemove", (e) => {
-        const r = card.getBoundingClientRect();
-        const rx = ((e.clientY - r.top) / r.height - 0.5) * -8;
-        const ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
-        card.style.transform = `perspective(800px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
-      });
-      card.addEventListener("mouseleave", () => {
-        card.style.transform = "perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0)";
-      });
-    });
-
-    // Spotlight hover on project cards
-    document.querySelectorAll(".spotlight-card").forEach((card) => {
-      card.addEventListener("mousemove", (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-        card.style.setProperty("--my", `${e.clientY - r.top}px`);
-      });
-    });
-
-    // Credential tabs
-    const tabButtons = document.querySelectorAll(".tab-btn");
-    const credCards = document.querySelectorAll(".cred-card");
-    tabButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        tabButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const filter = btn.getAttribute("data-filter");
-        credCards.forEach((card) => {
-          const match = filter === "all" || card.getAttribute("data-category") === filter;
-          card.classList.toggle("hidden", !match);
-        });
-      });
-    });
-
-    // Certificate modal
-    const certModal = document.getElementById("certModal");
-    const certModalTitle = document.getElementById("certModalTitle");
-    const certModalImg = document.getElementById("certModalImg");
-    const closeCertModal = document.getElementById("closeCertModal");
-
-    document.querySelectorAll(".view-cert-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        certModalTitle.textContent = btn.getAttribute("data-title") || "Certificate Preview";
-        certModalImg.src = btn.getAttribute("data-src") || "";
-        certModalImg.alt = certModalTitle.textContent;
-        certModal.classList.add("open");
-      });
-    });
-
-    function hideModal() {
-      certModal.classList.remove("open");
-      certModalImg.src = "";
+      }, { threshold: 0.08 });
+      revealEls.forEach((el) => io.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add("visible"));
     }
 
-    closeCertModal.addEventListener("click", hideModal);
-    certModal.addEventListener("click", (e) => {
-      if (e.target === certModal) hideModal();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && certModal.classList.contains("open")) hideModal();
-    });
-
-    // Magnetic buttons
-    document.querySelectorAll(".magnetic-btn").forEach((btn) => {
-      btn.addEventListener("mousemove", (e) => {
-        const r = btn.getBoundingClientRect();
-        const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
-        const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
-        btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
-      });
-      btn.addEventListener("mouseleave", () => {
-        btn.style.transform = "translate(0px, 0px)";
-      });
-    });
-
-    // Copy email
-    const copyEmailBtn = document.getElementById("copyEmailBtn");
-    const emailAddress = document.getElementById("emailAddress").textContent.trim();
-    copyEmailBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(emailAddress);
-        copyEmailBtn.textContent = "Copied!";
-        setTimeout(() => (copyEmailBtn.textContent = "Copy Email"), 1800);
-      } catch {
-        copyEmailBtn.textContent = emailAddress;
+    // 6-Category Technical Skills Explorer
+    const SKILL_CATEGORIES = [
+      {
+        id: "software",
+        label: "Software Development",
+        desc: "Programming logic, low-level routines, and structured web markup.",
+        skills: [
+          { name: "C / C++", note: "Loop control, modular functions, input validation, and embedded/console logic." },
+          { name: "8086 assembly", note: "Low-level register operations, screen cell addressing, and BIOS INT 10h routines." },
+          { name: "HTML5 & CSS3", note: "Semantic page layout, responsive grids, tables, anchor navigation, and theme variables." }
+        ],
+        links: [
+          { text: "My Hometown: Libagon", href: "my-hometown-libagon.html" },
+          { text: "Pixel Art Using Assembly", href: "pixel-art-assembly.html" },
+          { text: "My Pet", href: "my-pet.html" }
+        ]
+      },
+      {
+        id: "hardware",
+        label: "Hardware and Networking",
+        desc: "Microcontrollers, sensors, actuators, and segmented network simulations.",
+        skills: [
+          { name: "ESP32 & Microcontrollers", note: "Sensor polling, GPIO pin mapping, alert thresholds, and Wi-Fi cloud telemetry." },
+          { name: "Sensors & Modules", note: "DHT22 temperature & humidity sensing, status indicators, and local alert logic." },
+          { name: "Cisco Packet Tracer", note: "VLAN segmentation, trunk lines, physical topologies, and VoIP call routing." }
+        ],
+        links: [
+          { text: "Room Comfort Measurer", href: "room-comfort-measurer.html" },
+          { text: "VLAN & VoIP Topology", href: "#proj-voip" }
+        ]
+      },
+      {
+        id: "digital",
+        label: "Digital Tools",
+        desc: "Version hosting, emulators, cloud IoT dashboards, and visual asset prep.",
+        skills: [
+          { name: "GitHub & GitHub Pages", note: "Repository management, static HTML/CSS subpages, and live site publishing." },
+          { name: "emu8086", note: "Assembling and testing 8086 graphics and character screen exercises." },
+          { name: "Blynk Cloud", note: "Virtual pins (V0–V7), live gauges, historical charts, and remote toggles." }
+        ],
+        links: [
+          { text: "Room Comfort Measurer", href: "room-comfort-measurer.html" },
+          { text: "My Hometown: Libagon", href: "my-hometown-libagon.html" },
+          { text: "Pixel Art Using Assembly", href: "pixel-art-assembly.html" }
+        ]
+      },
+      {
+        id: "engineering",
+        label: "Engineering Tools",
+        desc: "3D CAD proposals, technical feasibility specs, and signal/system analysis.",
+        skills: [
+          { name: "CAD & Prototyping", note: "Concept modeling and physical enclosure/wearable design such as SGWI." },
+          { name: "MATLAB & DSP", note: "Matrix operations, waveform plotting, and digital signal processing workflows." },
+          { name: "System Block Diagrams", note: "Mapping hardware inputs, controller logic, and cloud/actuator outputs." }
+        ],
+        links: [
+          { text: "Room Comfort Measurer", href: "room-comfort-measurer.html" },
+          { text: "Smart Glove - Watch Interface", href: "#proj-sgwi" }
+        ]
+      },
+      {
+        id: "personal",
+        label: "Personal Skills",
+        desc: "Collaboration, clear technical writing, and structured problem-solving.",
+        skills: [
+          { name: "Team Collaboration", note: "Coordinating group lab builds, documentation, and presentation walkthroughs." },
+          { name: "Technical Writing", note: "Summarizing objectives, implementation steps, thresholds, and test results clearly." },
+          { name: "Active Listening & Care", note: "Clear stakeholder communication and attentive follow-through on requirements." }
+        ],
+        links: [
+          { text: "View Résumé", href: "resume.html" }
+        ]
+      },
+      {
+        id: "languages",
+        label: "Languages",
+        desc: "Written and spoken communication across academic and community contexts.",
+        skills: [
+          { name: "English", note: "Technical documentation, lab reports, coursework, and web interfaces." },
+          { name: "Filipino / Tagalog", note: "Narrative writing, essays, and everyday communication." },
+          { name: "Cebuano / Bisaya", note: "Local communication in Southern Leyte and campus life." }
+        ],
+        links: [
+          { text: "Get in Touch", href: "#contact" }
+        ]
       }
+    ];
+
+    const catListEl = document.getElementById("skillCategoryList");
+    const activeCatLabel = document.getElementById("activeCatLabel");
+    const activeCatTitle = document.getElementById("activeCatTitle");
+    const activeCatDesc = document.getElementById("activeCatDesc");
+    const skillPillsWrap = document.getElementById("skillPillsWrap");
+    const skillDetailBox = document.getElementById("skillDetailBox");
+    const relatedProjectsWrap = document.getElementById("relatedProjectsWrap");
+
+    let currentCatIndex = 0;
+
+    function renderCategory(idx) {
+      currentCatIndex = idx;
+      const cat = SKILL_CATEGORIES[idx];
+
+      document.querySelectorAll(".cat-btn").forEach((b, i) => {
+        b.classList.toggle("active", i === idx);
+        b.setAttribute("aria-selected", String(i === idx));
+      });
+
+      activeCatLabel.textContent = `Category ${idx + 1} of ${SKILL_CATEGORIES.length}`;
+      activeCatTitle.textContent = cat.label;
+      activeCatDesc.textContent = cat.desc;
+
+      skillPillsWrap.innerHTML = "";
+      cat.skills.forEach((sk, sIdx) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "skill-pill" + (sIdx === 0 ? " selected" : "");
+        pill.textContent = sk.name;
+        pill.addEventListener("click", () => {
+          skillPillsWrap.querySelectorAll(".skill-pill").forEach((p) => p.classList.remove("selected"));
+          pill.classList.add("selected");
+          skillDetailBox.innerHTML = `<strong>${sk.name}:</strong> ${sk.note}`;
+        });
+        skillPillsWrap.appendChild(pill);
+      });
+
+      if (cat.skills[0]) {
+        skillDetailBox.innerHTML = `<strong>${cat.skills[0].name}:</strong> ${cat.skills[0].note}`;
+      }
+
+      relatedProjectsWrap.innerHTML = "";
+      cat.links.forEach((lnk) => {
+        const a = document.createElement("a");
+        a.href = lnk.href;
+        a.className = "btn btn-ghost btn-sm";
+        a.textContent = `→ ${lnk.text}`;
+        relatedProjectsWrap.appendChild(a);
+      });
+    }
+
+    SKILL_CATEGORIES.forEach((cat, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cat-btn" + (idx === 0 ? " active" : "");
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(idx === 0));
+      btn.innerHTML = `<div><strong>${cat.label}</strong><span>${cat.skills.length} skills</span></div><span>›</span>`;
+      btn.addEventListener("click", () => renderCategory(idx));
+      catListEl.appendChild(btn);
     });
 
-    // Contact form
-    const contactForm = document.getElementById("contactForm");
-    const formStatus = document.getElementById("formStatus");
-    contactForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("senderName").value.trim();
-      const email = document.getElementById("senderEmail").value.trim();
-      const message = document.getElementById("senderMessage").value.trim();
-      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-      window.location.href = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
-      formStatus.textContent = "Opening your mail app.";
-    });
+    renderCategory(0);
   </script>
 </body>
 </html>
