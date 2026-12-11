@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Pet | Reynalyn Geronga Paat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --bg: #faf7f2;
+      --bg-alt: #f3eee6;
+      --bg-card: #ffffff;
+      --accent: #d95d9c;
+      --accent-strong: #be4382;
+      --accent-soft: rgba(217, 93, 156, 0.12);
+      --sage-soft: rgba(114, 156, 134, 0.16);
+      --text: #1f1c26;
+      --text-muted: #575266;
+      --text-faint: #7d778e;
+      --border: rgba(31, 28, 38, 0.1);
+      --border-accent: rgba(217, 93, 156, 0.32);
+      --shadow: 0 12px 32px rgba(31, 28, 38, 0.06);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --max-w: 1140px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #181722;
+      --bg-alt: #1f1e2c;
+      --bg-card: #232232;
+      --accent: #f18bc2;
+      --accent-strong: #ffa4d5;
+      --accent-soft: rgba(241, 139, 194, 0.15);
+      --sage-soft: rgba(126, 179, 152, 0.14);
+      --text: #f6f3f9;
+      --text-muted: #bdb7ce;
+      --text-faint: #8a849c;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-accent: rgba(241, 139, 194, 0.34);
+      --shadow: 0 16px 38px rgba(0, 0, 0, 0.28);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 70% 45% at 88% -5%, var(--accent-soft), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 8% 35%, var(--sage-soft), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font-family: var(--font-body);
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-link {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-strong);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .actions-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease), background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: var(--bg-card);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-accent);
+      background: var(--accent-soft);
+    }
+
+    .hero-wrap {
+      padding: 46px 0 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .kicker {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-strong);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 4.8vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    .lead {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      max-width: 54ch;
+      margin-bottom: 18px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .chip {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .anchor-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .featured-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .featured-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    section.pet-section {
+      padding: 44px 0;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 68px;
+    }
+
+    section.pet-section h2 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      max-width: 60ch;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .routine-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .routine-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .routine-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-strong);
+      background: var(--bg-alt);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .gallery-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .gallery-caption {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .routine-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html#projects" class="back-link">&larr; All Projects</a>
+      <div class="actions-row">
+        <button type="button" class="btn btn-ghost" id="themeBtn">🌙 Dark</button>
+        <a href="resume.html" class="btn btn-primary">Résumé</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-wrap">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="kicker">Web Development &bull; Academic Website</span>
+            <h1>My Pet</h1>
+            <p class="lead">
+              A structured HTML and CSS website project featuring an introduction, daily routine, weekly meal plan table, anchor navigation, and photo gallery.
+            </p>
+            <div class="chip-row">
+              <span class="chip">HTML</span>
+              <span class="chip">CSS</span>
+              <span class="chip">Tables</span>
+              <span class="chip">Anchor navigation</span>
+            </div>
+            <nav class="anchor-nav" aria-label="Page sections">
+              <a href="#routine" class="btn btn-ghost">Daily Routine</a>
+              <a href="#meal-plan" class="btn btn-ghost">Weekly Meal Plan</a>
+              <a href="#gallery" class="btn btn-ghost">Photo Gallery</a>
+            </nav>
+          </div>
+
+          <div class="featured-card">
+            <img src="cat1.jpeg" alt="My Pet photo 1 (cat1.jpeg)" class="featured-img" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="routine" class="pet-section">
+      <div class="container">
+        <h2>Daily Routine</h2>
+        <p class="section-desc">
+          Structured morning, afternoon, and evening care schedule organized into clean content blocks.
+        </p>
+
+        <div class="routine-grid">
+          <div class="card routine-card">
+            <span class="kicker">Morning</span>
+            <h3>Breakfast &amp; Fresh Water</h3>
+            <p>
+              Morning feeding, clean water bowl check, and light window observation.
+            </p>
+          </div>
+          <div class="card routine-card">
+            <span class="kicker">Afternoon</span>
+            <h3>Play &amp; Rest</h3>
+            <p>
+              Interactive play sessions followed by quiet afternoon napping in a cool spot.
+            </p>
+          </div>
+          <div class="card routine-card">
+            <span class="kicker">Evening</span>
+            <h3>Dinner &amp; Wind-Down</h3>
+            <p>
+              Evening meal, litter/space tidy-up, and calm evening companionship.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="meal-plan" class="pet-section">
+      <div class="container">
+        <h2>Weekly Meal Plan</h2>
+        <p class="section-desc">
+          Tabular layout organizing meals across the week with clean borders and spacing.
+        </p>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Morning Meal</th>
+                  <th>Evening Meal</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Monday</strong></td>
+                  <td>Dry kibble portion</td>
+                  <td>Boiled fish &amp; kibble mix</td>
+                  <td>Fresh water replenished</td>
+                </tr>
+                <tr>
+                  <td><strong>Tuesday</strong></td>
+                  <td>Dry kibble portion</td>
+                  <td>Wet pouch / boiled chicken</td>
+                  <td>Portion-controlled serving</td>
+                </tr>
+                <tr>
+                  <td><strong>Wednesday</strong></td>
+                  <td>Dry kibble portion</td>
+                  <td>Boiled fish &amp; kibble mix</td>
+                  <td>Hydration check</td>
+                </tr>
+                <tr>
+                  <td><strong>Thursday</strong></td>
+                  <td>Dry kibble portion</td>
+                  <td>Wet pouch / boiled chicken</td>
+                  <td>Portion-controlled serving</td>
+                </tr>
+                <tr>
+                  <td><strong>Friday</strong></td>
+                  <td>Dry kibble portion</td>
+                  <td>Boiled fish &amp; kibble mix</td>
+                  <td>Fresh water replenished</td>
+                </tr>
+                <tr>
+                  <td><strong>Weekend (Sat–Sun)</strong></td>
+                  <td>Dry kibble portion</td>
+                  <td>Special home-cooked treat</td>
+                  <td>Balanced portioning</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="pet-section">
+      <div class="container">
+        <h2>Photo Gallery</h2>
+        <p class="section-desc">
+          Gallery cards displaying <code>cat1.jpeg</code>, <code>cat2.jpeg</code>, and <code>cat3.jpeg</code>.
+        </p>
+
+        <div class="gallery-grid">
+          <div class="gallery-card">
+            <img src="cat1.jpeg" alt="My Pet gallery photo cat1.jpeg" />
+            <p class="gallery-caption">Gallery Snapshot 1 (cat1.jpeg)</p>
+          </div>
+          <div class="gallery-card">
+            <img src="cat2.jpeg" alt="My Pet gallery photo cat2.jpeg" />
+            <p class="gallery-caption">Gallery Snapshot 2 (cat2.jpeg)</p>
+          </div>
+          <div class="gallery-card">
+            <img src="cat3.jpeg" alt="My Pet gallery photo cat3.jpeg" />
+            <p class="gallery-caption">Gallery Snapshot 3 (cat3.jpeg)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <span>Reynalyn Geronga Paat &bull; My Pet</span>
+      <a href="index.html#projects" style="text-decoration:underline; text-underline-offset:3px;">Return to Portfolio</a>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById("themeBtn");
+    const htmlEl = document.documentElement;
+    function setTheme(mode) {
+      htmlEl.setAttribute("data-theme", mode);
+      try { localStorage.setItem("portfolioTheme", mode); } catch {}
+      themeBtn.textContent = mode === "dark" ? "☀️ Light" : "🌙 Dark";
+    }
+    let initialTheme = "light";
+    try { initialTheme = localStorage.getItem("portfolioTheme") || "light"; } catch {}
+    setTheme(initialTheme);
+    themeBtn.addEventListener("click", () => {
+      setTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+  </script>
+</body>
+</html>
