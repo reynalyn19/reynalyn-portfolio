@@ -914,7 +914,7 @@
     /* 4. Projects */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
       gap: 20px;
     }
 
@@ -955,6 +955,10 @@
       transform: translateY(-3px);
     }
 
+    .project-card {
+      cursor: pointer;
+    }
+
     .project-top {
       position: relative;
       z-index: 1;
@@ -965,85 +969,34 @@
       aspect-ratio: 16 / 9;
       object-fit: cover;
       border-radius: var(--radius-sm);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       border: 1px solid var(--border);
       background: var(--bg-alt);
-    }
-
-    .temp-gallery {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .temp-thumb-btn {
-      padding: 0;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      overflow: hidden;
-      aspect-ratio: 16 / 10;
-      background: var(--bg-alt);
-      cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .temp-thumb-btn:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .temp-thumb-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
     }
 
     .project-domain {
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--accent-strong);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       display: block;
     }
 
     .project-card h3 {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 700;
       line-height: 1.3;
       margin-bottom: 8px;
     }
 
-    .project-card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
-
-    .project-card strong {
-      color: var(--text);
-    }
-
-    .parts-heading {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .parts-list {
-      padding-left: 18px;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      margin-bottom: 16px;
-    }
-
-    .parts-list li + li {
-      margin-top: 4px;
-    }
-
-    .parts-list strong {
-      color: var(--text);
+    .project-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-strong);
+      margin-bottom: 14px;
     }
 
     .tag-row {
@@ -1062,6 +1015,122 @@
       background: var(--bg-alt);
       border: 1px solid var(--border);
       color: var(--text-muted);
+    }
+
+    /* Project Details + Gallery Modal */
+    .project-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 15, 24, 0.76);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2100;
+      overflow-y: auto;
+    }
+
+    .project-modal.open {
+      display: flex;
+    }
+
+    .project-modal-box {
+      max-width: 820px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .project-modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .project-modal-top h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .project-stage-img {
+      width: 100%;
+      max-height: 390px;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .modal-thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .modal-thumb-btn {
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-alt);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .modal-thumb-btn.active {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .modal-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .project-modal-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .project-modal-desc strong {
+      color: var(--text);
+    }
+
+    .modal-parts-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .modal-parts-list {
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+
+    .modal-parts-list li + li {
+      margin-top: 5px;
+    }
+
+    .modal-parts-list strong {
+      color: var(--text);
     }
 
     /* 5. Credentials */
@@ -1175,7 +1244,7 @@
       color: #ffffff;
     }
 
-    /* Certificate / Media Modal */
+    /* Certificate Modal */
     .cert-modal {
       position: fixed;
       inset: 0;
@@ -1256,6 +1325,12 @@
       margin-bottom: 18px;
     }
 
+    .contact-info-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
     .email-pill {
       display: flex;
       flex-wrap: wrap;
@@ -1266,7 +1341,6 @@
       border-radius: var(--radius-md);
       background: var(--bg-alt);
       border: 1px solid var(--border);
-      margin-bottom: 16px;
       font-size: 0.88rem;
       font-weight: 500;
     }
@@ -1438,7 +1512,7 @@
           </div>
 
           <p class="hero-copy">
-            I’m <strong>Reynalyn Geronga Paat</strong>, a Computer Engineering student at Southern Leyte State University (Sogod Campus) working on wearable and room IoT systems, network infrastructure, and cybersecurity analysis.
+            I’m <strong>Reynalyn Geronga Paat</strong>, a Computer Engineering student at Southern Leyte State University (Sogod Campus) working on IoT systems, network infrastructure, web builds, and cybersecurity analysis.
           </p>
 
           <div class="hero-cta">
@@ -1451,9 +1525,9 @@
               <strong>11</strong>
               <span>Verified Certificates</span>
             </button>
-            <button type="button" class="stat-btn" data-target="#projects" aria-label="Scroll to 4 Engineering and IoT Builds">
-              <strong>4</strong>
-              <span>Engineering &amp; IoT Builds</span>
+            <button type="button" class="stat-btn" data-target="#projects" aria-label="Scroll to 6 Engineering and Web Builds">
+              <strong>6</strong>
+              <span>Projects &amp; Builds</span>
             </button>
             <button type="button" class="stat-btn" data-target="#education" aria-label="Scroll to BSCpE SLSU Sogod Campus">
               <strong>BSCpE</strong>
@@ -1470,8 +1544,8 @@
 
           <div class="portrait-stage">
             <img
-              src="profile.jpg"
-              alt="Portrait of Reynalyn Geronga Paat"
+              src="id-pic.png"
+              alt="ID portrait of Reynalyn Geronga Paat"
               onerror="this.style.display='none'; document.getElementById('monogramFallback').style.display='block';"
             />
             <div class="monogram-fallback" id="monogramFallback" style="display:none;">
@@ -1523,14 +1597,14 @@
             <h2 class="section-title">About Me</h2>
           </div>
           <p class="section-subtitle">
-            Computer engineering coursework, hardware projects, and security training.
+            Computer engineering coursework, hardware projects, web builds, and security training.
           </p>
         </div>
 
         <div class="about-grid">
           <div class="about-card reveal">
             <p>
-              I am a <strong>BS Computer Engineering</strong> student at <strong>Southern Leyte State University – Sogod Campus</strong>. My work covers wearable assistive glove/watch design, room comfort sensing with ESP32 and cloud dashboards, smart composting concepts, and VLAN/VoIP network topologies.
+              I am a <strong>BS Computer Engineering</strong> student at <strong>Southern Leyte State University – Sogod Campus</strong>. My work covers room comfort sensing with ESP32 and cloud dashboards, a proposed wearable SGWI design, hometown and pet web builds, smart composting concepts, and VLAN/VoIP network topologies.
             </p>
             <p>
               I also write for <strong>The Campus Headliner</strong>, covering university events and public infrastructure topics.
@@ -1542,12 +1616,12 @@
 
           <div class="highlights-stack reveal" id="aboutParallax">
             <div class="highlight-item">
-              <h3>Embedded &amp; Assistive IoT</h3>
-              <p>Wearable SGWI smart glove/watch system, ESP32 telemetry, DHT22 sensing, comfort scoring, and smart composting concepts.</p>
+              <h3>Embedded &amp; Proposed Wearables</h3>
+              <p>ESP32 room comfort telemetry, proposed SGWI smart glove/watch concept, and smart composting ideas.</p>
             </div>
             <div class="highlight-item">
-              <h3>Networking &amp; Security</h3>
-              <p>VLANs, trunking, and VoIP in Cisco Packet Tracer alongside CySA+, vulnerability, and incident response workflows.</p>
+              <h3>Web, Networking &amp; Security</h3>
+              <p>Hometown and pet web pages, Cisco Packet Tracer VLAN/VoIP labs, and CySA+, vulnerability, and incident response training.</p>
             </div>
             <div class="highlight-item">
               <h3>Reporting &amp; Comms</h3>
@@ -1582,8 +1656,8 @@
             </div>
             <div class="edu-school">Southern Leyte State University (SLSU) – Sogod Campus</div>
             <ul class="edu-list">
-              <li>Coursework and labs in embedded IoT systems, cloud dashboards, CAD drafting, and network simulation.</li>
-              <li>Project builds and technical documentation for SGWI, room comfort monitoring, and smart composting.</li>
+              <li>Coursework and labs in embedded IoT systems, cloud dashboards, CAD drafting, web pages, and network simulation.</li>
+              <li>Project builds and technical documentation for room comfort monitoring, proposed SGWI design, and hometown/pet web pages.</li>
             </ul>
           </article>
 
@@ -1643,88 +1717,88 @@
             <h2 class="section-title">Academic Projects</h2>
           </div>
           <p class="section-subtitle">
-            Thesis design, connected room monitoring, composting, and network simulations.
+            Click a project card to open its gallery and full details.
           </p>
         </div>
 
-        <div class="projects-grid">
-          <article class="spotlight-card project-card reveal">
+        <div class="projects-grid" id="projectsGrid">
+          <article class="spotlight-card project-card reveal" data-project="room-comfort" tabindex="0" role="button" aria-label="Open Room Comfort Measurer gallery and details">
             <div class="project-top">
               <img
                 src="temp-measurer1.png"
                 alt="Room Comfort Measurer hardware unit and project cover"
                 class="project-cover"
               />
-              <div class="temp-gallery" aria-label="Room Comfort Measurer gallery thumbnails">
-                <button type="button" class="temp-thumb-btn" data-title="Room Comfort Measurer — temp-measurer1.png" data-src="temp-measurer1.png" aria-label="Preview temp-measurer1.png">
-                  <img src="temp-measurer1.png" alt="temp-measurer1" />
-                </button>
-                <button type="button" class="temp-thumb-btn" data-title="Room Comfort Measurer — temp-measurer2.png" data-src="temp-measurer2.png" aria-label="Preview temp-measurer2.png">
-                  <img src="temp-measurer2.png" alt="temp-measurer2" />
-                </button>
-                <button type="button" class="temp-thumb-btn" data-title="Room Comfort Measurer — temp-measurer3.png" data-src="temp-measurer3.png" aria-label="Preview temp-measurer3.png">
-                  <img src="temp-measurer3.png" alt="temp-measurer3" />
-                </button>
-                <button type="button" class="temp-thumb-btn" data-title="Room Comfort Measurer — temp-measurer4.png" data-src="temp-measurer4.png" aria-label="Preview temp-measurer4.png">
-                  <img src="temp-measurer4.png" alt="temp-measurer4" />
-                </button>
-                <button type="button" class="temp-thumb-btn" data-title="Room Comfort Measurer — temp-measurer5.png" data-src="temp-measurer5.png" aria-label="Preview temp-measurer5.png">
-                  <img src="temp-measurer5.png" alt="temp-measurer5" />
-                </button>
-                <button type="button" class="temp-thumb-btn" data-title="Room Comfort Measurer — temp-measurer6.png" data-src="temp-measurer6.png" aria-label="Preview temp-measurer6.png">
-                  <img src="temp-measurer6.png" alt="temp-measurer6" />
-                </button>
-              </div>
               <span class="project-domain">IoT &bull; ESP32 &amp; Blynk Cloud</span>
               <h3>Room Comfort Measurer</h3>
-              <p>
-                Measures room temperature and humidity via DHT22 on ESP32, computes comfort score and level, logs historical charts, and supports remote web dashboard toggles plus threshold and email alerts. Linked to <strong>Hardware &amp; Networking</strong> (ESP32 GPIO, buzzer/sensor I/O, Wi-Fi virtual pins) and <strong>Security &amp; Workflows</strong> (threshold alerts and device/notification controls).
-              </p>
+              <span class="project-hint">Click to open gallery &amp; details &rarr;</span>
             </div>
             <div class="tag-row">
               <span class="tag">ESP32 &amp; DHT22</span>
               <span class="tag">Blynk Cloud</span>
-              <span class="tag">temp-measurer1–6</span>
+              <span class="tag">6 Photos</span>
             </div>
           </article>
 
-          <article class="spotlight-card project-card reveal">
+          <article class="spotlight-card project-card reveal" data-project="sgwi" tabindex="0" role="button" aria-label="Open SGWI Smart Glove and Watch proposed design gallery and details">
             <div class="project-top">
               <img
                 src="CAD.png"
-                alt="SGWI Smart Glove and Watch CAD design showing SouthWest, Front View, and Back View"
+                alt="SGWI Smart Glove and Watch proposed CAD design"
                 class="project-cover"
               />
-              <span class="project-domain">Thesis &bull; Wearable Assistive System</span>
+              <span class="project-domain">Proposed Design &bull; Wearable Assistive System</span>
               <h3>SGWI: Smart Glove &amp; Watch for Finger Movement Analysis</h3>
-              <p>
-                This thesis presents the design of SGWI, a wearable system integrating a smart glove and watch for real-time finger movement analysis in paralyzed patients. SGWI aims to enhance communication and good quality of life for individuals with motor impairments, providing accurate and instantaneous communication on finger movements. Linked to <strong>Hardware &amp; Networking</strong> (sensor hubs, conductive wiring, watch processing/connectivity) and <strong>Communication &amp; Languages</strong> (patient/caregiver visual feedback and accessible communication).
-              </p>
-              <div class="parts-heading">Components / Parts Description</div>
-              <ul class="parts-list">
-                <li><strong>Circular Sensor Hub:</strong> Located at the center of the glove, possibly a central processing unit or feedback module connecting all sensors.</li>
-                <li><strong>Circular Sensor Pads:</strong> Embedded sensors on the glove for detecting movements.</li>
-                <li><strong>Conductive Wires:</strong> Facilitates connectivity between sensors and the microcontroller.</li>
-                <li><strong>Smart Glove:</strong> Features embedded sensors detecting finger movements and hand gestures, transmitting data via conductive wires to the central hub, enabling real-time interpretation.</li>
-                <li><strong>Smart Watch:</strong> Processes unit to interpret sensor data from the glove with connectivity module for data transmission.</li>
-                <li><strong>User Interface:</strong> Visual feedback on the watch display for patients or caregivers.</li>
-                <li><strong>Wrist Section Opening:</strong> Allows for easy wearing and integration of internal components.</li>
-              </ul>
+              <span class="project-hint">Click to open CAD &amp; details &rarr;</span>
             </div>
             <div class="tag-row">
+              <span class="tag">Proposed Design</span>
               <span class="tag">CAD.png</span>
               <span class="tag">Smart Glove &amp; Watch</span>
-              <span class="tag">Assistive Tech</span>
             </div>
           </article>
 
-          <article class="spotlight-card project-card reveal">
+          <article class="spotlight-card project-card reveal" data-project="hometown" tabindex="0" role="button" aria-label="Open Hometown Website gallery and details">
+            <div class="project-top">
+              <img
+                src="hometown1.png"
+                alt="Hometown website preview"
+                class="project-cover"
+              />
+              <span class="project-domain">Web Build &bull; Local Showcase</span>
+              <h3>Hometown Website</h3>
+              <span class="project-hint">Click to open gallery &amp; details &rarr;</span>
+            </div>
+            <div class="tag-row">
+              <span class="tag">HTML &amp; CSS</span>
+              <span class="tag">4 Photos</span>
+              <span class="tag">Local Guide</span>
+            </div>
+          </article>
+
+          <article class="spotlight-card project-card reveal" data-project="pet-website" tabindex="0" role="button" aria-label="Open Pet Website gallery and details">
+            <div class="project-top">
+              <img
+                src="cat1.jpeg"
+                alt="Pet website preview"
+                class="project-cover"
+              />
+              <span class="project-domain">Web Build &bull; Pet Showcase</span>
+              <h3>Pet Website</h3>
+              <span class="project-hint">Click to open gallery &amp; details &rarr;</span>
+            </div>
+            <div class="tag-row">
+              <span class="tag">HTML &amp; CSS</span>
+              <span class="tag">3 Photos</span>
+              <span class="tag">Cat Gallery</span>
+            </div>
+          </article>
+
+          <article class="spotlight-card project-card reveal" data-project="composting" tabindex="0" role="button" aria-label="Open Smart Biomass Composting System details">
             <div class="project-top">
               <span class="project-domain">IoT &bull; Smart Agriculture</span>
               <h3>Smart Biomass Composting System</h3>
-              <p>
-                ESP32-based IoT monitoring concept to track composting conditions and support biomass decomposition and maturity monitoring. Linked to <strong>Hardware &amp; Networking</strong> for sensor telemetry and <strong>Security &amp; Workflows</strong> for structured documentation.
-              </p>
+              <span class="project-hint">Click to open details &rarr;</span>
             </div>
             <div class="tag-row">
               <span class="tag">ESP32</span>
@@ -1733,13 +1807,11 @@
             </div>
           </article>
 
-          <article class="spotlight-card project-card reveal">
+          <article class="spotlight-card project-card reveal" data-project="vlan-voip" tabindex="0" role="button" aria-label="Open Multi-Building VLAN and VoIP Network details">
             <div class="project-top">
               <span class="project-domain">Networking &bull; Simulation</span>
               <h3>Multi-Building VLAN &amp; VoIP Network</h3>
-              <p>
-                Built and demonstrated a segmented network in Cisco Packet Tracer with VLAN isolation, trunk links, physical-view layout, and IP phone routing. Linked to <strong>Hardware &amp; Networking</strong> for topology simulation and <strong>Security &amp; Workflows</strong> for network segmentation.
-              </p>
+              <span class="project-hint">Click to open details &rarr;</span>
             </div>
             <div class="tag-row">
               <span class="tag">Cisco Packet Tracer</span>
@@ -1923,17 +1995,24 @@
         <div class="contact-grid">
           <div class="contact-panel reveal">
             <p>
-              Send an email directly, copy the address below, or view my résumé.
+              Reach out by email, phone, or social links below.
             </p>
 
-            <div class="email-pill">
-              <span id="emailAddress">reynalyn.paat.bscpe@gmail.com</span>
-              <button type="button" class="btn btn-ghost btn-sm" id="copyEmailBtn">Copy Email</button>
+            <div class="contact-info-list">
+              <div class="email-pill">
+                <span id="emailAddress">reynpaat19@gmail.com</span>
+                <button type="button" class="btn btn-ghost btn-sm" id="copyEmailBtn">Copy Email</button>
+              </div>
+              <div class="email-pill">
+                <span id="phoneNumber">09066535938</span>
+                <button type="button" class="btn btn-ghost btn-sm" id="copyPhoneBtn">Copy Phone</button>
+              </div>
             </div>
 
             <div class="magnetic-wrap">
-              <a href="mailto:reynalyn.paat.bscpe@gmail.com" class="btn btn-primary magnetic-btn">Send Email</a>
-              <a href="resume.html" class="btn btn-ghost magnetic-btn">Résumé</a>
+              <a href="mailto:reynpaat19@gmail.com" class="btn btn-primary magnetic-btn">Send Email</a>
+              <a href="https://www.linkedin.com/in/reynalyn-paat-41b39b427" target="_blank" rel="noopener noreferrer" class="btn btn-ghost magnetic-btn">LinkedIn</a>
+              <a href="https://www.facebook.com/reynalyn.paat" target="_blank" rel="noopener noreferrer" class="btn btn-ghost magnetic-btn">Facebook</a>
               <a href="https://github.com/reynalyn19" target="_blank" rel="noopener noreferrer" class="btn btn-ghost magnetic-btn">GitHub</a>
             </div>
           </div>
@@ -1959,14 +2038,41 @@
     </section>
   </main>
 
-  <!-- Image / Certificate Modal -->
+  <!-- Project Details & Gallery Modal -->
+  <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="project-modal-box">
+      <div class="project-modal-top">
+        <div>
+          <span class="project-domain" id="projectModalDomain" style="margin-bottom:4px;"></span>
+          <h3 id="projectModalTitle">Project Title</h3>
+        </div>
+        <button type="button" class="close-modal-btn" id="closeProjectModal">Close (Esc)</button>
+      </div>
+
+      <div id="projectModalGalleryWrap" style="display:none;">
+        <img id="projectModalStage" src="" alt="" class="project-stage-img" />
+        <div class="modal-thumbs" id="projectModalThumbs"></div>
+      </div>
+
+      <p class="project-modal-desc" id="projectModalDesc"></p>
+
+      <div id="projectModalPartsWrap" style="display:none;">
+        <div class="modal-parts-title">Components / Parts Description</div>
+        <ul class="modal-parts-list" id="projectModalParts"></ul>
+      </div>
+
+      <div class="tag-row" id="projectModalTags"></div>
+    </div>
+  </div>
+
+  <!-- Certificate Modal -->
   <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
     <div class="cert-modal-box">
       <div class="cert-modal-top">
-        <h3 id="certModalTitle">Preview</h3>
+        <h3 id="certModalTitle">Certificate Preview</h3>
         <button type="button" class="close-modal-btn" id="closeCertModal">Close (Esc)</button>
       </div>
-      <img id="certModalImg" src="" alt="Selected preview image" />
+      <img id="certModalImg" src="" alt="Selected certificate preview" />
     </div>
   </div>
 
@@ -2051,8 +2157,8 @@
 
     // Focus ticker
     const roles = [
-      "Wearable SGWI System & Room Comfort Telemetry",
-      "Network Segmentation (VLANs, Trunking & VoIP)",
+      "Room Comfort Telemetry & Proposed SGWI Design",
+      "Hometown & Pet Web Builds + VLAN/VoIP Labs",
       "Cybersecurity & SecOps (CySA+, IR & Vuln Mgmt)"
     ];
     const tickerEl = document.getElementById("focusTicker");
@@ -2141,10 +2247,10 @@
       const skillData = {
         hardware: {
           title: "Hardware & Networking",
-          desc: "Wearable sensing, microcontroller telemetry, CAD drafting, and network simulations.",
+          desc: "Microcontroller sensing, cloud dashboards, proposed wearable CAD, and network simulations.",
           items: [
             { label: "ESP32 & DHT22", note: "Reads temperature and humidity, computes comfort score and level, and drives buzzer alerts on GPIO." },
-            { label: "Wearable Sensors & CAD", note: "Sensor hubs, conductive wiring, smart glove/watch integration, and CAD views (SouthWest, Front, Back)." },
+            { label: "Proposed Wearable CAD", note: "Glove sensor pads/hub, conductive wiring, watch unit, and CAD views for the SGWI concept." },
             { label: "Blynk Cloud & Web Dashboard", note: "Syncs virtual pins over Wi-Fi for live readings, historical charts, and remote power/alert/buzzer toggles." },
             { label: "Cisco Packet Tracer & VLANs", note: "Multi-building topologies, VLAN isolation, trunk links, and VoIP call routing." }
           ],
@@ -2172,27 +2278,27 @@
           title: "Web & Repo Tools",
           desc: "Front-end markup, styling, client-side interactivity, and GitHub hosting.",
           items: [
-            { label: "HTML & CSS", note: "Responsive layouts, custom theme variables, and clean card/panel structures." },
-            { label: "JavaScript", note: "Interactive skill panels, credential filters, image/certificate modal preview, and localStorage theme sync." },
+            { label: "HTML & CSS", note: "Responsive layouts, custom theme variables, hometown/pet web pages, and clean card/panel structures." },
+            { label: "JavaScript", note: "Interactive skill panels, credential filters, modal previews, and localStorage theme sync." },
             { label: "Git & GitHub", note: "Managing project files, images, and static pages in your repository." }
           ],
           projects: [
-            { text: "Room Comfort Measurer", href: "#projects" },
-            { text: "SGWI: Smart Glove & Watch", href: "#projects" }
+            { text: "Hometown Website", href: "#projects" },
+            { text: "Pet Website", href: "#projects" }
           ]
         },
         comms: {
           title: "Communication & Languages",
           desc: "Clear technical reporting, stakeholder alignment, and working languages.",
           items: [
-            { label: "Assistive & Stakeholder Comms", note: "Designing clear visual feedback for patients/caregivers and aligning with teammates and reviewers." },
+            { label: "User & Stakeholder Comms", note: "Designing clear visual feedback and presenting local/pet/technical information clearly." },
             { label: "Technical Reporting", note: "Structured project summaries, objectives/features documentation, and clear explanations." },
             { label: "English & Filipino", note: "Academic writing, technical explanations, and everyday communication." },
             { label: "Cebuano", note: "Local communication in Southern Leyte and community contexts." }
           ],
           projects: [
-            { text: "SGWI: Smart Glove & Watch", href: "#projects" },
-            { text: "Education & Campus Involvement", href: "#education" }
+            { text: "Hometown Website", href: "#projects" },
+            { text: "SGWI: Smart Glove & Watch", href: "#projects" }
           ]
         }
       };
@@ -2276,6 +2382,166 @@
       });
     });
 
+    // Project gallery & description modal
+    (() => {
+      const projectsInfo = {
+        "room-comfort": {
+          domain: "IoT • ESP32 & Blynk Cloud",
+          title: "Room Comfort Measurer",
+          images: [
+            { src: "temp-measurer1.png", alt: "Room Comfort Measurer hardware unit and cover" },
+            { src: "temp-measurer2.png", alt: "Room Comfort Measurer objectives slide" },
+            { src: "temp-measurer3.png", alt: "Room Comfort Measurer features slide" },
+            { src: "temp-measurer4.png", alt: "Room Comfort Measurer ESP32 DHT22 Blynk block diagram" },
+            { src: "temp-measurer5.png", alt: "Room Comfort Measurer live gauges and chart" },
+            { src: "temp-measurer6.png", alt: "Room Comfort Measurer web dashboard" }
+          ],
+          desc: "Measures room temperature and humidity via DHT22 on ESP32, computes comfort score and comfort level, logs historical charts, and supports remote web dashboard controls plus threshold and email alerts. Linked to <strong>Hardware &amp; Networking</strong> (ESP32 GPIO, sensor/buzzer I/O, Wi-Fi virtual pins) and <strong>Security &amp; Workflows</strong> (threshold alerts and device/notification toggles).",
+          parts: [],
+          tags: ["ESP32", "DHT22", "Blynk Cloud", "Comfort Score", "Email & Buzzer Alerts"]
+        },
+        "sgwi": {
+          domain: "Proposed Design • Wearable Assistive System",
+          title: "SGWI: Smart Glove & Watch for Finger Movement Analysis",
+          images: [
+            { src: "CAD.png", alt: "SGWI proposed CAD showing SouthWest, Front View, and Back View" }
+          ],
+          desc: "Proposed design for SGWI, a wearable smart glove and watch concept for finger movement detection and visual feedback in individuals with motor impairments. Linked to <strong>Hardware &amp; Networking</strong> (sensor pads/hub, wiring, watch processing/connectivity) and <strong>Communication &amp; Languages</strong> (patient/caregiver display feedback).",
+          parts: [
+            "<strong>Circular Sensor Hub:</strong> Center hub linking glove sensors.",
+            "<strong>Circular Sensor Pads:</strong> Glove sensors that detect finger movement.",
+            "<strong>Conductive Wires:</strong> Connects sensors to the hub/controller.",
+            "<strong>Smart Glove:</strong> Wearable glove housing sensors and wiring for finger/gesture tracking.",
+            "<strong>Smart Watch:</strong> Wrist unit with processing and connectivity for glove data.",
+            "<strong>User Interface:</strong> Watch screen showing visual feedback for users or caregivers.",
+            "<strong>Wrist Section Opening:</strong> Opening for easy wear and component routing."
+          ],
+          tags: ["Proposed Design", "CAD.png", "Smart Glove & Watch"]
+        },
+        "hometown": {
+          domain: "Web Build • Local Showcase",
+          title: "Hometown Website",
+          images: [
+            { src: "hometown1.png", alt: "Hometown website view 1" },
+            { src: "hometown2.png", alt: "Hometown website view 2" },
+            { src: "hometown3.png", alt: "Hometown website view 3" },
+            { src: "hometown4.png", alt: "Hometown website view 4" }
+          ],
+          desc: "Web project highlighting local spots, culture, and community details in a clean browser layout. Linked to <strong>Web &amp; Repo Tools</strong> (page structure, styling, image assets) and <strong>Communication &amp; Languages</strong> (clear local presentation).",
+          parts: [],
+          tags: ["HTML & CSS", "hometown1–4.png", "Local Showcase"]
+        },
+        "pet-website": {
+          domain: "Web Build • Pet Showcase",
+          title: "Pet Website",
+          images: [
+            { src: "cat1.jpeg", alt: "Pet website view 1" },
+            { src: "cat2.jpeg", alt: "Pet website view 2" },
+            { src: "cat3.jpeg", alt: "Pet website view 3" }
+          ],
+          desc: "Web page showcasing cat photos, profiles, and friendly layouts in the browser. Linked to <strong>Web &amp; Repo Tools</strong> (responsive layout, styling, and image gallery) and <strong>Communication &amp; Languages</strong> (clean, approachable presentation).",
+          parts: [],
+          tags: ["HTML & CSS", "cat1–3.jpeg", "Pet Showcase"]
+        },
+        "composting": {
+          domain: "IoT • Smart Agriculture",
+          title: "Smart Biomass Composting System",
+          images: [],
+          desc: "ESP32-based IoT monitoring concept to track composting conditions and support biomass decomposition and maturity monitoring. Linked to <strong>Hardware &amp; Networking</strong> for sensor telemetry and <strong>Security &amp; Workflows</strong> for structured documentation.",
+          parts: [],
+          tags: ["ESP32", "IoT Telemetry", "Composting"]
+        },
+        "vlan-voip": {
+          domain: "Networking • Simulation",
+          title: "Multi-Building VLAN & VoIP Network",
+          images: [],
+          desc: "Built and demonstrated a segmented network in Cisco Packet Tracer with VLAN isolation, trunk links, physical-view layout, and IP phone routing. Linked to <strong>Hardware &amp; Networking</strong> for topology simulation and <strong>Security &amp; Workflows</strong> for network segmentation.",
+          parts: [],
+          tags: ["Cisco Packet Tracer", "VLAN & Trunking", "VoIP"]
+        }
+      };
+
+      const projectModal = document.getElementById("projectModal");
+      const closeProjectModal = document.getElementById("closeProjectModal");
+      const pmDomain = document.getElementById("projectModalDomain");
+      const pmTitle = document.getElementById("projectModalTitle");
+      const pmGalleryWrap = document.getElementById("projectModalGalleryWrap");
+      const pmStage = document.getElementById("projectModalStage");
+      const pmThumbs = document.getElementById("projectModalThumbs");
+      const pmDesc = document.getElementById("projectModalDesc");
+      const pmPartsWrap = document.getElementById("projectModalPartsWrap");
+      const pmParts = document.getElementById("projectModalParts");
+      const pmTags = document.getElementById("projectModalTags");
+
+      function setStageImage(imgObj, activeBtn) {
+        pmStage.src = imgObj.src;
+        pmStage.alt = imgObj.alt;
+        pmThumbs.querySelectorAll(".modal-thumb-btn").forEach((b) => b.classList.remove("active"));
+        if (activeBtn) activeBtn.classList.add("active");
+      }
+
+      function openProjectModal(key) {
+        const info = projectsInfo[key];
+        if (!info) return;
+
+        pmDomain.textContent = info.domain;
+        pmTitle.textContent = info.title;
+        pmDesc.innerHTML = info.desc;
+        pmTags.innerHTML = info.tags.map((t) => `<span class="tag">${t}</span>`).join("");
+
+        if (info.images && info.images.length > 0) {
+          pmGalleryWrap.style.display = "block";
+          pmThumbs.innerHTML = "";
+          info.images.forEach((imgObj, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "modal-thumb-btn" + (idx === 0 ? " active" : "");
+            btn.innerHTML = `<img src="${imgObj.src}" alt="${imgObj.alt}" />`;
+            btn.addEventListener("click", () => setStageImage(imgObj, btn));
+            pmThumbs.appendChild(btn);
+          });
+          setStageImage(info.images[0], pmThumbs.firstElementChild);
+        } else {
+          pmGalleryWrap.style.display = "none";
+          pmStage.src = "";
+          pmThumbs.innerHTML = "";
+        }
+
+        if (info.parts && info.parts.length > 0) {
+          pmPartsWrap.style.display = "block";
+          pmParts.innerHTML = info.parts.map((p) => `<li>${p}</li>`).join("");
+        } else {
+          pmPartsWrap.style.display = "none";
+          pmParts.innerHTML = "";
+        }
+
+        projectModal.classList.add("open");
+      }
+
+      function closeProjModal() {
+        projectModal.classList.remove("open");
+        pmStage.src = "";
+      }
+
+      document.querySelectorAll(".project-card[data-project]").forEach((card) => {
+        card.addEventListener("click", () => openProjectModal(card.getAttribute("data-project")));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openProjectModal(card.getAttribute("data-project"));
+          }
+        });
+      });
+
+      closeProjectModal.addEventListener("click", closeProjModal);
+      projectModal.addEventListener("click", (e) => {
+        if (e.target === projectModal) closeProjModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && projectModal.classList.contains("open")) closeProjModal();
+      });
+    })();
+
     // Credential tabs
     const tabButtons = document.querySelectorAll(".tab-btn");
     const credCards = document.querySelectorAll(".cred-card");
@@ -2291,22 +2557,18 @@
       });
     });
 
-    // Shared image / certificate modal
+    // Certificate modal
     const certModal = document.getElementById("certModal");
     const certModalTitle = document.getElementById("certModalTitle");
     const certModalImg = document.getElementById("certModalImg");
     const closeCertModal = document.getElementById("closeCertModal");
 
-    function openPreviewModal(title, src) {
-      certModalTitle.textContent = title || "Preview";
-      certModalImg.src = src || "";
-      certModalImg.alt = certModalTitle.textContent;
-      certModal.classList.add("open");
-    }
-
-    document.querySelectorAll(".view-cert-btn, .temp-thumb-btn").forEach((btn) => {
+    document.querySelectorAll(".view-cert-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        openPreviewModal(btn.getAttribute("data-title"), btn.getAttribute("data-src"));
+        certModalTitle.textContent = btn.getAttribute("data-title") || "Certificate Preview";
+        certModalImg.src = btn.getAttribute("data-src") || "";
+        certModalImg.alt = certModalTitle.textContent;
+        certModal.classList.add("open");
       });
     });
 
@@ -2336,7 +2598,7 @@
       });
     });
 
-    // Copy email
+    // Copy email & phone
     const copyEmailBtn = document.getElementById("copyEmailBtn");
     const emailAddress = document.getElementById("emailAddress").textContent.trim();
     copyEmailBtn.addEventListener("click", async () => {
@@ -2346,6 +2608,18 @@
         setTimeout(() => (copyEmailBtn.textContent = "Copy Email"), 1800);
       } catch {
         copyEmailBtn.textContent = emailAddress;
+      }
+    });
+
+    const copyPhoneBtn = document.getElementById("copyPhoneBtn");
+    const phoneNumber = document.getElementById("phoneNumber").textContent.trim();
+    copyPhoneBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(phoneNumber);
+        copyPhoneBtn.textContent = "Copied!";
+        setTimeout(() => (copyPhoneBtn.textContent = "Copy Phone"), 1800);
+      } catch {
+        copyPhoneBtn.textContent = phoneNumber;
       }
     });
 
