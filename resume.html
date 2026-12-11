@@ -1,911 +1,562 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Resume of Reynalyn Geronga Paat — BS Computer Engineering Student, Embedded Systems & IoT Developer, Networking & Cybersecurity Enthusiast.">
-    <title>Resume | Reynalyn Geronga Paat</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <style>
-        *,
-        *::before,
-        *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg: #101019;
-            --surface: #191925;
-            --surface-alt: #151520;
-            --pink: #f18bc2;
-            --light-pink: #ffc5e4;
-            --white: #ffffff;
-            --gray: #b8b8c5;
-            --muted: #8e8ea0;
-            --border: rgba(241, 139, 194, 0.22);
-            --glow: 0 18px 45px rgba(0, 0, 0, 0.45);
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
-            background:
-                radial-gradient(circle at 12% 8%, rgba(241, 139, 194, 0.08), transparent 32%),
-                radial-gradient(circle at 88% 18%, rgba(255, 197, 228, 0.05), transparent 30%),
-                var(--bg);
-            color: var(--white);
-            line-height: 1.65;
-            padding-bottom: 64px;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        code, .mono {
-            font-family: "JetBrains Mono", monospace;
-        }
-
-        /* TOP ACTION BAR */
-        .topbar {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(16, 16, 25, 0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-            padding: 14px 6%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-
-        .brand {
-            font-weight: 800;
-            font-size: 1.25rem;
-            color: var(--pink);
-            letter-spacing: 0.03em;
-        }
-
-        .brand span {
-            color: var(--white);
-            font-weight: 500;
-            font-size: 0.85rem;
-            margin-left: 8px;
-        }
-
-        .bar-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 9px 18px;
-            border-radius: 999px;
-            font-size: 0.86rem;
-            font-weight: 700;
-            cursor: pointer;
-            border: 1px solid var(--pink);
-            transition: all 0.22s ease;
-            font-family: inherit;
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: var(--pink);
-        }
-
-        .btn-outline:hover {
-            background: rgba(241, 139, 194, 0.14);
-        }
-
-        .btn-solid {
-            background: var(--pink);
-            color: #101019;
-        }
-
-        .btn-solid:hover {
-            background: var(--light-pink);
-            border-color: var(--light-pink);
-            transform: translateY(-1px);
-        }
-
-        /* RESUME SHEET CONTAINER */
-        .resume-sheet {
-            max-width: 1040px;
-            margin: 34px auto 0;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            box-shadow: var(--glow);
-            overflow: hidden;
-        }
-
-        /* HERO HEADER */
-        .resume-header {
-            padding: 40px 44px 34px;
-            background: linear-gradient(135deg, #1d1d2c 0%, #151520 100%);
-            border-bottom: 1px solid var(--border);
-            display: grid;
-            grid-template-columns: 1.45fr 1fr;
-            gap: 28px;
-            align-items: center;
-        }
-
-        .status-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 5px 12px;
-            border-radius: 999px;
-            background: rgba(241, 139, 194, 0.12);
-            border: 1px solid var(--border);
-            color: var(--light-pink);
-            font-size: 0.76rem;
-            margin-bottom: 14px;
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--pink);
-            box-shadow: 0 0 10px var(--pink);
-        }
-
-        .resume-header h1 {
-            font-size: clamp(2rem, 4vw, 2.75rem);
-            line-height: 1.15;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-        }
-
-        .resume-header h1 .highlight {
-            color: var(--pink);
-        }
-
-        .role-line {
-            margin-top: 8px;
-            font-size: 1.05rem;
-            font-weight: 600;
-            color: var(--light-pink);
-        }
-
-        .summary-text {
-            margin-top: 14px;
-            color: var(--gray);
-            font-size: 0.94rem;
-            max-width: 600px;
-        }
-
-        .contact-panel {
-            background: rgba(16, 16, 25, 0.65);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 18px 20px;
-            display: grid;
-            gap: 10px;
-            font-size: 0.87rem;
-        }
-
-        .contact-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            border-bottom: 1px dashed rgba(241, 139, 194, 0.15);
-            padding-bottom: 8px;
-        }
-
-        .contact-row:last-child {
-            border-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        .contact-label {
-            color: var(--muted);
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-        }
-
-        .contact-val {
-            color: var(--white);
-            font-weight: 600;
-            text-align: right;
-            overflow-wrap: anywhere;
-        }
-
-        .contact-val a:hover {
-            color: var(--pink);
-        }
-
-        /* TWO-COLUMN BODY */
-        .resume-body {
-            display: grid;
-            grid-template-columns: 0.92fr 1.48fr;
-        }
-
-        .sidebar {
-            background: var(--surface-alt);
-            padding: 34px 30px;
-            border-right: 1px solid var(--border);
-            display: grid;
-            align-content: start;
-            gap: 30px;
-        }
-
-        .main-col {
-            padding: 34px 40px;
-            display: grid;
-            align-content: start;
-            gap: 32px;
-        }
-
-        .sec-head {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 16px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .sec-head h2 {
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--pink);
-            font-weight: 800;
-        }
-
-        .sec-code {
-            font-size: 0.74rem;
-            color: var(--muted);
-            margin-left: auto;
-        }
-
-        /* SIDEBAR ITEMS */
-        .edu-box {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 16px;
-        }
-
-        .edu-box h3 {
-            font-size: 0.98rem;
-            color: var(--white);
-            margin-bottom: 4px;
-        }
-
-        .edu-school {
-            color: var(--light-pink);
-            font-size: 0.86rem;
-            font-weight: 600;
-        }
-
-        .edu-meta {
-            color: var(--muted);
-            font-size: 0.8rem;
-            margin-top: 4px;
-        }
-
-        .course-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 12px;
-        }
-
-        .course-tags span {
-            font-size: 0.73rem;
-            padding: 4px 9px;
-            border-radius: 8px;
-            background: rgba(241, 139, 194, 0.1);
-            color: var(--gray);
-        }
-
-        /* SKILL FILTER & BARS */
-        .skill-filters {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 14px;
-        }
-
-        .filter-chip {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            color: var(--gray);
-            padding: 4px 10px;
-            border-radius: 999px;
-            font-size: 0.74rem;
-            font-weight: 600;
-            cursor: pointer;
-            font-family: inherit;
-            transition: 0.2s;
-        }
-
-        .filter-chip.active,
-        .filter-chip:hover {
-            background: var(--pink);
-            color: #101019;
-            border-color: var(--pink);
-        }
-
-        .skill-group {
-            margin-bottom: 14px;
-        }
-
-        .skill-group:last-child {
-            margin-bottom: 0;
-        }
-
-        .skill-group-title {
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--light-pink);
-            margin-bottom: 7px;
-        }
-
-        .pill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
-        .pill {
-            font-size: 0.76rem;
-            padding: 4px 10px;
-            border-radius: 999px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            color: var(--white);
-        }
-
-        .cert-list {
-            list-style: none;
-            display: grid;
-            gap: 10px;
-        }
-
-        .cert-list li {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 11px 13px;
-        }
-
-        .cert-issuer {
-            display: block;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--pink);
-            font-weight: 700;
-        }
-
-        .cert-name {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--white);
-        }
-
-        /* MAIN COLUMN ENTRIES */
-        .entry-list {
-            display: grid;
-            gap: 20px;
-        }
-
-        .entry {
-            background: var(--surface-alt);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 20px 22px;
-            transition: border-color 0.2s ease, transform 0.2s ease;
-        }
-
-        .entry:hover {
-            border-color: var(--pink);
-            transform: translateY(-2px);
-        }
-
-        .entry-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 6px;
-        }
-
-        .entry h3 {
-            font-size: 1.04rem;
-            color: var(--white);
-            font-weight: 700;
-        }
-
-        .entry-badge {
-            font-size: 0.74rem;
-            font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 999px;
-            background: rgba(241, 139, 194, 0.14);
-            color: var(--light-pink);
-            white-space: nowrap;
-        }
-
-        .entry-sub {
-            font-size: 0.84rem;
-            color: var(--pink);
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
-
-        .entry ul {
-            padding-left: 18px;
-            color: var(--gray);
-            font-size: 0.9rem;
-            display: grid;
-            gap: 6px;
-        }
-
-        .entry li::marker {
-            color: var(--pink);
-        }
-
-        .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 12px;
-        }
-
-        .tech-tag {
-            font-family: "JetBrains Mono", monospace;
-            font-size: 0.72rem;
-            padding: 3px 9px;
-            border-radius: 6px;
-            background: rgba(241, 139, 194, 0.1);
-            color: var(--light-pink);
-            border: 1px solid rgba(241, 139, 194, 0.18);
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 860px) {
-            .resume-sheet {
-                margin: 18px 4% 0;
-            }
-            .resume-header {
-                grid-template-columns: 1fr;
-                padding: 28px 24px;
-            }
-            .resume-body {
-                grid-template-columns: 1fr;
-            }
-            .sidebar {
-                border-right: 0;
-                border-bottom: 1px solid var(--border);
-                padding: 26px 24px;
-            }
-            .main-col {
-                padding: 26px 24px;
-            }
-        }
-
-        /* CLEAN PRINT / PDF EXPORT STYLES */
-        @media print {
-            body {
-                background: #ffffff !important;
-                color: #16161d !important;
-                padding: 0 !important;
-                font-size: 11pt;
-            }
-            .topbar,
-            .skill-filters {
-                display: none !important;
-            }
-            .resume-sheet {
-                margin: 0 !important;
-                max-width: 100% !important;
-                border: none !important;
-                border-radius: 0 !important;
-                box-shadow: none !important;
-                background: #ffffff !important;
-            }
-            .resume-header {
-                background: #fdf2f8 !important;
-                color: #16161d !important;
-                border-bottom: 2px solid #d65a9c !important;
-                padding: 22px 26px !important;
-            }
-            .resume-header h1 .highlight,
-            .role-line,
-            .sec-head h2,
-            .entry-sub,
-            .cert-issuer {
-                color: #b83b7e !important;
-            }
-            .summary-text,
-            .entry ul,
-            .course-tags span {
-                color: #333340 !important;
-            }
-            .contact-panel,
-            .edu-box,
-            .cert-list li,
-            .entry,
-            .sidebar {
-                background: #ffffff !important;
-                border-color: #e4c6d7 !important;
-            }
-            .contact-val,
-            .edu-box h3,
-            .cert-name,
-            .entry h3,
-            .pill {
-                color: #16161d !important;
-            }
-            .pill,
-            .tech-tag,
-            .entry-badge,
-            .status-pill {
-                background: #fdf2f8 !important;
-                color: #9e2d6a !important;
-                border-color: #e4c6d7 !important;
-            }
-            .resume-body {
-                grid-template-columns: 0.9fr 1.5fr !important;
-            }
-            .sidebar,
-            .main-col {
-                padding: 20px 22px !important;
-                gap: 20px !important;
-            }
-            .entry {
-                break-inside: avoid;
-                padding: 13px 15px !important;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Résumé — Reynalyn Geronga Paat | BS Computer Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #101019;
+      --bg-elevated: #171724;
+      --bg-card: #1b1b2b;
+      --pink: #f18bc2;
+      --pink-bright: #ff9fd3;
+      --pink-dim: rgba(241, 139, 194, 0.14);
+      --text: #f5f3f8;
+      --text-muted: #b4aec4;
+      --text-faint: #7c7691;
+      --border: rgba(241, 139, 194, 0.16);
+      --border-strong: rgba(241, 139, 194, 0.38);
+      --max-w: 940px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 70% 45% at 88% -5%, rgba(241, 139, 194, 0.13), transparent 65%),
+        linear-gradient(to bottom, #101019, #0c0c14);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 64px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(16, 16, 25, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--pink-bright);
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--pink);
+      color: #101019;
+    }
+
+    .btn-primary:hover {
+      background: var(--pink-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: var(--bg-card);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      background: var(--pink-dim);
+    }
+
+    /* Résumé Sheet */
+    .resume-sheet {
+      margin-top: 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 40px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+
+    .resume-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--pink);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .resume-header h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .resume-header h1 em {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--pink);
+    }
+
+    .role-line {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .meta-stack {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: right;
+      display: grid;
+      gap: 5px;
+    }
+
+    .meta-stack a {
+      color: var(--pink-bright);
+    }
+
+    .meta-stack a:hover {
+      text-decoration: underline;
+    }
+
+    .resume-section {
+      padding: 26px 0;
+      border-bottom: 1px solid rgba(241, 139, 194, 0.1);
+    }
+
+    .resume-section:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--pink);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .summary-text {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .entry {
+      margin-bottom: 18px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .entry-title {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .entry-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--pink);
+      background: var(--pink-dim);
+      border: 1px solid var(--border);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .entry-sub {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    ul.bullet-list {
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    ul.bullet-list li + li {
+      margin-top: 6px;
+    }
+
+    .skills-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .skill-box h3 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--pink-bright);
+      margin-bottom: 8px;
+    }
+
+    .skill-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .cert-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .cert-group {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .cert-group h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--pink-bright);
+      margin-bottom: 8px;
+    }
+
+    .cert-group ul {
+      padding-left: 16px;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    .cert-group li + li {
+      margin-top: 4px;
+    }
+
+    /* Print / Save as PDF Styles */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #14141c;
+        padding-bottom: 0;
+      }
+
+      .topbar {
+        display: none;
+      }
+
+      .resume-sheet {
+        margin-top: 0;
+        background: #ffffff;
+        color: #14141c;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+
+      .kicker,
+      .section-label,
+      .entry-badge,
+      .skill-box h3,
+      .cert-group h3,
+      .meta-stack a,
+      .resume-header h1 em {
+        color: #9e2a6b;
+        background: transparent;
+        border-color: #d8b4c8;
+      }
+
+      .role-line,
+      .meta-stack,
+      .summary-text,
+      .entry-sub,
+      ul.bullet-list,
+      .skill-box p,
+      .cert-group ul {
+        color: #2c2a38;
+      }
+
+      .skill-box,
+      .cert-group {
+        background: #faf7fa;
+        border-color: #e2d8e0;
+        break-inside: avoid;
+      }
+
+      .entry,
+      .resume-section {
+        break-inside: avoid;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .resume-sheet {
+        padding: 24px 20px;
+      }
+
+      .meta-stack {
+        text-align: left;
+      }
+    }
+  </style>
 </head>
 <body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="back-link">&larr; Back to Portfolio</a>
+      <div class="topbar-actions">
+        <a href="index.html#credentials" class="btn btn-ghost">Certificates</a>
+        <button type="button" class="btn btn-primary" id="printResumeBtn">Print / Save PDF</button>
+      </div>
+    </div>
+  </header>
 
-    <!-- TOP BAR -->
-    <header class="topbar">
-        <a href="index.html" class="brand">
-            RP. <span>/ resume.html</span>
-        </a>
-
-        <div class="bar-actions">
-            <a href="index.html" class="btn btn-outline">← Back to Portfolio</a>
-            <button type="button" class="btn btn-solid" onclick="window.print()">
-                ⬇ Print / Save as PDF
-            </button>
+  <main class="container">
+    <article class="resume-sheet">
+      <header class="resume-header">
+        <div>
+          <span class="kicker">Curriculum Vitae / Résumé</span>
+          <h1>Reynalyn <em>Geronga</em> Paat</h1>
+          <p class="role-line">BS Computer Engineering Undergraduate &bull; Embedded IoT, Networking, Security &amp; Campus Journalism</p>
         </div>
-    </header>
-
-    <!-- RESUME DOCUMENT -->
-    <main class="resume-sheet">
-
-        <!-- HEADER -->
-        <section class="resume-header">
-            <div>
-                <div class="status-pill mono">
-                    <span class="status-dot"></span>
-                    BSCpE Undergraduate • Open to Internships &amp; Collaborations
-                </div>
-
-                <h1>Reynalyn <span class="highlight">Geronga Paat</span></h1>
-                <p class="role-line">Computer Engineering Student • Embedded Systems, IoT &amp; Web Developer</p>
-
-                <p class="summary-text">
-                    Computer Engineering undergraduate at Southern Leyte State University with hands-on
-                    experience in C++ programming, ESP32/Arduino hardware prototyping, Cisco Packet Tracer
-                    network architecture, MATLAB signal processing, and responsive front-end development—paired
-                    with strong technical documentation and campus journalism skills.
-                </p>
-            </div>
-
-            <div class="contact-panel">
-                <div class="contact-row">
-                    <span class="contact-label">Location</span>
-                    <span class="contact-val">Southern Leyte, Philippines</span>
-                </div>
-                <div class="contact-row">
-                    <span class="contact-label">Email</span>
-                    <span class="contact-val"><a href="mailto:reynpaat19@gmail.com">reynpaat19@gmail.com</a></span>
-                </div>
-                <div class="contact-row">
-                    <span class="contact-label">GitHub</span>
-                    <span class="contact-val"><a href="https://github.com/reynalyn19" target="_blank" rel="noopener noreferrer">github.com/reynalyn19</a></span>
-                </div>
-                <div class="contact-row">
-                    <span class="contact-label">Portfolio</span>
-                    <span class="contact-val"><a href="index.html">Reynalyn Paat Portfolio</a></span>
-                </div>
-            </div>
-        </section>
-
-        <!-- BODY -->
-        <div class="resume-body">
-
-            <!-- LEFT SIDEBAR -->
-            <aside class="sidebar">
-
-                <!-- EDUCATION -->
-                <section>
-                    <div class="sec-head">
-                        <h2>Education</h2>
-                        <span class="sec-code mono">01</span>
-                    </div>
-
-                    <div class="edu-box">
-                        <h3>Bachelor of Science in Computer Engineering (BSCpE)</h3>
-                        <p class="edu-school">Southern Leyte State University — Sogod Campus</p>
-                        <p class="edu-meta">Undergraduate Student • Southern Leyte, PH</p>
-
-                        <div class="course-tags">
-                            <span>Computer Org &amp; Architecture</span>
-                            <span>Digital Signal Processing</span>
-                            <span>Computer Networks</span>
-                            <span>OOP in C++</span>
-                            <span>Cybersecurity Fundamentals</span>
-                            <span>Data Privacy (DPA 2012 &amp; GDPR)</span>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- TECHNICAL SKILLS -->
-                <section>
-                    <div class="sec-head">
-                        <h2>Coding &amp; Tech Stack</h2>
-                        <span class="sec-code mono">02</span>
-                    </div>
-
-                    <div class="skill-filters" role="group" aria-label="Filter skills">
-                        <button type="button" class="filter-chip active" data-skill-filter="all">All</button>
-                        <button type="button" class="filter-chip" data-skill-filter="code">Code &amp; Web</button>
-                        <button type="button" class="filter-chip" data-skill-filter="hardware">Embedded &amp; IoT</button>
-                        <button type="button" class="filter-chip" data-skill-filter="net">Net &amp; Cyber</button>
-                    </div>
-
-                    <div class="skill-group" data-skill-cat="code">
-                        <div class="skill-group-title">Programming &amp; Web Development</div>
-                        <div class="pill-list">
-                            <span class="pill">C++ (OOP, Modular Design)</span>
-                            <span class="pill">HTML5</span>
-                            <span class="pill">CSS3 (Grid, Flexbox, Variables)</span>
-                            <span class="pill">JavaScript (DOM, localStorage)</span>
-                            <span class="pill">MATLAB</span>
-                            <span class="pill">Git &amp; GitHub Pages</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-group" data-skill-cat="hardware">
-                        <div class="skill-group-title">Embedded Systems, IoT &amp; DSP</div>
-                        <div class="pill-list">
-                            <span class="pill">ESP32</span>
-                            <span class="pill">Arduino</span>
-                            <span class="pill">Sensor Integration</span>
-                            <span class="pill">FIR Audio Filtering</span>
-                            <span class="pill">RISC &amp; von Neumann Concepts</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-group" data-skill-cat="net">
-                        <div class="skill-group-title">Networking &amp; Cybersecurity</div>
-                        <div class="pill-list">
-                            <span class="pill">Cisco Packet Tracer</span>
-                            <span class="pill">VLAN &amp; Trunking</span>
-                            <span class="pill">VoIP Topology</span>
-                            <span class="pill">Vulnerability &amp; Incident Basics</span>
-                            <span class="pill">Digital Safety &amp; Privacy</span>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- CERTIFICATIONS -->
-                <section>
-                    <div class="sec-head">
-                        <h2>Certifications</h2>
-                        <span class="sec-code mono">03</span>
-                    </div>
-
-                    <ul class="cert-list">
-                        <li>
-                            <span class="cert-issuer">Coursera • Pearson</span>
-                            <span class="cert-name">CompTIA Cybersecurity Analyst (CySA+) CS0-003 Specialization</span>
-                        </li>
-                        <li>
-                            <span class="cert-issuer">Cisco Networking Academy</span>
-                            <span class="cert-name">Getting Started with Cisco Packet Tracer</span>
-                        </li>
-                        <li>
-                            <span class="cert-issuer">Cisco Networking Academy</span>
-                            <span class="cert-name">Introduction to IoT and Digital Transformation</span>
-                        </li>
-                        <li>
-                            <span class="cert-issuer">Cisco Networking Academy</span>
-                            <span class="cert-name">Introduction to Modern AI</span>
-                        </li>
-                        <li>
-                            <span class="cert-issuer">Cisco Networking Academy</span>
-                            <span class="cert-name">Digital Safety and Security Awareness</span>
-                        </li>
-                        <li>
-                            <span class="cert-issuer">Cisco Networking Academy</span>
-                            <span class="cert-name">Engaging Stakeholders for Success</span>
-                        </li>
-                    </ul>
-                </section>
-
-            </aside>
-
-            <!-- RIGHT MAIN COLUMN -->
-            <div class="main-col">
-
-                <!-- ENGINEERING & CODING PROJECTS -->
-                <section>
-                    <div class="sec-head">
-                        <h2>Engineering &amp; Software Projects</h2>
-                        <span class="sec-code mono">04</span>
-                    </div>
-
-                    <div class="entry-list">
-
-                        <article class="entry">
-                            <div class="entry-top">
-                                <h3>Smart Biomass Composting System with IoT Monitoring</h3>
-                                <span class="entry-badge">Academic Capstone / Research</span>
-                            </div>
-                            <p class="entry-sub">Embedded Systems, IoT &amp; Automated Monitoring</p>
-                            <ul>
-                                <li>Designed an IoT-enabled biomass composting architecture integrating microcontroller sensing and automated process tracking.</li>
-                                <li>Synthesized a 28-source technical literature review covering aerated static pile composting and AI/IoT compost maturity monitoring.</li>
-                            </ul>
-                            <div class="tech-stack">
-                                <span class="tech-tag">ESP32</span>
-                                <span class="tech-tag">IoT Sensors</span>
-                                <span class="tech-tag">Embedded C++</span>
-                                <span class="tech-tag">System Design</span>
-                            </div>
-                        </article>
-
-                        <article class="entry">
-                            <div class="entry-top">
-                                <h3>AI-Assisted Movable Plant Cultivation System (Team 3n1+1)</h3>
-                                <span class="entry-badge">Project Proposal</span>
-                            </div>
-                            <p class="entry-sub">Sensor-Based Typhoon Resilience System</p>
-                            <ul>
-                                <li>Co-engineered technical feasibility specifications and system architecture for a 6-month typhoon-resilient cultivation prototype.</li>
-                                <li>Specified ESP32 integration with vibration sensors, rain-detection modules, slotted angle bars, and heavy-duty caster wheels for automated storm response.</li>
-                            </ul>
-                            <div class="tech-stack">
-                                <span class="tech-tag">ESP32</span>
-                                <span class="tech-tag">Rain &amp; Vibration Sensors</span>
-                                <span class="tech-tag">Hardware Prototyping</span>
-                            </div>
-                        </article>
-
-                        <article class="entry">
-                            <div class="entry-top">
-                                <h3>Multi-Building VoIP &amp; Enterprise Data Network Simulation</h3>
-                                <span class="entry-badge">Networking Lab</span>
-                            </div>
-                            <p class="entry-sub">Cisco Packet Tracer Architecture</p>
-                            <ul>
-                                <li>Configured a multi-building network featuring VLAN segmentation, 802.1Q trunk links, physical-view rack layouts, and live IP phone call routing.</li>
-                            </ul>
-                            <div class="tech-stack">
-                                <span class="tech-tag">Cisco Packet Tracer</span>
-                                <span class="tech-tag">VLANs</span>
-                                <span class="tech-tag">VoIP Routing</span>
-                                <span class="tech-tag">Network Topology</span>
-                            </div>
-                        </article>
-
-                        <article class="entry">
-                            <div class="entry-top">
-                                <h3>Digital Signal Processing &amp; Audio Noise Reduction Suite</h3>
-                                <span class="entry-badge">9-Lab Sequence</span>
-                            </div>
-                            <p class="entry-sub">MATLAB Signal Analysis &amp; Filtering</p>
-                            <ul>
-                                <li>Implemented matrix operations, continuous/discrete-time waveform visualization, and low-pass Finite Impulse Response (FIR) audio filtering using Hamming windows.</li>
-                            </ul>
-                            <div class="tech-stack">
-                                <span class="tech-tag">MATLAB</span>
-                                <span class="tech-tag">DSP</span>
-                                <span class="tech-tag">FIR Filters</span>
-                                <span class="tech-tag">Hamming Window</span>
-                            </div>
-                        </article>
-
-                        <article class="entry">
-                            <div class="entry-top">
-                                <h3>Responsive Web Applications &amp; Interactive Front-End Sites</h3>
-                                <span class="entry-badge">GitHub Pages</span>
-                            </div>
-                            <p class="entry-sub">Front-End UI/UX &amp; Client-Side JavaScript</p>
-                            <ul>
-                                <li>Built and deployed multi-page static web applications featuring CSS custom properties, dark/light theme persistence via <code>localStorage</code>, interactive dashboards, lightbox modals, and dynamic filtering.</li>
-                                <li>Developed modular C++ console programs applying object-oriented principles, constructors, and strict input/output control.</li>
-                            </ul>
-                            <div class="tech-stack">
-                                <span class="tech-tag">HTML5</span>
-                                <span class="tech-tag">CSS3</span>
-                                <span class="tech-tag">JavaScript</span>
-                                <span class="tech-tag">C++</span>
-                                <span class="tech-tag">GitHub Pages</span>
-                            </div>
-                        </article>
-
-                    </div>
-                </section>
-
-                <!-- LEADERSHIP & CAMPUS MEDIA -->
-                <section>
-                    <div class="sec-head">
-                        <h2>Campus Involvement &amp; Communication</h2>
-                        <span class="sec-code mono">05</span>
-                    </div>
-
-                    <div class="entry-list">
-                        <article class="entry">
-                            <div class="entry-top">
-                                <h3>Staff Member &amp; Campus Journalist</h3>
-                                <span class="entry-badge">Student Media</span>
-                            </div>
-                            <p class="entry-sub">The Campus Headliner — Southern Leyte State University</p>
-                            <ul>
-                                <li>Authored and edited campus news articles covering university events (including the 5th SLSU Nihongo Fiesta) and institutional/public infrastructure topics.</li>
-                                <li>Collaborated with editorial teams under publication deadlines, strengthening fact-checking, interviewing, and clear technical-to-public communication.</li>
-                            </ul>
-                        </article>
-                    </div>
-                </section>
-
-            </div>
+        <div class="meta-stack">
+          <span>Southern Leyte, Philippines</span>
+          <a href="mailto:reynalyn.paat.bscpe@gmail.com">reynalyn.paat.bscpe@gmail.com</a>
+          <a href="https://github.com/reynalyn19" target="_blank" rel="noopener noreferrer">github.com/reynalyn19</a>
         </div>
-    </main>
+      </header>
 
-    <script>
-        // Interactive Skill Category Filter
-        const filterChips = document.querySelectorAll(".filter-chip");
-        const skillGroups = document.querySelectorAll(".skill-group");
+      <section class="resume-section">
+        <span class="section-label">01 // Professional Summary</span>
+        <p class="summary-text">
+          Computer Engineering undergraduate at Southern Leyte State University (Sogod Campus) with hands-on academic work in ESP32 sensor telemetry, typhoon-resilient agricultural hardware concepts, multi-building VLAN and VoIP network simulation, MATLAB FIR signal filtering, and C++ programming. Trained in cybersecurity analysis, vulnerability management, incident response, and stakeholder communication, while serving as a staff journalist for <em>The Campus Headliner</em>.
+        </p>
+      </section>
 
-        filterChips.forEach((chip) => {
-            chip.addEventListener("click", () => {
-                filterChips.forEach((c) => c.classList.remove("active"));
-                chip.classList.add("active");
+      <section class="resume-section">
+        <span class="section-label">02 // Education &amp; Campus Media</span>
 
-                const selected = chip.dataset.skillFilter;
-                skillGroups.forEach((group) => {
-                    const match = selected === "all" || group.dataset.skillCat === selected;
-                    group.style.display = match ? "block" : "none";
-                });
-            });
-        });
-    </script>
+        <div class="entry">
+          <div class="entry-head">
+            <h2 class="entry-title">Bachelor of Science in Computer Engineering (BSCpE)</h2>
+            <span class="entry-badge">Undergraduate</span>
+          </div>
+          <div class="entry-sub">Southern Leyte State University (SLSU) — Sogod Campus</div>
+          <ul class="bullet-list">
+            <li>Coursework and laboratory focus covering embedded microcontrollers, IoT sensing, computer networks, digital signal processing (MATLAB), and object-oriented programming (C++).</li>
+            <li>Collaborated on technical proposals and presentations addressing environmental monitoring and climate-resilient cultivation.</li>
+          </ul>
+        </div>
 
+        <div class="entry">
+          <div class="entry-head">
+            <h2 class="entry-title">Staff Writer &amp; Student Journalist</h2>
+            <span class="entry-badge">Campus Media</span>
+          </div>
+          <div class="entry-sub">The Campus Headliner — SLSU Student Media Organization</div>
+          <ul class="bullet-list">
+            <li>Authored campus news and event coverage (including university cultural events) and reported on public infrastructure concerns.</li>
+            <li>Developed clear narrative writing, fact-checking discipline, and structured editorial communication.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="resume-section">
+        <span class="section-label">03 // Technical &amp; Engineering Projects</span>
+
+        <div class="entry">
+          <div class="entry-head">
+            <h2 class="entry-title">Smart Biomass Composting System</h2>
+            <span class="entry-badge">IoT &bull; Smart Agriculture</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Designed an ESP32-based IoT monitoring concept to track composting parameters and support smarter biomass decomposition and maturity monitoring.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <h2 class="entry-title">AI-Assisted Movable Plant Cultivation System (Team 3n1+1)</h2>
+            <span class="entry-badge">6-Month Project Proposal</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Co-developed feasibility specifications and presentation materials for a typhoon-resilient cultivation rig integrating an ESP32 microcontroller, vibration and rain-detection sensors, slotted angle bars, and heavy-duty caster wheels.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <h2 class="entry-title">Multi-Building VLAN &amp; VoIP Network Simulation</h2>
+            <span class="entry-badge">Cisco Packet Tracer</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Configured and demonstrated a multi-building enterprise network featuring VLAN segmentation, trunk links, physical-view topology design, and live IP phone call routing.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <h2 class="entry-title">MATLAB FIR Audio Noise Reduction &amp; C++ Programming</h2>
+            <span class="entry-badge">DSP &bull; Software</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Completed signal visualization and low-pass Finite Impulse Response (FIR) audio filtering with Hamming windows in MATLAB alongside C++ loop logic, modular functions, and OOP exercises.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="resume-section">
+        <span class="section-label">04 // Technical Skills</span>
+        <div class="skills-matrix">
+          <div class="skill-box">
+            <h3>Hardware &amp; IoT</h3>
+            <p>ESP32 microcontrollers, vibration &amp; rain sensors, environmental telemetry, smart composting &amp; cultivation hardware framing.</p>
+          </div>
+          <div class="skill-box">
+            <h3>Networking &amp; Security</h3>
+            <p>Cisco Packet Tracer, VLANs, trunking, VoIP, vulnerability management, incident response, security operations (CySA+).</p>
+          </div>
+          <div class="skill-box">
+            <h3>Programming, DSP &amp; Comms</h3>
+            <p>C++ (OOP, modular logic), MATLAB (signals, Hamming FIR filters), modern AI concepts, technical reporting, stakeholder comms, journalism.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="resume-section">
+        <span class="section-label">05 // Certifications &amp; Credentials</span>
+        <div class="cert-columns">
+          <div class="cert-group">
+            <h3>Cybersecurity &amp; SecOps</h3>
+            <ul>
+              <li>CompTIA Cybersecurity Analyst (CySA+)</li>
+              <li>Vulnerability Management</li>
+              <li>Incident Response</li>
+              <li>Security Operations</li>
+              <li>DSTS Safety and Security</li>
+              <li>Certification Exam Record</li>
+            </ul>
+          </div>
+          <div class="cert-group">
+            <h3>Networking, IoT, AI &amp; Comms</h3>
+            <ul>
+              <li>Getting Started with Cisco Packet Tracer</li>
+              <li>Introduction to IoT &amp; Digital Transformation</li>
+              <li>Introduction to Modern AI</li>
+              <li>Reporting &amp; Communication</li>
+              <li>Engaging Stakeholder Success</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    document.getElementById("printResumeBtn").addEventListener("click", () => {
+      window.print();
+    });
+  </script>
 </body>
 </html>
