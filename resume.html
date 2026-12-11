@@ -1,26 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Résumé — Reynalyn Geronga Paat | BS Computer Engineering</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #101019;
-      --bg-elevated: #171724;
-      --bg-card: #1b1b2b;
-      --pink: #f18bc2;
-      --pink-bright: #ff9fd3;
-      --pink-dim: rgba(241, 139, 194, 0.14);
-      --text: #f5f3f8;
-      --text-muted: #b4aec4;
-      --text-faint: #7c7691;
-      --border: rgba(241, 139, 194, 0.16);
-      --border-strong: rgba(241, 139, 194, 0.38);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Warm cream light theme (default) */
+      --bg: #faf7f2;
+      --bg-alt: #f3eee6;
+      --bg-card: #ffffff;
+      --accent: #d95d9c;
+      --accent-strong: #be4382;
+      --accent-soft: rgba(217, 93, 156, 0.12);
+      --sage-soft: rgba(114, 156, 134, 0.16);
+      --text: #1f1c26;
+      --text-muted: #575266;
+      --text-faint: #7d778e;
+      --border: rgba(31, 28, 38, 0.1);
+      --border-accent: rgba(217, 93, 156, 0.32);
+      --shadow: 0 12px 32px rgba(31, 28, 38, 0.06);
       --max-w: 940px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #181722;
+      --bg-alt: #1f1e2c;
+      --bg-card: #232232;
+      --accent: #f18bc2;
+      --accent-strong: #ffa4d5;
+      --accent-soft: rgba(241, 139, 194, 0.15);
+      --sage-soft: rgba(126, 179, 152, 0.14);
+      --text: #f6f3f9;
+      --text-muted: #bdb7ce;
+      --text-faint: #8a849c;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-accent: rgba(241, 139, 194, 0.34);
+      --shadow: 0 16px 38px rgba(0, 0, 0, 0.28);
     }
 
     *, *::before, *::after {
@@ -33,17 +55,26 @@
       scroll-behavior: smooth;
       background: var(--bg);
       color: var(--text);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: var(--font-body);
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     body {
       background:
-        radial-gradient(ellipse 70% 45% at 88% -5%, rgba(241, 139, 194, 0.13), transparent 65%),
-        linear-gradient(to bottom, #101019, #0c0c14);
+        radial-gradient(ellipse 70% 45% at 88% -5%, var(--accent-soft), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 8% 35%, var(--sage-soft), transparent 65%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.62;
       min-height: 100vh;
       padding-bottom: 64px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    h1, h2 {
+      font-family: var(--font-display);
     }
 
     a {
@@ -52,7 +83,7 @@
     }
 
     button {
-      font-family: inherit;
+      font-family: var(--font-body);
       color: inherit;
     }
 
@@ -69,14 +100,14 @@
       z-index: 100;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      background: rgba(16, 16, 25, 0.82);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
       border-bottom: 1px solid var(--border);
     }
 
     .topbar-inner {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 13px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -95,18 +126,39 @@
     }
 
     .back-link:hover {
-      color: var(--pink-bright);
+      color: var(--accent-strong);
     }
 
     .topbar-actions {
       display: flex;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-toggle {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-accent);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      background: var(--accent-soft);
+      transform: translateY(-1px);
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       padding: 9px 16px;
       border-radius: 999px;
       font-size: 0.85rem;
@@ -117,12 +169,12 @@
     }
 
     .btn-primary {
-      background: var(--pink);
-      color: #101019;
+      background: var(--accent);
+      color: #ffffff;
     }
 
     .btn-primary:hover {
-      background: var(--pink-bright);
+      background: var(--accent-strong);
       transform: translateY(-1px);
     }
 
@@ -133,18 +185,18 @@
     }
 
     .btn-ghost:hover {
-      border-color: var(--border-strong);
-      background: var(--pink-dim);
+      border-color: var(--border-accent);
+      background: var(--accent-soft);
     }
 
     /* Résumé Sheet */
     .resume-sheet {
       margin-top: 32px;
       background: var(--bg-card);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border-accent);
       border-radius: 22px;
       padding: 40px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      box-shadow: var(--shadow);
     }
 
     .resume-header {
@@ -153,52 +205,52 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 20px;
-      padding-bottom: 26px;
+      padding-bottom: 24px;
       border-bottom: 1px solid var(--border);
     }
 
     .kicker {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      color: var(--pink);
-      letter-spacing: 0.06em;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-strong);
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       display: block;
     }
 
     .resume-header h1 {
-      font-size: clamp(2rem, 4vw, 2.85rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
+      font-size: clamp(2.1rem, 4vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.12;
       margin-bottom: 6px;
     }
 
     .resume-header h1 em {
-      font-family: 'Instrument Serif', serif;
+      font-family: var(--font-display);
       font-style: italic;
-      font-weight: 400;
-      color: var(--pink);
+      font-weight: 600;
+      color: var(--accent-strong);
     }
 
     .role-line {
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--text-muted);
       font-weight: 500;
     }
 
     .meta-stack {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
+      font-size: 0.86rem;
+      font-weight: 500;
       color: var(--text-muted);
       text-align: right;
       display: grid;
-      gap: 5px;
+      gap: 4px;
     }
 
     .meta-stack a {
-      color: var(--pink-bright);
+      color: var(--accent-strong);
+      font-weight: 600;
     }
 
     .meta-stack a:hover {
@@ -207,7 +259,7 @@
 
     .resume-section {
       padding: 26px 0;
-      border-bottom: 1px solid rgba(241, 139, 194, 0.1);
+      border-bottom: 1px solid var(--border);
     }
 
     .resume-section:last-child {
@@ -216,9 +268,9 @@
     }
 
     .section-label {
-      font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
-      color: var(--pink);
+      font-weight: 700;
+      color: var(--accent-strong);
       text-transform: uppercase;
       letter-spacing: 0.08em;
       margin-bottom: 14px;
@@ -242,23 +294,24 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: baseline;
       gap: 8px;
       margin-bottom: 4px;
     }
 
     .entry-title {
-      font-size: 1.03rem;
+      font-family: var(--font-body);
+      font-size: 1.04rem;
       font-weight: 700;
       color: var(--text);
     }
 
     .entry-badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      color: var(--pink);
-      background: var(--pink-dim);
-      border: 1px solid var(--border);
-      padding: 2px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+      padding: 3px 11px;
       border-radius: 999px;
     }
 
@@ -286,17 +339,17 @@
     }
 
     .skill-box {
-      background: var(--bg-elevated);
+      background: var(--bg-alt);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px 18px;
     }
 
     .skill-box h3 {
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       font-weight: 700;
-      color: var(--pink-bright);
-      margin-bottom: 8px;
+      color: var(--accent-strong);
+      margin-bottom: 6px;
     }
 
     .skill-box p {
@@ -311,22 +364,22 @@
     }
 
     .cert-group {
-      background: var(--bg-elevated);
+      background: var(--bg-alt);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px 18px;
     }
 
     .cert-group h3 {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 700;
-      color: var(--pink-bright);
+      color: var(--accent-strong);
       margin-bottom: 8px;
     }
 
     .cert-group ul {
       padding-left: 16px;
-      font-size: 0.87rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
     }
 
@@ -334,11 +387,10 @@
       margin-top: 4px;
     }
 
-    /* Print / Save as PDF Styles */
     @media print {
       body {
         background: #ffffff;
-        color: #14141c;
+        color: #1f1c26;
         padding-bottom: 0;
       }
 
@@ -349,7 +401,7 @@
       .resume-sheet {
         margin-top: 0;
         background: #ffffff;
-        color: #14141c;
+        color: #1f1c26;
         border: none;
         box-shadow: none;
         padding: 0;
@@ -364,7 +416,6 @@
       .resume-header h1 em {
         color: #9e2a6b;
         background: transparent;
-        border-color: #d8b4c8;
       }
 
       .role-line,
@@ -374,13 +425,13 @@
       ul.bullet-list,
       .skill-box p,
       .cert-group ul {
-        color: #2c2a38;
+        color: #363242;
       }
 
       .skill-box,
       .cert-group {
-        background: #faf7fa;
-        border-color: #e2d8e0;
+        background: #faf7f2;
+        border-color: #e4dce6;
         break-inside: avoid;
       }
 
@@ -406,6 +457,10 @@
     <div class="topbar-inner">
       <a href="index.html" class="back-link">&larr; Back to Portfolio</a>
       <div class="topbar-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch light or dark theme">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Dark</span>
+        </button>
         <a href="index.html#credentials" class="btn btn-ghost">Certificates</a>
         <button type="button" class="btn btn-primary" id="printResumeBtn">Print / Save PDF</button>
       </div>
@@ -428,14 +483,14 @@
       </header>
 
       <section class="resume-section">
-        <span class="section-label">01 // Professional Summary</span>
+        <span class="section-label">01 &bull; Professional Summary</span>
         <p class="summary-text">
           Computer Engineering undergraduate at Southern Leyte State University (Sogod Campus) with hands-on academic work in ESP32 sensor telemetry, typhoon-resilient agricultural hardware concepts, multi-building VLAN and VoIP network simulation, MATLAB FIR signal filtering, and C++ programming. Trained in cybersecurity analysis, vulnerability management, incident response, and stakeholder communication, while serving as a staff journalist for <em>The Campus Headliner</em>.
         </p>
       </section>
 
       <section class="resume-section">
-        <span class="section-label">02 // Education &amp; Campus Media</span>
+        <span class="section-label">02 &bull; Education &amp; Campus Media</span>
 
         <div class="entry">
           <div class="entry-head">
@@ -463,7 +518,7 @@
       </section>
 
       <section class="resume-section">
-        <span class="section-label">03 // Technical &amp; Engineering Projects</span>
+        <span class="section-label">03 &bull; Technical &amp; Engineering Projects</span>
 
         <div class="entry">
           <div class="entry-head">
@@ -507,7 +562,7 @@
       </section>
 
       <section class="resume-section">
-        <span class="section-label">04 // Technical Skills</span>
+        <span class="section-label">04 &bull; Technical Skills</span>
         <div class="skills-matrix">
           <div class="skill-box">
             <h3>Hardware &amp; IoT</h3>
@@ -525,7 +580,7 @@
       </section>
 
       <section class="resume-section">
-        <span class="section-label">05 // Certifications &amp; Credentials</span>
+        <span class="section-label">05 &bull; Certifications &amp; Credentials</span>
         <div class="cert-columns">
           <div class="cert-group">
             <h3>Cybersecurity &amp; SecOps</h3>
@@ -554,6 +609,32 @@
   </main>
 
   <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+    const htmlEl = document.documentElement;
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      try { localStorage.setItem("portfolioTheme", theme); } catch {}
+      if (theme === "dark") {
+        themeIcon.textContent = "☀️";
+        themeLabel.textContent = "Light";
+      } else {
+        themeIcon.textContent = "🌙";
+        themeLabel.textContent = "Dark";
+      }
+    }
+
+    let savedTheme = "light";
+    try { savedTheme = localStorage.getItem("portfolioTheme") || "light"; } catch {}
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
     document.getElementById("printResumeBtn").addEventListener("click", () => {
       window.print();
     });
