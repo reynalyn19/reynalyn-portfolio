@@ -163,9 +163,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 24px;
-      padding-bottom: 24px;
+      padding-bottom: 22px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .resume-header h1 {
@@ -186,7 +186,7 @@
     .header-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 16px;
+      gap: 6px 14px;
       font-size: 0.86rem;
       color: var(--text-muted);
     }
@@ -209,7 +209,7 @@
 
     /* Sections */
     .resume-section {
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .resume-section:last-child {
@@ -225,16 +225,16 @@
       color: var(--accent-strong);
       padding-bottom: 6px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .summary-text {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
     .entry {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .entry:last-child {
@@ -247,22 +247,22 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .entry-title {
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     .entry-date {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 700;
       color: var(--text-faint);
     }
 
     .entry-sub {
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       color: var(--text-muted);
     }
 
@@ -271,7 +271,7 @@
       display: grid;
       gap: 7px;
       color: var(--text-muted);
-      font-size: 0.93rem;
+      font-size: 0.92rem;
     }
 
     .bullet-list strong {
@@ -288,7 +288,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px 24px;
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       color: var(--text-muted);
     }
 
@@ -321,6 +321,8 @@
       body {
         background: #ffffff !important;
         color: #111111 !important;
+        font-size: 12pt;
+        line-height: 1.45;
       }
 
       .resume-sheet {
@@ -334,6 +336,14 @@
         box-shadow: none;
         padding: 0;
         background: #ffffff !important;
+      }
+
+      .resume-section {
+        margin-bottom: 16px;
+      }
+
+      a {
+        text-decoration: none !important;
       }
     }
   </style>
@@ -362,6 +372,10 @@
             <a href="tel:+639066535938">09066535938</a>
             <span>&bull;</span>
             <a href="mailto:reynpaat19@gmail.com">reynpaat19@gmail.com</a>
+            <span>&bull;</span>
+            <a href="https://github.com/reynalyn19" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <span>&bull;</span>
+            <a href="https://www.linkedin.com/in/reynalyn-paat-41b39b427" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>
         <img src="id-pic.png" alt="Reynalyn Geronga Paat ID photo" class="id-photo" />
@@ -371,7 +385,7 @@
       <section class="resume-section">
         <span class="section-label">Profile Summary</span>
         <p class="summary-text">
-          Computer Engineering undergraduate at Southern Leyte State University – Sogod Campus with hands-on academic experience in ESP32 IoT telemetry, 8086 assembly graphics, multi-building VLAN and VoIP network simulation, CAD prototyping, and structured HTML5/CSS3 web development.
+          Curious and collaborative BS Computer Engineering student at Southern Leyte State University – Sogod Campus with hands-on experience in autonomous robotics, ESP32 IoT sensing, assembly game and graphics programming, VLAN/VoIP network simulation, wearable CAD concepts, and responsive web builds. Experienced in teamwork, technical documentation, security awareness, and campus reporting.
         </p>
       </section>
 
@@ -409,53 +423,45 @@
         <span class="section-label">Academic &amp; Technical Projects</span>
         <ul class="bullet-list">
           <li>
-            <strong>Room Comfort Measurer (ESP32 &amp; Blynk):</strong> Built an ESP32 and DHT22 environmental monitoring prototype computing Comfort Score and Comfort Level metrics with threshold alerts and a live Blynk Web Dashboard (<a href="room-comfort-measurer.html">Case Study</a>).
+            <strong>WORCESTERSHIRE: Autonomous Multi-Sensor Sumobot (Group Work):</strong> Collaborated on an Arduino-controlled sumo robot using IR reflectance, infrared distance, and ultrasonic sensors, brushed DC drive motors, a multi-3.7V Li-ion pack, and a lightweight mixed-material frame.
           </li>
           <li>
-            <strong>My Hometown: Libagon (HTML5 &amp; CSS3):</strong> Designed and deployed a multi-section responsive website highlighting Libagon, Southern Leyte (<a href="https://reynalyn19.github.io/libagon-hometown/" target="_blank" rel="noopener noreferrer">reynalyn19.github.io/libagon-hometown</a> &bull; <a href="my-hometown-libagon.html">Case Study</a>).
+            <strong>Room Comfort Measurer (ESP32 &amp; Blynk):</strong> Built an ESP32 and DHT22 room monitoring system computing comfort score and comfort level with threshold/email alerts and a Blynk dashboard.
           </li>
           <li>
-            <strong>Pixel Art Using Assembly (emu8086):</strong> Created an 8086 assembly graphics exercise utilizing BIOS video services (INT 10h) to render colored screen cells into pixel art (<a href="pixel-art-assembly.html">Output &amp; Notes</a>).
+            <strong>Rainy Char &amp; Assembly Pixel Art:</strong> Developed the <strong>Rainy Char</strong> assembly game (menu, difficulty, gameplay, progress, lives, and end screens) and an emulator pixel-art build of Ice Bear.
           </li>
           <li>
-            <strong>My Pet (HTML &amp; CSS):</strong> Developed a structured personal pet webpage featuring an introduction, weekly meal plan table, daily routine, and photo gallery (<a href="my-pet.html">Case Study</a>).
+            <strong>SGWI: Smart Glove &amp; Watch (Proposed Design):</strong> Designed a wearable glove-to-watch finger movement analysis concept with sensor pads/hub layout, conductive routing, and CAD views.
           </li>
           <li>
-            <strong>Smart Glove - Watch Interface (SGWI):</strong> Conceptualized a wearable glove-to-watch human-machine interface combining tactile gesture input with 3D CAD enclosure specifications.
+            <strong>Multi-Building VLAN &amp; VoIP Topology:</strong> Configured and demonstrated a segmented network in Cisco Packet Tracer with VLAN isolation, trunk links, and IP phone call routing.
           </li>
           <li>
-            <strong>Multi-Building VLAN &amp; VoIP Topology:</strong> Configured and simulated a multi-building enterprise network in Cisco Packet Tracer with VLAN segmentation, trunking, and IP phone call routing.
+            <strong>Hometown &amp; Pet Websites (HTML &amp; CSS):</strong> Built and published responsive web pages showcasing Libagon (<a href="https://reynalyn19.github.io/libagon-hometown/" target="_blank" rel="noopener noreferrer">Libagon Hometown</a>) and a pet profile (<a href="https://reynalyn19.github.io/cookie-the-cat/" target="_blank" rel="noopener noreferrer">Cookie the Cat</a>).
           </li>
         </ul>
       </section>
 
       <!-- Technical & Foundational Skills -->
       <section class="resume-section">
-        <span class="section-label">Skills</span>
+        <span class="section-label">Skills &amp; Credentials</span>
         <div class="skills-grid">
           <div>
-            <strong>Software Development</strong>
-            <span>C / C++, 8086 assembly, HTML5, CSS3</span>
+            <strong>Hardware &amp; Networking</strong>
+            <span>Arduino &amp; Sumobot Robotics, ESP32 &amp; DHT22, Assembly Programming, Wearable CAD, Cisco Packet Tracer (VLANs, Trunking, VoIP)</span>
           </div>
           <div>
-            <strong>Hardware and Networking</strong>
-            <span>ESP32, DHT22 sensors, Cisco Packet Tracer (VLANs, Trunking, VoIP)</span>
+            <strong>Security &amp; Workflows</strong>
+            <span>Threshold &amp; Email Alerts, CompTIA CySA+ Track, Vulnerability Management, Incident Response, Security Operations, Modern AI</span>
           </div>
           <div>
-            <strong>Digital Tools</strong>
-            <span>GitHub &amp; GitHub Pages, emu8086, Blynk Cloud</span>
+            <strong>Web &amp; Repo Tools</strong>
+            <span>HTML5, CSS3, JavaScript, Git &amp; GitHub / GitHub Pages, Blynk Cloud</span>
           </div>
           <div>
-            <strong>Engineering Tools</strong>
-            <span>CAD Prototyping, MATLAB &amp; DSP workflows, System Block Diagrams</span>
-          </div>
-          <div>
-            <strong>Personal Skills</strong>
-            <span>Team Collaboration, Technical Writing, Active Listening &amp; Stakeholder Communication</span>
-          </div>
-          <div>
-            <strong>Languages</strong>
-            <span>English, Filipino / Tagalog, Cebuano / Bisaya</span>
+            <strong>Communication &amp; Languages</strong>
+            <span>Team Collaboration, Technical Reporting, Stakeholder Communication, Campus Journalism (The Campus Headliner); Cebuano, Tagalog, English, Hiligaynon</span>
           </div>
         </div>
       </section>
@@ -466,8 +472,9 @@
         <ul class="bullet-list">
           <li><strong>Phone:</strong> <a href="tel:+639066535938">09066535938</a></li>
           <li><strong>Email:</strong> <a href="mailto:reynpaat19@gmail.com">reynpaat19@gmail.com</a></li>
-          <li><strong>Facebook:</strong> <a href="https://www.facebook.com/reynalyn.paat" target="_blank" rel="noopener noreferrer">https://www.facebook.com/reynalyn.paat</a></li>
-          <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/reynalyn-paat-41b39b427" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/reynalyn-paat-41b39b427</a></li>
+          <li><strong>GitHub:</strong> <a href="https://github.com/reynalyn19" target="_blank" rel="noopener noreferrer">github.com/reynalyn19</a></li>
+          <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/reynalyn-paat-41b39b427" target="_blank" rel="noopener noreferrer">linkedin.com/in/reynalyn-paat-41b39b427</a></li>
+          <li><strong>Facebook:</strong> <a href="https://www.facebook.com/reynalyn.paat" target="_blank" rel="noopener noreferrer">facebook.com/reynalyn.paat</a></li>
         </ul>
       </section>
     </article>
