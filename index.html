@@ -167,6 +167,7 @@
     }
 
     .nav-links a {
+      position: relative;
       padding: 7px 12px;
       border-radius: 999px;
       font-size: 0.88rem;
@@ -178,6 +179,22 @@
     .nav-links a:hover {
       color: var(--text);
       background: var(--accent-soft);
+    }
+
+    .nav-links a.active {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 2px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--accent);
     }
 
     .nav-actions {
@@ -228,6 +245,26 @@
       font-size: 0.82rem;
     }
 
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
     .theme-toggle {
       padding: 7px 13px;
       border-radius: 999px;
@@ -258,6 +295,145 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+    }
+
+    /* Portfolio Search Modal */
+    .search-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 15, 24, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 64px 20px 24px;
+      z-index: 2200;
+    }
+
+    .search-modal.open {
+      display: flex;
+    }
+
+    .search-modal-box {
+      max-width: 720px;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      max-height: 82vh;
+    }
+
+    .search-modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .search-modal-top h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .search-input-wrap {
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-accent);
+      background: var(--bg-alt);
+      color: var(--text);
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-results {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-right: 4px;
+      flex: 1;
+    }
+
+    .search-result-item {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .search-result-item:hover,
+    .search-result-item.selected {
+      background: var(--accent-soft);
+      border-color: var(--border-accent);
+    }
+
+    .search-result-main {
+      min-width: 0;
+    }
+
+    .search-result-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+    }
+
+    .search-result-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .search-result-type {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-faint);
+      white-space: nowrap;
+    }
+
+    .search-empty {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .search-modal-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-faint);
     }
 
     /* Hero */
@@ -1449,6 +1625,10 @@
         width: 100%;
         padding: 10px 14px;
       }
+
+      .nav-links.open a.active::after {
+        display: none;
+      }
     }
 
     @media (max-width: 560px) {
@@ -1470,12 +1650,14 @@
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links" id="navLinks">
-          <li><a href="#about">About</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#credentials">Credentials</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#top" data-nav="top" class="active">Home</a></li>
+          <li><a href="#about" data-nav="about">About</a></li>
+          <li><a href="#education" data-nav="education">Education</a></li>
+          <li><a href="#skills" data-nav="skills">Skills</a></li>
+          <li><a href="#projects" data-nav="projects">Projects</a></li>
+          <li><a href="#credentials" data-nav="credentials">Credentials</a></li>
+          <li><a href="resume.html">Résumé</a></li>
+          <li><a href="#contact" data-nav="contact">Contact</a></li>
         </ul>
       </nav>
 
@@ -1484,8 +1666,12 @@
           <span id="themeIcon">🌙</span>
           <span id="themeLabel">Dark</span>
         </button>
-        <a href="resume.html" class="btn btn-ghost btn-sm">Résumé</a>
-        <a href="#contact" class="btn btn-primary btn-sm">Connect</a>
+        <button type="button" class="icon-btn" id="openSearchBtn" aria-label="Search the Portfolio" title="Search the Portfolio">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-4.2-4.2" stroke-linecap="round" />
+          </svg>
+        </button>
       </div>
 
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
@@ -2066,6 +2252,32 @@
     </section>
   </main>
 
+  <!-- Search the Portfolio Modal -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle">
+    <div class="search-modal-box">
+      <div class="search-modal-top">
+        <h3 id="searchModalTitle">Search the Portfolio</h3>
+        <button type="button" class="close-modal-btn" id="closeSearchModal">Close</button>
+      </div>
+
+      <div class="search-input-wrap">
+        <input
+          type="search"
+          id="portfolioSearchInput"
+          class="search-input"
+          placeholder="Try ESP32, Assembly, or VLAN"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="search-results" id="portfolioSearchResults" role="listbox" aria-label="Search Results"></div>
+
+      <div class="search-modal-footer" id="portfolioSearchFooter">
+        Arrow keys to select, Enter to open.
+      </div>
+    </div>
+  </div>
+
   <!-- Project Details & Gallery Modal -->
   <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
     <div class="project-modal-box">
@@ -2231,18 +2443,43 @@
     }
     tickRole();
 
-    // Scroll progress, timeline sweep & parallax
+    // Active nav link on scroll + progress + timeline sweep + parallax
     const progressEl = document.getElementById("scrollProgress");
     const timelineEl = document.getElementById("eduTimeline");
     const sweepEl = document.getElementById("timelineSweep");
     const aboutParallax = document.getElementById("aboutParallax");
     const hudFrame = document.getElementById("hudFrame");
+    const trackedNavLinks = Array.from(document.querySelectorAll(".nav-links a[data-nav]"));
+    const trackedSections = [
+      { id: "top", el: document.getElementById("top") },
+      { id: "about", el: document.getElementById("about") },
+      { id: "education", el: document.getElementById("education") },
+      { id: "skills", el: document.getElementById("skills") },
+      { id: "projects", el: document.getElementById("projects") },
+      { id: "credentials", el: document.getElementById("credentials") },
+      { id: "contact", el: document.getElementById("contact") }
+    ].filter((s) => s.el);
+
+    function updateActiveNav() {
+      const scrollPos = window.scrollY + 140;
+      let currentId = "top";
+      for (const sec of trackedSections) {
+        if (sec.el.offsetTop <= scrollPos) {
+          currentId = sec.id;
+        }
+      }
+      trackedNavLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("data-nav") === currentId);
+      });
+    }
 
     window.addEventListener("scroll", () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
       progressEl.style.width = pct + "%";
+
+      updateActiveNav();
 
       if (timelineEl && sweepEl) {
         const rect = timelineEl.getBoundingClientRect();
@@ -2255,6 +2492,7 @@
         aboutParallax.style.transform = `translateY(${offset}px)`;
       }
     }, { passive: true });
+    updateActiveNav();
 
     if (hudFrame) {
       hudFrame.addEventListener("mousemove", (e) => {
@@ -2343,6 +2581,8 @@
         }
       };
 
+      window.__PORTFOLIO_SKILL_DATA__ = skillData;
+
       const railButtons = document.querySelectorAll(".skill-cat-btn");
       const panel = document.getElementById("skillsPanel");
 
@@ -2400,6 +2640,8 @@
           pillGrid.appendChild(btn);
         });
       }
+
+      window.__RENDER_SKILL_CATEGORY__ = renderCategory;
 
       railButtons.forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -2526,6 +2768,8 @@
         }
       };
 
+      window.__PORTFOLIO_PROJECTS__ = projectsInfo;
+
       const projectModal = document.getElementById("projectModal");
       const closeProjectModal = document.getElementById("closeProjectModal");
       const pmDomain = document.getElementById("projectModalDomain");
@@ -2593,6 +2837,8 @@
         projectModal.classList.add("open");
       }
 
+      window.__OPEN_PROJECT_MODAL__ = openProjectModal;
+
       function closeProjModal() {
         projectModal.classList.remove("open");
         pmStage.src = "";
@@ -2638,12 +2884,16 @@
     const certModalImg = document.getElementById("certModalImg");
     const closeCertModal = document.getElementById("closeCertModal");
 
+    function openCertModal(title, src) {
+      certModalTitle.textContent = title || "Certificate Preview";
+      certModalImg.src = src || "";
+      certModalImg.alt = certModalTitle.textContent;
+      certModal.classList.add("open");
+    }
+
     document.querySelectorAll(".view-cert-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        certModalTitle.textContent = btn.getAttribute("data-title") || "Certificate Preview";
-        certModalImg.src = btn.getAttribute("data-src") || "";
-        certModalImg.alt = certModalTitle.textContent;
-        certModal.classList.add("open");
+        openCertModal(btn.getAttribute("data-title"), btn.getAttribute("data-src"));
       });
     });
 
@@ -2659,6 +2909,165 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && certModal.classList.contains("open")) hideModal();
     });
+
+    // Search the Portfolio modal
+    (() => {
+      const searchModal = document.getElementById("searchModal");
+      const openSearchBtn = document.getElementById("openSearchBtn");
+      const closeSearchModal = document.getElementById("closeSearchModal");
+      const searchInput = document.getElementById("portfolioSearchInput");
+      const searchResultsEl = document.getElementById("portfolioSearchResults");
+      const searchFooterEl = document.getElementById("portfolioSearchFooter");
+
+      const entries = [
+        { title: "Home", sub: "Hero profile, focus ticker, and quick stats", type: "Section", action: () => document.getElementById("top")?.scrollIntoView({ behavior: "smooth" }) },
+        { title: "About", sub: "BS Computer Engineering at SLSU – Sogod Campus & The Campus Headliner", type: "Section", action: () => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" }) },
+        { title: "Education", sub: "SLSU – Sogod Campus, Nahaong NHS, Nahulid Elementary", type: "Section", action: () => document.getElementById("education")?.scrollIntoView({ behavior: "smooth" }) },
+        { title: "Skills", sub: "Hardware & Networking, Security & Workflows, Web & Repo Tools, Communication & Languages", type: "Section", action: () => document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }) },
+        { title: "Projects", sub: "7 engineering and web builds including Rainy Char, ESP32, VLAN/VoIP, Hometown & Pet sites", type: "Section", action: () => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }) },
+        { title: "Credentials", sub: "11 verified certificates across Cybersecurity, Networking/IoT, and AI/Communication", type: "Section", action: () => document.getElementById("credentials")?.scrollIntoView({ behavior: "smooth" }) },
+        { title: "Résumé", sub: "Open resume.html", type: "Section", action: () => { window.location.href = "resume.html"; } },
+        { title: "Contact", sub: "Email reynpaat19@gmail.com, phone 09066535938, LinkedIn, Facebook, GitHub", type: "Section", action: () => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }) },
+
+        { title: "Room Comfort Measurer", sub: "IoT • ESP32, DHT22, Blynk Cloud, comfort score, email & buzzer alerts", type: "Project", action: () => window.__OPEN_PROJECT_MODAL__?.("room-comfort") },
+        { title: "SGWI: Smart Glove & Watch for Finger Movement Analysis", sub: "Proposed Design • Wearable assistive system, sensor pads/hub, CAD.png", type: "Project", action: () => window.__OPEN_PROJECT_MODAL__?.("sgwi") },
+        { title: "Hometown Website", sub: "Web Build • Local showcase, HTML & CSS, Libagon hometown site", type: "Project", action: () => window.__OPEN_PROJECT_MODAL__?.("hometown") },
+        { title: "Pet Website", sub: "Web Build • Cookie the Cat showcase, HTML & CSS, cat1–3.png", type: "Project", action: () => window.__OPEN_PROJECT_MODAL__?.("pet-website") },
+        { title: "Pixel Art: Ice Bear (Assembly)", sub: "Assembly Language • Emulator graphics and pixel coordinates", type: "Project", action: () => window.__OPEN_PROJECT_MODAL__?.("assembly-pixel") },
+        { title: "Rainy Char", sub: "Assembly Language • Game build with menu, difficulty, gameplay, progress, lives & end screens", type: "Project", action: () => window.__OPEN_PROJECT_MODAL__?.("rainy-char") },
+        { title: "Multi-Building VLAN & VoIP Network", sub: "Networking • Cisco Packet Tracer, VLAN isolation, trunking & VoIP", type: "Project", action: () => window.__OPEN_PROJECT_MODAL__?.("vlan-voip") },
+
+        { title: "Assembly Games & Pixel Art", sub: "Hardware & Networking • Rainy Char and Ice Bear pixel art", type: "Skill", action: () => { document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }); document.querySelector('.skill-cat-btn[data-cat="hardware"]')?.click(); } },
+        { title: "ESP32 & DHT22", sub: "Hardware & Networking • Temperature/humidity sensing & buzzer alerts", type: "Skill", action: () => { document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }); document.querySelector('.skill-cat-btn[data-cat="hardware"]')?.click(); } },
+        { title: "Proposed Wearable CAD", sub: "Hardware & Networking • Glove sensor pads/hub, wiring & watch concept", type: "Skill", action: () => { document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }); document.querySelector('.skill-cat-btn[data-cat="hardware"]')?.click(); } },
+        { title: "Cisco Packet Tracer & VLANs", sub: "Hardware & Networking • Multi-building topologies, VLANs & VoIP", type: "Skill", action: () => { document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }); document.querySelector('.skill-cat-btn[data-cat="hardware"]')?.click(); } },
+        { title: "Threshold & Email Alerts", sub: "Security & Workflows • Temperature/comfort threshold monitoring", type: "Skill", action: () => { document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }); document.querySelector('.skill-cat-btn[data-cat="security"]')?.click(); } },
+        { title: "CySA+ & SecOps", sub: "Security & Workflows • Defensive monitoring, vulnerability management & incident response", type: "Skill", action: () => { document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }); document.querySelector('.skill-cat-btn[data-cat="security"]')?.click(); } },
+        { title: "HTML, CSS, JavaScript & Git", sub: "Web & Repo Tools • Front-end builds and GitHub repositories", type: "Skill", action: () => { document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }); document.querySelector('.skill-cat-btn[data-cat="web"]')?.click(); } },
+        { title: "Languages Spoken: Cebuano, Tagalog, English & Hiligaynon", sub: "Communication & Languages • Working languages & technical reporting", type: "Skill", action: () => { document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }); document.querySelector('.skill-cat-btn[data-cat="comms"]')?.click(); } },
+
+        ...Array.from(document.querySelectorAll(".cred-card .view-cert-btn")).map((btn) => ({
+          title: btn.getAttribute("data-title") || "Certificate",
+          sub: btn.closest(".cred-card")?.querySelector(".cred-meta")?.textContent?.trim() || "Verified certificate",
+          type: "Credential",
+          action: () => openCertModal(btn.getAttribute("data-title"), btn.getAttribute("data-src"))
+        }))
+      ];
+
+      let filtered = [...entries];
+      let selectedIndex = 0;
+
+      function renderResults() {
+        const q = (searchInput.value || "").trim().toLowerCase();
+        filtered = q
+          ? entries.filter(
+              (item) =>
+                item.title.toLowerCase().includes(q) ||
+                item.sub.toLowerCase().includes(q) ||
+                item.type.toLowerCase().includes(q)
+            )
+          : [...entries];
+
+        if (selectedIndex >= filtered.length) {
+          selectedIndex = 0;
+        }
+
+        if (filtered.length === 0) {
+          searchResultsEl.innerHTML = `<div class="search-empty">No matching items found for "${searchInput.value}".</div>`;
+          searchFooterEl.textContent = "0 results. Type to filter or press Esc to close.";
+          return;
+        }
+
+        searchResultsEl.innerHTML = "";
+        filtered.forEach((item, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "search-result-item" + (idx === selectedIndex ? " selected" : "");
+          btn.setAttribute("role", "option");
+          btn.setAttribute("aria-selected", String(idx === selectedIndex));
+          btn.innerHTML = `
+            <span class="search-result-main">
+              <span class="search-result-title">${item.title}</span>
+              <span class="search-result-sub">${item.sub}</span>
+            </span>
+            <span class="search-result-type">${item.type}</span>
+          `;
+          btn.addEventListener("mouseenter", () => {
+            selectedIndex = idx;
+            highlightSelected();
+          });
+          btn.addEventListener("click", () => {
+            closeSearch();
+            item.action();
+          });
+          searchResultsEl.appendChild(btn);
+        });
+
+        searchFooterEl.textContent = `${filtered.length} result${filtered.length === 1 ? "" : "s"}. Arrow keys to select, Enter to open.`;
+      }
+
+      function highlightSelected() {
+        const nodes = searchResultsEl.querySelectorAll(".search-result-item");
+        nodes.forEach((node, i) => {
+          const active = i === selectedIndex;
+          node.classList.toggle("selected", active);
+          node.setAttribute("aria-selected", String(active));
+          if (active) node.scrollIntoView({ block: "nearest" });
+        });
+      }
+
+      function openSearch() {
+        searchModal.classList.add("open");
+        selectedIndex = 0;
+        renderResults();
+        setTimeout(() => searchInput.focus(), 20);
+      }
+
+      function closeSearch() {
+        searchModal.classList.remove("open");
+        searchInput.value = "";
+      }
+
+      openSearchBtn?.addEventListener("click", openSearch);
+      closeSearchModal?.addEventListener("click", closeSearch);
+      searchModal?.addEventListener("click", (e) => {
+        if (e.target === searchModal) closeSearch();
+      });
+
+      searchInput?.addEventListener("input", () => {
+        selectedIndex = 0;
+        renderResults();
+      });
+
+      searchInput?.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          if (filtered.length > 0) {
+            selectedIndex = (selectedIndex + 1) % filtered.length;
+            highlightSelected();
+          }
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          if (filtered.length > 0) {
+            selectedIndex = (selectedIndex - 1 + filtered.length) % filtered.length;
+            highlightSelected();
+          }
+        } else if (e.key === "Enter") {
+          if (filtered[selectedIndex]) {
+            e.preventDefault();
+            const chosen = filtered[selectedIndex];
+            closeSearch();
+            chosen.action();
+          }
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && searchModal.classList.contains("open")) {
+          closeSearch();
+        }
+      });
+    })();
 
     // Magnetic buttons
     document.querySelectorAll(".magnetic-btn").forEach((btn) => {
