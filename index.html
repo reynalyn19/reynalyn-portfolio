@@ -1758,7 +1758,7 @@
             </div>
           </article>
 
-          <article class="spotlight-card project-card reveal" data-project="hometown" tabindex="0" role="button" aria-label="Open Hometown Website gallery and details">
+          <article class="spotlight-card project-card reveal" data-project="hometown" tabindex="0" role="button" aria-label="Open Libagon Hometown website">
             <div class="project-top">
               <img
                 src="hometown1.png"
@@ -1767,7 +1767,7 @@
               />
               <span class="project-domain">Web Build &bull; Local Showcase</span>
               <h3>Hometown Website</h3>
-              <span class="project-hint">Click to open gallery &amp; details &rarr;</span>
+              <span class="project-hint">Visit Libagon Hometown site &rarr;</span>
             </div>
             <div class="tag-row">
               <span class="tag">HTML &amp; CSS</span>
@@ -1776,7 +1776,7 @@
             </div>
           </article>
 
-          <article class="spotlight-card project-card reveal" data-project="pet-website" tabindex="0" role="button" aria-label="Open Pet Website gallery and details">
+          <article class="spotlight-card project-card reveal" data-project="pet-website" tabindex="0" role="button" aria-label="Open Cookie the Cat pet website">
             <div class="project-top">
               <img
                 src="cat1.jpeg"
@@ -1785,7 +1785,7 @@
               />
               <span class="project-domain">Web Build &bull; Pet Showcase</span>
               <h3>Pet Website</h3>
-              <span class="project-hint">Click to open gallery &amp; details &rarr;</span>
+              <span class="project-hint">Visit Cookie the Cat site &rarr;</span>
             </div>
             <div class="tag-row">
               <span class="tag">HTML &amp; CSS</span>
@@ -2090,6 +2090,18 @@
       </div>
 
       <div class="tag-row" id="projectModalTags"></div>
+
+      <div id="projectModalLinkWrap" style="margin-top: 16px; display: none;">
+        <a
+          id="projectModalLiveLink"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-sm"
+        >
+          Visit Website &rarr;
+        </a>
+      </div>
     </div>
   </div>
 
@@ -2312,8 +2324,8 @@
             { label: "Git & GitHub", note: "Managing project files, images, and static pages in your repository." }
           ],
           projects: [
-            { text: "Hometown Website", href: "#projects" },
-            { text: "Pet Website", href: "#projects" }
+            { text: "Hometown Website", href: "https://reynalyn19.github.io/libagon-hometown/" },
+            { text: "Pet Website", href: "https://reynalyn19.github.io/cookie-the-cat/" }
           ]
         },
         comms: {
@@ -2326,7 +2338,7 @@
             { label: "Cebuano", note: "Local communication in Southern Leyte and community contexts." }
           ],
           projects: [
-            { text: "Hometown Website", href: "#projects" },
+            { text: "Hometown Website", href: "https://reynalyn19.github.io/libagon-hometown/" },
             { text: "SGWI: Smart Glove & Watch", href: "#projects" }
           ]
         }
@@ -2346,7 +2358,10 @@
           <div class="related-builds">
             <span class="related-builds-title">Related Sections &amp; Builds</span>
             <ul class="related-links">
-              ${data.projects.map(p => `<li><a href="${p.href}">${p.text}</a></li>`).join("")}
+              ${data.projects.map(p => {
+                const isExternal = p.href.startsWith("http");
+                return `<li><a href="${p.href}"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ""}>${p.text}</a></li>`;
+              }).join("")}
             </ul>
           </div>
         `;
@@ -2450,6 +2465,7 @@
         "hometown": {
           domain: "Web Build • Local Showcase",
           title: "Hometown Website",
+          liveUrl: "https://reynalyn19.github.io/libagon-hometown/",
           images: [
             { src: "hometown1.png", alt: "Hometown website view 1" },
             { src: "hometown2.png", alt: "Hometown website view 2" },
@@ -2463,6 +2479,7 @@
         "pet-website": {
           domain: "Web Build • Pet Showcase",
           title: "Pet Website",
+          liveUrl: "https://reynalyn19.github.io/cookie-the-cat/",
           images: [
             { src: "cat1.jpeg", alt: "Pet website view 1" },
             { src: "cat2.jpeg", alt: "Pet website view 2" },
@@ -2521,6 +2538,8 @@
       const pmPartsWrap = document.getElementById("projectModalPartsWrap");
       const pmParts = document.getElementById("projectModalParts");
       const pmTags = document.getElementById("projectModalTags");
+      const pmLinkWrap = document.getElementById("projectModalLinkWrap");
+      const pmLiveLink = document.getElementById("projectModalLiveLink");
 
       function setStageImage(imgObj, activeBtn) {
         pmStage.src = imgObj.src;
@@ -2537,6 +2556,14 @@
         pmTitle.textContent = info.title;
         pmDesc.innerHTML = info.desc;
         pmTags.innerHTML = info.tags.map((t) => `<span class="tag">${t}</span>`).join("");
+
+        if (info.liveUrl) {
+          pmLinkWrap.style.display = "block";
+          pmLiveLink.href = info.liveUrl;
+        } else {
+          pmLinkWrap.style.display = "none";
+          pmLiveLink.href = "#";
+        }
 
         if (info.images && info.images.length > 0) {
           pmGalleryWrap.style.display = "block";
@@ -2571,6 +2598,28 @@
         projectModal.classList.remove("open");
         pmStage.src = "";
       }
+
+      document.querySelectorAll('.project-card[data-project="hometown"], .project-card[data-project="pet-website"]').forEach((card) => {
+        card.addEventListener("click", (e) => {
+          const key = card.getAttribute("data-project");
+          const url = projectsInfo[key]?.liveUrl;
+          if (url) {
+            e.stopImmediatePropagation();
+            window.open(url, "_blank", "noopener,noreferrer");
+          }
+        }, true);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            const key = card.getAttribute("data-project");
+            const url = projectsInfo[key]?.liveUrl;
+            if (url) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+              window.open(url, "_blank", "noopener,noreferrer");
+            }
+          }
+        }, true);
+      });
 
       document.querySelectorAll(".project-card[data-project]").forEach((card) => {
         card.addEventListener("click", () => openProjectModal(card.getAttribute("data-project")));
