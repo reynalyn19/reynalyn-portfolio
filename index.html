@@ -2246,7 +2246,6 @@
               <a href="mailto:reynpaat19@gmail.com" class="btn btn-primary magnetic-btn">Send Email</a>
               <a href="https://www.linkedin.com/in/reynalyn-paat-41b39b427" target="_blank" rel="noopener noreferrer" class="btn btn-ghost magnetic-btn">LinkedIn</a>
               <a href="https://www.facebook.com/reynalyn.paat" target="_blank" rel="noopener noreferrer" class="btn btn-ghost magnetic-btn">Facebook</a>
-              <a href="https://github.com/reynalyn19" target="_blank" rel="noopener noreferrer" class="btn btn-ghost magnetic-btn">GitHub</a>
             </div>
           </div>
 
@@ -2577,11 +2576,11 @@
         },
         web: {
           title: "Web & Repo Tools",
-          desc: "Front-end markup, styling, client-side interactivity, and GitHub hosting.",
+          desc: "Front-end markup, styling, client-side interactivity, and static hosting.",
           items: [
             { label: "HTML & CSS", note: "Responsive layouts, custom theme variables, hometown/pet web pages, and clean card/panel structures." },
             { label: "JavaScript", note: "Interactive skill panels, credential filters, modal previews, and localStorage theme sync." },
-            { label: "Git & GitHub", note: "Managing project files, images, and static pages in your repository." }
+            { label: "Version & Page Hosting", note: "Managing project files, images, and static pages cleanly." }
           ],
           projects: [
             { text: "Hometown Website", href: "https://reynalyn19.github.io/libagon-hometown/" },
@@ -2964,7 +2963,7 @@
         { title: "Projects", sub: "8 engineering and web builds including WORCESTERSHIRE: Autonomous Multi-Sensor Sumobot, Rainy Char, ESP32, VLAN/VoIP, Hometown & Pet sites", type: "Section", action: () => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }) },
         { title: "Credentials", sub: "11 verified certificates across Cybersecurity, Networking/IoT, and AI/Communication", type: "Section", action: () => document.getElementById("credentials")?.scrollIntoView({ behavior: "smooth" }) },
         { title: "Résumé", sub: "Open resume.html", type: "Section", action: () => { window.location.href = "resume.html"; } },
-        { title: "Contact", sub: "Email reynpaat19@gmail.com, phone 09066535938, LinkedIn, Facebook, GitHub", type: "Section", action: () => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }) },
+        { title: "Contact", sub: "Email reynpaat19@gmail.com, phone 09066535938, LinkedIn, Facebook", type: "Section", action: () => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }) },
 
         { title: "WORCESTERSHIRE: Autonomous Multi-Sensor Sumobot", sub: "Group Work • Arduino sumo robot, IR & ultrasonic sensors, DC motors & Li-ion power", type: "Project", action: () => window.__OPEN_PROJECT_MODAL__?.("worcestershire") },
         { title: "Room Comfort Measurer", sub: "IoT • ESP32, DHT22, Blynk Cloud, comfort score, email & buzzer alerts", type: "Project", action: () => window.__OPEN_PROJECT_MODAL__?.("room-comfort") },
@@ -2982,7 +2981,7 @@
         { title: "Cisco Packet Tracer & VLANs", sub: "Hardware & Networking • Multi-building topologies, VLANs & VoIP", type: "Skill", action: () => { document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }); document.querySelector('.skill-cat-btn[data-cat="hardware"]')?.click(); } },
         { title: "Threshold & Email Alerts", sub: "Security & Workflows • Temperature/comfort threshold monitoring", type: "Skill", action: () => { document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }); document.querySelector('.skill-cat-btn[data-cat="security"]')?.click(); } },
         { title: "CySA+ & SecOps", sub: "Security & Workflows • Defensive monitoring, vulnerability management & incident response", type: "Skill", action: () => { document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }); document.querySelector('.skill-cat-btn[data-cat="security"]')?.click(); } },
-        { title: "HTML, CSS, JavaScript & Git", sub: "Web & Repo Tools • Front-end builds and GitHub repositories", type: "Skill", action: () => { document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }); document.querySelector('.skill-cat-btn[data-cat="web"]')?.click(); } },
+        { title: "HTML, CSS & JavaScript", sub: "Web & Repo Tools • Front-end builds and interactive pages", type: "Skill", action: () => { document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }); document.querySelector('.skill-cat-btn[data-cat="web"]')?.click(); } },
         { title: "Languages Spoken: Cebuano, Tagalog, English & Hiligaynon", sub: "Communication & Languages • Working languages & technical reporting", type: "Skill", action: () => { document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }); document.querySelector('.skill-cat-btn[data-cat="comms"]')?.click(); } },
 
         ...Array.from(document.querySelectorAll(".cred-card .view-cert-btn")).map((btn) => ({
