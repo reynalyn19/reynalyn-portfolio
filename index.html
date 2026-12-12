@@ -1512,7 +1512,7 @@
           </div>
 
           <p class="hero-copy">
-            I’m <strong>Reynalyn Geronga Paat</strong>, a Computer Engineering student at Southern Leyte State University (Sogod Campus) working on IoT systems, assembly pixel art, web builds, network infrastructure, and cybersecurity analysis.
+            I’m <strong>Reynalyn Geronga Paat</strong>, a Computer Engineering student at Southern Leyte State University (Sogod Campus) working on Assembly game and pixel builds, IoT systems, web builds, network infrastructure, and cybersecurity analysis.
           </p>
 
           <div class="hero-cta">
@@ -1571,7 +1571,7 @@
         <div class="skill-marquee" aria-label="Technical Stack Marquee">
           <div class="marquee-track" id="marqueeTrack">
             <div class="marquee-group">
-              <div class="tech-chip"><span class="chip-code">ASM</span><span class="chip-name">Assembly Pixel Art</span></div>
+              <div class="tech-chip"><span class="chip-code">ASM</span><span class="chip-name">Rainy Char &amp; Pixel Art</span></div>
               <div class="tech-chip"><span class="chip-code">IoT</span><span class="chip-name">ESP32</span></div>
               <div class="tech-chip"><span class="chip-code">IoT</span><span class="chip-name">DHT22 &amp; Blynk</span></div>
               <div class="tech-chip"><span class="chip-code">CAD</span><span class="chip-name">Wearable CAD</span></div>
@@ -1597,14 +1597,14 @@
             <h2 class="section-title">About Me</h2>
           </div>
           <p class="section-subtitle">
-            Computer engineering coursework, assembly graphics, hardware projects, web builds, and security training.
+            Computer engineering coursework, assembly builds, hardware projects, web builds, and security training.
           </p>
         </div>
 
         <div class="about-grid">
           <div class="about-card reveal">
             <p>
-              I am a <strong>BS Computer Engineering</strong> student at <strong>Southern Leyte State University – Sogod Campus</strong>. My work covers assembly pixel art, room comfort sensing with ESP32 and cloud dashboards, a proposed wearable SGWI design, hometown and pet web builds, smart composting concepts, and VLAN/VoIP network topologies.
+              I am a <strong>BS Computer Engineering</strong> student at <strong>Southern Leyte State University – Sogod Campus</strong>. My work covers the Assembly game <strong>Rainy Char</strong>, Assembly pixel art, room comfort sensing with ESP32 and cloud dashboards, a proposed wearable SGWI design, hometown and pet web builds, and VLAN/VoIP network topologies.
             </p>
             <p>
               I also write for <strong>The Campus Headliner</strong>, covering university events and public infrastructure topics.
@@ -1616,8 +1616,8 @@
 
           <div class="highlights-stack reveal" id="aboutParallax">
             <div class="highlight-item">
-              <h3>Low-Level &amp; Embedded</h3>
-              <p>Assembly pixel art, ESP32 room comfort telemetry, proposed SGWI smart glove/watch concept, and smart composting ideas.</p>
+              <h3>Assembly &amp; Embedded</h3>
+              <p>Rainy Char Assembly game, Ice Bear pixel art, ESP32 room comfort telemetry, and proposed SGWI smart glove/watch concept.</p>
             </div>
             <div class="highlight-item">
               <h3>Web, Networking &amp; Security</h3>
@@ -1656,8 +1656,8 @@
             </div>
             <div class="edu-school">Southern Leyte State University (SLSU) – Sogod Campus</div>
             <ul class="edu-list">
-              <li>Coursework and labs in assembly graphics, embedded IoT systems, cloud dashboards, CAD drafting, web pages, and network simulation.</li>
-              <li>Project builds and technical documentation for room comfort monitoring, proposed SGWI design, and hometown/pet web pages.</li>
+              <li>Coursework and labs in assembly game/pixel programming, embedded IoT systems, cloud dashboards, CAD drafting, web pages, and network simulation.</li>
+              <li>Project builds and technical documentation for Rainy Char, Ice Bear pixel art, room comfort monitoring, proposed SGWI design, and hometown/pet web pages.</li>
             </ul>
           </article>
 
@@ -1812,16 +1812,21 @@
             </div>
           </article>
 
-          <article class="spotlight-card project-card reveal" data-project="composting" tabindex="0" role="button" aria-label="Open Smart Biomass Composting System details">
+          <article class="spotlight-card project-card reveal" data-project="rainy-char" tabindex="0" role="button" aria-label="Open Rainy Char Assembly game gallery and details">
             <div class="project-top">
-              <span class="project-domain">IoT &bull; Smart Agriculture</span>
-              <h3>Smart Biomass Composting System</h3>
-              <span class="project-hint">Click to open details &rarr;</span>
+              <img
+                src="rainy-menu.webp"
+                alt="Rainy Char Assembly game menu screen"
+                class="project-cover"
+              />
+              <span class="project-domain">Assembly Language &bull; Game Build</span>
+              <h3>Rainy Char</h3>
+              <span class="project-hint">Click to open gallery &amp; details &rarr;</span>
             </div>
             <div class="tag-row">
-              <span class="tag">ESP32</span>
-              <span class="tag">IoT Telemetry</span>
-              <span class="tag">Composting</span>
+              <span class="tag">Assembly Game</span>
+              <span class="tag">7 Screenshots</span>
+              <span class="tag">Rainy Char</span>
             </div>
           </article>
 
@@ -2180,9 +2185,9 @@
 
     // Focus ticker
     const roles = [
-      "Assembly Pixel Art & Room Comfort Telemetry",
-      "Proposed SGWI Design & Hometown/Pet Web Builds",
-      "VLAN/VoIP Simulation & CySA+ Security"
+      "Rainy Char Assembly Game & Pixel Art",
+      "Room Comfort Telemetry & Proposed SGWI Design",
+      "Hometown/Pet Web Builds & VLAN/VoIP Labs"
     ];
     const tickerEl = document.getElementById("focusTicker");
     let roleIdx = 0;
@@ -2270,14 +2275,15 @@
       const skillData = {
         hardware: {
           title: "Hardware & Networking",
-          desc: "Assembly graphics, microcontroller sensing, proposed wearable CAD, and network simulations.",
+          desc: "Assembly games and pixel art, microcontroller sensing, proposed wearable CAD, and network simulations.",
           items: [
-            { label: "Assembly Pixel Art", note: "Low-level pixel drawing and text rendering on an emulator screen (Ice Bear, BSCpE 2-A)." },
+            { label: "Assembly Games & Pixel Art", note: "Built the Rainy Char Assembly game and Ice Bear pixel art using low-level screen/input logic." },
             { label: "ESP32 & DHT22", note: "Reads temperature and humidity, computes comfort score and level, and drives buzzer alerts on GPIO." },
             { label: "Proposed Wearable CAD", note: "Glove sensor pads/hub, conductive wiring, watch unit, and CAD views for the SGWI concept." },
             { label: "Cisco Packet Tracer & VLANs", note: "Multi-building topologies, VLAN isolation, trunk links, and VoIP call routing." }
           ],
           projects: [
+            { text: "Rainy Char", href: "#projects" },
             { text: "Pixel Art: Ice Bear (Assembly)", href: "#projects" },
             { text: "Room Comfort Measurer", href: "#projects" },
             { text: "SGWI: Smart Glove & Watch", href: "#projects" },
@@ -2476,13 +2482,21 @@
           parts: [],
           tags: ["Assembly Language", "Pixel Art", "Emulator Screen"]
         },
-        "composting": {
-          domain: "IoT • Smart Agriculture",
-          title: "Smart Biomass Composting System",
-          images: [],
-          desc: "ESP32-based IoT monitoring concept to track composting conditions and support biomass decomposition and maturity monitoring. Linked to <strong>Hardware &amp; Networking</strong> for sensor telemetry and <strong>Security &amp; Workflows</strong> for structured documentation.",
+        "rainy-char": {
+          domain: "Assembly Language • Game Build",
+          title: "Rainy Char",
+          images: [
+            { src: "rainy-menu.webp", alt: "Rainy Char game menu screen" },
+            { src: "rainy-difficulty.webp", alt: "Rainy Char difficulty selection screen" },
+            { src: "rainy-gameplay.webp", alt: "Rainy Char gameplay screen" },
+            { src: "rainy-gameplay%20%281%29.webp", alt: "Rainy Char gameplay screen 2" },
+            { src: "rainy-progress.webp", alt: "Rainy Char progress screen" },
+            { src: "rainy-last-lives-thumb.webp", alt: "Rainy Char last lives screen" },
+            { src: "rainy-end-thumb.webp", alt: "Rainy Char end screen" }
+          ],
+          desc: "A game called <strong>Rainy Char</strong> built using Assembly language, featuring menu, difficulty selection, gameplay, progress, lives, and end screens. Linked to <strong>Hardware &amp; Networking</strong> for low-level game loop, state, and screen handling.",
           parts: [],
-          tags: ["ESP32", "IoT Telemetry", "Composting"]
+          tags: ["Assembly Language", "Rainy Char", "Game Build"]
         },
         "vlan-voip": {
           domain: "Networking • Simulation",
