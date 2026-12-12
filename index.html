@@ -1698,7 +1698,7 @@
           </div>
 
           <p class="hero-copy">
-            I’m <strong>Reynalyn Geronga Paat</strong>, a Computer Engineering student at Southern Leyte State University (Sogod Campus) working on Assembly game and pixel builds, IoT systems, web builds, network infrastructure, and cybersecurity analysis.
+            I’m <strong>Reynalyn Geronga Paat</strong>, a Computer Engineering student at Southern Leyte State University (Sogod Campus) working on Assembly game and pixel builds, IoT and Sumobot hardware systems, web builds, network infrastructure, and cybersecurity analysis.
           </p>
 
           <div class="hero-cta">
@@ -1711,8 +1711,8 @@
               <strong>11</strong>
               <span>Verified Certificates</span>
             </button>
-            <button type="button" class="stat-btn" data-target="#projects" aria-label="Scroll to 7 Engineering and Web Builds">
-              <strong>7</strong>
+            <button type="button" class="stat-btn" data-target="#projects" aria-label="Scroll to 8 Engineering and Web Builds">
+              <strong>8</strong>
               <span>Projects &amp; Builds</span>
             </button>
             <button type="button" class="stat-btn" data-target="#education" aria-label="Scroll to BSCpE SLSU Sogod Campus">
@@ -1757,6 +1757,7 @@
         <div class="skill-marquee" aria-label="Technical Stack Marquee">
           <div class="marquee-track" id="marqueeTrack">
             <div class="marquee-group">
+              <div class="tech-chip"><span class="chip-code">BOT</span><span class="chip-name">Arduino &amp; Sumobot</span></div>
               <div class="tech-chip"><span class="chip-code">ASM</span><span class="chip-name">Rainy Char &amp; Pixel Art</span></div>
               <div class="tech-chip"><span class="chip-code">IoT</span><span class="chip-name">ESP32</span></div>
               <div class="tech-chip"><span class="chip-code">IoT</span><span class="chip-name">DHT22 &amp; Blynk</span></div>
@@ -1783,14 +1784,14 @@
             <h2 class="section-title">About Me</h2>
           </div>
           <p class="section-subtitle">
-            Computer engineering coursework, assembly builds, hardware projects, web builds, and security training.
+            Computer engineering coursework, assembly builds, hardware and robotics projects, web builds, and security training.
           </p>
         </div>
 
         <div class="about-grid">
           <div class="about-card reveal">
             <p>
-              I am a <strong>BS Computer Engineering</strong> student at <strong>Southern Leyte State University – Sogod Campus</strong>. My work covers the Assembly game <strong>Rainy Char</strong>, Assembly pixel art, room comfort sensing with ESP32 and cloud dashboards, a proposed wearable SGWI design, hometown and pet web builds, and VLAN/VoIP network topologies.
+              I am a <strong>BS Computer Engineering</strong> student at <strong>Southern Leyte State University – Sogod Campus</strong>. My work covers the group Sumobot final project <strong>WORCESTERSHIRE</strong>, the Assembly game <strong>Rainy Char</strong>, Assembly pixel art, room comfort sensing with ESP32 and cloud dashboards, a proposed wearable SGWI design, hometown and pet web builds, and VLAN/VoIP network topologies.
             </p>
             <p>
               I also write for <strong>The Campus Headliner</strong>, covering university events and public infrastructure topics.
@@ -1802,8 +1803,8 @@
 
           <div class="highlights-stack reveal" id="aboutParallax">
             <div class="highlight-item">
-              <h3>Assembly &amp; Embedded</h3>
-              <p>Rainy Char Assembly game, Ice Bear pixel art, ESP32 room comfort telemetry, and proposed SGWI smart glove/watch concept.</p>
+              <h3>Robotics, Assembly &amp; Embedded</h3>
+              <p>WORCESTERSHIRE group Sumobot build, Rainy Char Assembly game, Ice Bear pixel art, ESP32 room comfort telemetry, and proposed SGWI design.</p>
             </div>
             <div class="highlight-item">
               <h3>Web, Networking &amp; Security</h3>
@@ -1842,8 +1843,8 @@
             </div>
             <div class="edu-school">Southern Leyte State University (SLSU) – Sogod Campus</div>
             <ul class="edu-list">
-              <li>Coursework and labs in assembly game/pixel programming, embedded IoT systems, cloud dashboards, CAD drafting, web pages, and network simulation.</li>
-              <li>Project builds and technical documentation for Rainy Char, Ice Bear pixel art, room comfort monitoring, proposed SGWI design, and hometown/pet web pages.</li>
+              <li>Coursework and labs in Arduino robotics, assembly game/pixel programming, embedded IoT systems, cloud dashboards, CAD drafting, web pages, and network simulation.</li>
+              <li>Project builds and technical documentation for WORCESTERSHIRE, Rainy Char, Ice Bear pixel art, room comfort monitoring, proposed SGWI design, and hometown/pet web pages.</li>
             </ul>
           </article>
 
@@ -1908,6 +1909,24 @@
         </div>
 
         <div class="projects-grid" id="projectsGrid">
+          <article class="spotlight-card project-card reveal" data-project="worcestershire" tabindex="0" role="button" aria-label="Open WORCESTERSHIRE Sumobot final project gallery and details">
+            <div class="project-top">
+              <img
+                src="Sumobot.png"
+                alt="WORCESTERSHIRE Sumobot final project cover"
+                class="project-cover"
+              />
+              <span class="project-domain">Group Project &bull; Arduino &amp; Sumobot</span>
+              <h3>WORCESTERSHIRE (Sumobot Final Project)</h3>
+              <span class="project-hint">Click to open gallery &amp; details &rarr;</span>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Group Work</span>
+              <span class="tag">Arduino &amp; Sensors</span>
+              <span class="tag">5 Photos</span>
+            </div>
+          </article>
+
           <article class="spotlight-card project-card reveal" data-project="room-comfort" tabindex="0" role="button" aria-label="Open Room Comfort Measurer gallery and details">
             <div class="project-top">
               <img
@@ -2265,7 +2284,7 @@
           type="search"
           id="portfolioSearchInput"
           class="search-input"
-          placeholder="Try ESP32, Assembly, or VLAN"
+          placeholder="Try Sumobot, ESP32, Assembly, or VLAN"
           autocomplete="off"
         />
       </div>
@@ -2409,6 +2428,7 @@
 
     // Focus ticker
     const roles = [
+      "WORCESTERSHIRE Sumobot & Arduino Robotics",
       "Rainy Char Assembly Game & Pixel Art",
       "Room Comfort Telemetry & Proposed SGWI Design",
       "Hometown/Pet Web Builds & VLAN/VoIP Labs"
@@ -2525,14 +2545,16 @@
       const skillData = {
         hardware: {
           title: "Hardware & Networking",
-          desc: "Assembly games and pixel art, microcontroller sensing, proposed wearable CAD, and network simulations.",
+          desc: "Sumobot robotics and Arduino control, assembly games and pixel art, microcontroller sensing, proposed wearable CAD, and network simulations.",
           items: [
+            { label: "Arduino & Sumobot Robotics", note: "Built WORCESTERSHIRE as a group final project with Arduino control, brushed DC drive motors, Li-ion power, IR/range/ultrasonic sensing, and structured chassis framing." },
             { label: "Assembly Games & Pixel Art", note: "Built the Rainy Char Assembly game and Ice Bear pixel art using low-level screen/input logic." },
             { label: "ESP32 & DHT22", note: "Reads temperature and humidity, computes comfort score and level, and drives buzzer alerts on GPIO." },
             { label: "Proposed Wearable CAD", note: "Glove sensor pads/hub, conductive wiring, watch unit, and CAD views for the SGWI concept." },
             { label: "Cisco Packet Tracer & VLANs", note: "Multi-building topologies, VLAN isolation, trunk links, and VoIP call routing." }
           ],
           projects: [
+            { text: "WORCESTERSHIRE (Sumobot Final Project)", href: "#projects" },
             { text: "Rainy Char", href: "#projects" },
             { text: "Pixel Art: Ice Bear (Assembly)", href: "#projects" },
             { text: "Room Comfort Measurer", href: "#projects" },
@@ -2568,13 +2590,14 @@
         },
         comms: {
           title: "Communication & Languages",
-          desc: "Clear technical reporting, stakeholder alignment, and working languages.",
+          desc: "Team collaboration, clear technical reporting, stakeholder alignment, and working languages.",
           items: [
-            { label: "User & Stakeholder Comms", note: "Designing clear visual feedback and presenting local/pet/technical information clearly." },
+            { label: "Team & Stakeholder Comms", note: "Collaborating in group engineering builds like WORCESTERSHIRE, designing clear visual feedback, and presenting local/pet/technical information clearly." },
             { label: "Technical Reporting", note: "Structured project summaries, objectives/features documentation, and clear explanations." },
             { label: "Languages Spoken", note: "Cebuano, Tagalog, English, and Hiligaynon." }
           ],
           projects: [
+            { text: "WORCESTERSHIRE (Sumobot Final Project)", href: "#projects" },
             { text: "Hometown Website", href: "https://reynalyn19.github.io/libagon-hometown/" },
             { text: "SGWI: Smart Glove & Watch", href: "#projects" }
           ]
@@ -2670,6 +2693,20 @@
     // Project gallery & description modal
     (() => {
       const projectsInfo = {
+        "worcestershire": {
+          domain: "Group Project • Arduino & Sumobot",
+          title: "WORCESTERSHIRE (Sumobot Final Project)",
+          images: [
+            { src: "Sumobot.png", alt: "WORCESTERSHIRE Sumobot final project cover" },
+            { src: "sumobot1.png", alt: "WORCESTERSHIRE Sumobot build view 1" },
+            { src: "sumobot2.png", alt: "WORCESTERSHIRE Sumobot build view 2" },
+            { src: "sumobot4.png", alt: "WORCESTERSHIRE Sumobot build view 4" },
+            { src: "sumobot3.png", alt: "WORCESTERSHIRE Sumobot build view 3" }
+          ],
+          desc: "A <strong>group work</strong> Sumobot final project named <strong>WORCESTERSHIRE</strong>, programmed with Arduino and built as a compact autonomous battle bot with a multi-3.7V Li-ion battery pack, brushed permanent-magnet DC drive motors, and boundary/target sensors (IR reflectance, infrared distance, and ultrasonic sensing) housed in a lightweight mixed-material frame. Connected to <strong>Hardware &amp; Networking</strong> (Arduino control logic, motor drive and power integration, sensor perception, and mechanical assembly) and <strong>Communication &amp; Languages</strong> (group coordination and technical documentation).",
+          parts: [],
+          tags: ["Group Work", "Arduino", "Sumobot", "IR & Ultrasonic Sensors", "Li-ion & DC Motors"]
+        },
         "room-comfort": {
           domain: "IoT • ESP32 & Blynk Cloud",
           title: "Room Comfort Measurer",
@@ -2924,11 +2961,12 @@
         { title: "About", sub: "BS Computer Engineering at SLSU – Sogod Campus & The Campus Headliner", type: "Section", action: () => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" }) },
         { title: "Education", sub: "SLSU – Sogod Campus, Nahaong NHS, Nahulid Elementary", type: "Section", action: () => document.getElementById("education")?.scrollIntoView({ behavior: "smooth" }) },
         { title: "Skills", sub: "Hardware & Networking, Security & Workflows, Web & Repo Tools, Communication & Languages", type: "Section", action: () => document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }) },
-        { title: "Projects", sub: "7 engineering and web builds including Rainy Char, ESP32, VLAN/VoIP, Hometown & Pet sites", type: "Section", action: () => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }) },
+        { title: "Projects", sub: "8 engineering and web builds including WORCESTERSHIRE Sumobot, Rainy Char, ESP32, VLAN/VoIP, Hometown & Pet sites", type: "Section", action: () => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }) },
         { title: "Credentials", sub: "11 verified certificates across Cybersecurity, Networking/IoT, and AI/Communication", type: "Section", action: () => document.getElementById("credentials")?.scrollIntoView({ behavior: "smooth" }) },
         { title: "Résumé", sub: "Open resume.html", type: "Section", action: () => { window.location.href = "resume.html"; } },
         { title: "Contact", sub: "Email reynpaat19@gmail.com, phone 09066535938, LinkedIn, Facebook, GitHub", type: "Section", action: () => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }) },
 
+        { title: "WORCESTERSHIRE (Sumobot Final Project)", sub: "Group Work • Arduino, Sumobot, IR & ultrasonic sensors, DC motors & Li-ion power", type: "Project", action: () => window.__OPEN_PROJECT_MODAL__?.("worcestershire") },
         { title: "Room Comfort Measurer", sub: "IoT • ESP32, DHT22, Blynk Cloud, comfort score, email & buzzer alerts", type: "Project", action: () => window.__OPEN_PROJECT_MODAL__?.("room-comfort") },
         { title: "SGWI: Smart Glove & Watch for Finger Movement Analysis", sub: "Proposed Design • Wearable assistive system, sensor pads/hub, CAD.png", type: "Project", action: () => window.__OPEN_PROJECT_MODAL__?.("sgwi") },
         { title: "Hometown Website", sub: "Web Build • Local showcase, HTML & CSS, Libagon hometown site", type: "Project", action: () => window.__OPEN_PROJECT_MODAL__?.("hometown") },
@@ -2937,6 +2975,7 @@
         { title: "Rainy Char", sub: "Assembly Language • Game build with menu, difficulty, gameplay, progress, lives & end screens", type: "Project", action: () => window.__OPEN_PROJECT_MODAL__?.("rainy-char") },
         { title: "Multi-Building VLAN & VoIP Network", sub: "Networking • Cisco Packet Tracer, VLAN isolation, trunking & VoIP", type: "Project", action: () => window.__OPEN_PROJECT_MODAL__?.("vlan-voip") },
 
+        { title: "Arduino & Sumobot Robotics", sub: "Hardware & Networking • WORCESTERSHIRE group Sumobot project", type: "Skill", action: () => { document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }); document.querySelector('.skill-cat-btn[data-cat="hardware"]')?.click(); } },
         { title: "Assembly Games & Pixel Art", sub: "Hardware & Networking • Rainy Char and Ice Bear pixel art", type: "Skill", action: () => { document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }); document.querySelector('.skill-cat-btn[data-cat="hardware"]')?.click(); } },
         { title: "ESP32 & DHT22", sub: "Hardware & Networking • Temperature/humidity sensing & buzzer alerts", type: "Skill", action: () => { document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }); document.querySelector('.skill-cat-btn[data-cat="hardware"]')?.click(); } },
         { title: "Proposed Wearable CAD", sub: "Hardware & Networking • Glove sensor pads/hub, wiring & watch concept", type: "Skill", action: () => { document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }); document.querySelector('.skill-cat-btn[data-cat="hardware"]')?.click(); } },
