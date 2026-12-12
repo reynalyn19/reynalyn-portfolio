@@ -1758,7 +1758,7 @@
             </div>
           </article>
 
-          <article class="spotlight-card project-card reveal" data-project="hometown" tabindex="0" role="button" aria-label="Open Libagon Hometown website">
+          <article class="spotlight-card project-card reveal" data-project="hometown" tabindex="0" role="button" aria-label="Open Hometown Website gallery and details">
             <div class="project-top">
               <img
                 src="hometown1.png"
@@ -1767,7 +1767,7 @@
               />
               <span class="project-domain">Web Build &bull; Local Showcase</span>
               <h3>Hometown Website</h3>
-              <span class="project-hint">Visit Libagon Hometown site &rarr;</span>
+              <span class="project-hint">Click to open gallery &amp; details &rarr;</span>
             </div>
             <div class="tag-row">
               <span class="tag">HTML &amp; CSS</span>
@@ -1776,7 +1776,7 @@
             </div>
           </article>
 
-          <article class="spotlight-card project-card reveal" data-project="pet-website" tabindex="0" role="button" aria-label="Open Cookie the Cat pet website">
+          <article class="spotlight-card project-card reveal" data-project="pet-website" tabindex="0" role="button" aria-label="Open Pet Website gallery and details">
             <div class="project-top">
               <img
                 src="cat1.png"
@@ -1785,7 +1785,7 @@
               />
               <span class="project-domain">Web Build &bull; Pet Showcase</span>
               <h3>Pet Website</h3>
-              <span class="project-hint">Visit Cookie the Cat site &rarr;</span>
+              <span class="project-hint">Click to open gallery &amp; details &rarr;</span>
             </div>
             <div class="tag-row">
               <span class="tag">HTML &amp; CSS</span>
@@ -2598,28 +2598,6 @@
         projectModal.classList.remove("open");
         pmStage.src = "";
       }
-
-      document.querySelectorAll('.project-card[data-project="hometown"], .project-card[data-project="pet-website"]').forEach((card) => {
-        card.addEventListener("click", (e) => {
-          const key = card.getAttribute("data-project");
-          const url = projectsInfo[key]?.liveUrl;
-          if (url) {
-            e.stopImmediatePropagation();
-            window.open(url, "_blank", "noopener,noreferrer");
-          }
-        }, true);
-        card.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            const key = card.getAttribute("data-project");
-            const url = projectsInfo[key]?.liveUrl;
-            if (url) {
-              e.preventDefault();
-              e.stopImmediatePropagation();
-              window.open(url, "_blank", "noopener,noreferrer");
-            }
-          }
-        }, true);
-      });
 
       document.querySelectorAll(".project-card[data-project]").forEach((card) => {
         card.addEventListener("click", () => openProjectModal(card.getAttribute("data-project")));
